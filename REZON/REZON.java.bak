@@ -59,7 +59,8 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    mModFreq.SetSize( 37, 37 );
    mModFreq.SetSkin( "Jack Straight" );
 
-   SetSkin( "f97c7630c579433a8795f09fb8c8aa3b" );
+
+   SetSkin( "05df95e93eb1425583e366ea585b0832" );
 }
 
 //-------------------------------------------------------------------------------
@@ -108,7 +109,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    {
       case Knob_Changed:   // doubleValue is the new VoltageKnob value
       {
-         if(component == mKnobFreq1) mDelay = (int)doubleValue;
+         if(component == mKnobFreq1) mDelay = doubleValue;
       }
       break;
    
@@ -273,21 +274,30 @@ public void ProcessSample()
 
    double inputSignal = mInputJack.GetValue();
    double outputSignal;
-   double modAmount = 1.f;
    
-   if (mModFreq.Connected())modAmount = mModFreq.GetValue();
    
+   if (mModFreq.IsConnected())
+   {
+      modAmount = (mModFreq.GetValue() / 5.f) * 500.f;
+   }
+   if (!mModFreq.IsConnected())
+   {
+      modAmount = 0.0f;
+   }   
+   
+   
+   mDelay += modAmount;
    
    if(mConfig == 0) // in series
    {
-      outputSignal = mComb3.process(mComb2.process(mComb1.process(inputSignal, mDelay), mDelay * 2), mDelay * 4);
+      outputSignal = mComb3.process(mComb2.process(mComb1.process(inputSignal, (int)mDelay), (int)mDelay * 2), (int)mDelay * 4);
       
    }
    else // parallel
    {
-      outputSignal = mComb1.process(inputSignal, mDelay) * 0.6 + 
-      mComb2.process(inputSignal, mDelay * 2) * 0.6 + 
-      mComb3.process(inputSignal, mDelay * 4) * 0.6;
+      outputSignal = mComb1.process(inputSignal, (int)mDelay) * 0.6 + 
+      mComb2.process(inputSignal, (int)mDelay * 2) * 0.6 + 
+      mComb3.process(inputSignal,(int) mDelay * 4) * 0.6;
    
    }
    
@@ -400,7 +410,9 @@ Combfilter mComb1 = new Combfilter(8000);
 Combfilter mComb2 = new Combfilter(8000);
 Combfilter mComb3 = new Combfilter(8000);
 
-int mDelay = 1;
+double modAmount = 1.f;
+
+double mDelay = 1.f;
 
 int mConfig = 0;
 
@@ -456,6 +468,12 @@ public class Combfilter
    
    }
    
+}
+
+public double abs(double x)
+{
+   if(x < 0) return x*(-1);
+   else return x;
 }
 
 
