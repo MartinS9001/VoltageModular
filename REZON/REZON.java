@@ -59,7 +59,6 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    mModFreq.SetSize( 37, 37 );
    mModFreq.SetSkin( "Jack Straight" );
 
-
    SetSkin( "05df95e93eb1425583e366ea585b0832" );
 }
 
@@ -109,7 +108,11 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    {
       case Knob_Changed:   // doubleValue is the new VoltageKnob value
       {
-         if(component == mKnobFreq1) mDelay = doubleValue;
+         if(component == mKnobFreq1) 
+         {
+            mDelay = doubleValue;
+            mCenterFreq = doubleValue;
+         }
       }
       break;
    
@@ -277,16 +280,23 @@ public void ProcessSample()
    
    
    if (mModFreq.IsConnected())
-   {
-      modAmount = (mModFreq.GetValue() / 5.f) * 500.f;
+   {  
+      modAmount = (mModFreq.GetValue() / 5.f) * 10.f;
+      mDelay = mCenterFreq * modAmount;
+      
    }
+   
    if (!mModFreq.IsConnected())
    {
       modAmount = 0.0f;
+      mDelay = mCenterFreq;
    }   
    
    
-   mDelay += modAmount;
+   
+   
+   
+   
    
    if(mConfig == 0) // in series
    {
@@ -413,6 +423,7 @@ Combfilter mComb3 = new Combfilter(8000);
 double modAmount = 1.f;
 
 double mDelay = 1.f;
+double mCenterFreq = 1.f;
 
 int mConfig = 0;
 
