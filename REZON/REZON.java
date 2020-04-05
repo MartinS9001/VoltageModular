@@ -27,21 +27,21 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
 
    mInputJack = new VoltageAudioJack( "mInputJack", "INPUT", this, JackType.JackType_AudioInput );
    AddComponent( mInputJack );
-   mInputJack.SetPosition( 2, 9 );
+   mInputJack.SetPosition( 48, 62 );
    mInputJack.SetSize( 37, 37 );
    mInputJack.SetSkin( "Jack Straight" );
 
    mOutputJack = new VoltageAudioJack( "mOutputJack", "OUTPUT", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputJack );
-   mOutputJack.SetPosition( 102, 309 );
+   mOutputJack.SetPosition( 48, 293 );
    mOutputJack.SetSize( 37, 37 );
    mOutputJack.SetSkin( "Jack Straight" );
 
    mKnobFreq1 = new VoltageKnob( "knob1", "knob1", this, 1, 2000, 1 );
    AddComponent( mKnobFreq1 );
-   mKnobFreq1.SetPosition( 53, 98 );
+   mKnobFreq1.SetPosition( 35, 111 );
    mKnobFreq1.SetSize( 65, 65 );
-   mKnobFreq1.SetSkin( "Plastic White" );
+   mKnobFreq1.SetSkin( "Cosmo Large Black" );
    mKnobFreq1.SetRange( 1, 2000, 1, false, 0 );
    mKnobFreq1.SetKnobParams( 215, 145 );
    mKnobFreq1.DisplayValueInPercent( false );
@@ -49,18 +49,129 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
 
    mSwitchConfig = new VoltageSwitch( "mSwitchConfig", "Configuration", this, 0 );
    AddComponent( mSwitchConfig );
-   mSwitchConfig.SetPosition( 22, 195 );
+   mSwitchConfig.SetPosition( 28, 241 );
    mSwitchConfig.SetSize( 35, 35 );
    mSwitchConfig.SetSkin( "2-State Silver" );
 
    mModFreq = new VoltageAudioJack( "mModFreq", "CV IN FILTER FREQ", this, JackType.JackType_AudioInput );
    AddComponent( mModFreq );
-   mModFreq.SetPosition( 13, 114 );
+   mModFreq.SetPosition( 48, 185 );
    mModFreq.SetSize( 37, 37 );
    mModFreq.SetSkin( "Jack Straight" );
 
+   textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "R E Z O N" );
+   AddComponent( textLabel1 );
+   textLabel1.SetPosition( 29, 17 );
+   textLabel1.SetSize( 80, 30 );
+   textLabel1.SetEditable( false, false );
+   textLabel1.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel1.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel1.SetColor( new Color( 255, 255, 255, 255 ) );
+   textLabel1.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel1.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel1.SetBorderSize( 1 );
+   textLabel1.SetMultiLineEdit( false );
+   textLabel1.SetFont( "Arial", 20, false, false );
 
-   SetSkin( "fe9821e2d92340c7855bf3b2341bc5e8" );
+   textLabel2 = new VoltageLabel( "textLabel2", "textLabel2", this, "INPUT" );
+   AddComponent( textLabel2 );
+   textLabel2.SetPosition( 69, 66 );
+   textLabel2.SetSize( 73, 30 );
+   textLabel2.SetEditable( false, false );
+   textLabel2.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel2.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel2.SetColor( new Color( 255, 255, 255, 255 ) );
+   textLabel2.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel2.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel2.SetBorderSize( 1 );
+   textLabel2.SetMultiLineEdit( false );
+   textLabel2.SetFont( "Arial", 12, false, false );
+
+   textLabel3 = new VoltageLabel( "textLabel3", "textLabel3", this, "MOD" );
+   AddComponent( textLabel3 );
+   textLabel3.SetPosition( 66, 188 );
+   textLabel3.SetSize( 63, 30 );
+   textLabel3.SetEditable( false, false );
+   textLabel3.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel3.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel3.SetColor( new Color( 255, 254, 254, 255 ) );
+   textLabel3.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel3.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel3.SetBorderSize( 1 );
+   textLabel3.SetMultiLineEdit( false );
+   textLabel3.SetFont( "Arial", 12, false, false );
+
+   textLabel4 = new VoltageLabel( "textLabel4", "textLabel4", this, "OUTPUT" );
+   AddComponent( textLabel4 );
+   textLabel4.SetPosition( 78, 297 );
+   textLabel4.SetSize( 63, 30 );
+   textLabel4.SetEditable( false, false );
+   textLabel4.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel4.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel4.SetColor( new Color( 255, 255, 255, 255 ) );
+   textLabel4.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel4.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel4.SetBorderSize( 1 );
+   textLabel4.SetMultiLineEdit( false );
+   textLabel4.SetFont( "Arial", 12, false, false );
+
+   textLabel5 = new VoltageLabel( "textLabel5", "textLabel5", this, "FREQ" );
+   AddComponent( textLabel5 );
+   textLabel5.SetPosition( 60, 178 );
+   textLabel5.SetSize( 80, 30 );
+   textLabel5.SetEditable( false, false );
+   textLabel5.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel5.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel5.SetColor( new Color( 255, 255, 255, 255 ) );
+   textLabel5.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel5.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel5.SetBorderSize( 1 );
+   textLabel5.SetMultiLineEdit( false );
+   textLabel5.SetFont( "Arial", 12, false, false );
+
+   textLabel6 = new VoltageLabel( "textLabel6", "textLabel6", this, "INPUT" );
+   AddComponent( textLabel6 );
+   textLabel6.SetPosition( 63, 199 );
+   textLabel6.SetSize( 76, 30 );
+   textLabel6.SetEditable( false, false );
+   textLabel6.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel6.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel6.SetColor( new Color( 255, 255, 255, 255 ) );
+   textLabel6.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel6.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel6.SetBorderSize( 1 );
+   textLabel6.SetMultiLineEdit( false );
+   textLabel6.SetFont( "Arial", 12, false, false );
+
+   textLabel7 = new VoltageLabel( "textLabel7", "textLabel7", this, "IN SERIES" );
+   AddComponent( textLabel7 );
+   textLabel7.SetPosition( 40, 233 );
+   textLabel7.SetSize( 80, 30 );
+   textLabel7.SetEditable( false, false );
+   textLabel7.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel7.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel7.SetColor( new Color( 255, 255, 255, 255 ) );
+   textLabel7.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel7.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel7.SetBorderSize( 1 );
+   textLabel7.SetMultiLineEdit( false );
+   textLabel7.SetFont( "Arial", 10, false, false );
+
+   textLabel8 = new VoltageLabel( "textLabel8", "textLabel8", this, "PARALLEL" );
+   AddComponent( textLabel8 );
+   textLabel8.SetPosition( 41, 253 );
+   textLabel8.SetSize( 80, 30 );
+   textLabel8.SetEditable( false, false );
+   textLabel8.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel8.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel8.SetColor( new Color( 255, 255, 255, 255 ) );
+   textLabel8.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel8.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel8.SetBorderSize( 1 );
+   textLabel8.SetMultiLineEdit( false );
+   textLabel8.SetFont( "Arial", 10, false, false );
+
+   SetSkin( "205d1dfe24b8411f9e930809a52763ac" );
 }
 
 //-------------------------------------------------------------------------------
@@ -74,7 +185,7 @@ public void Initialize()
 {
    // add your own code here
    mConfig = (int)mSwitchConfig.GetValue();
-   mDelayMod.SetGlideTime(0.005f);
+   //mDelayMod.SetGlideTime(0.00005f);
 
 
 }
@@ -278,12 +389,12 @@ public void ProcessSample()
 
 
    double inputSignal = mInputJack.GetValue();
-   double outputSignal;
+   double outputSignal = 0.f;
    
    
    if (mModFreq.IsConnected())
    {  
-      modAmount = (mModFreq.GetValue() / 5.f) * 100.f;
+      modAmount = (mModFreq.GetValue() / 5.f) * 500.f;
       mDelayMod.SetValue(mCenterFreq + modAmount);
       mDelay = mDelayMod.GetSmoothValue();
       
@@ -301,16 +412,16 @@ public void ProcessSample()
    
    
    
-   if(mConfig == 0) // in series
+   if(mConfig == 1) // in series
    {
-      outputSignal = mComb3.process(mComb2.process(mComb1.process(inputSignal, (int)mDelay), (int)mDelay * 2), (int)mDelay * 4);
+      outputSignal = mComb3.process(mComb2.process(mComb1.process(inputSignal, (int)mDelay), (int)mDelay * 2), (int)mDelay * 4) * 2.3f;
       
    }
-   else // parallel
+   if(mConfig == 0) // parallel
    {
-      outputSignal = mComb1.process(inputSignal, (int)mDelay) * 0.6 + 
-      mComb2.process(inputSignal, (int)mDelay * 2) * 0.6 + 
-      mComb3.process(inputSignal,(int) mDelay * 4) * 0.6;
+      outputSignal = (mComb1.process(inputSignal, (int)mDelay) + 
+      mComb2.process(inputSignal, (int)mDelay * 2) + 
+      mComb3.process(inputSignal,(int) mDelay * 4)) * 0.5;
    
    }
    
@@ -411,6 +522,14 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
+private VoltageLabel textLabel8;
+private VoltageLabel textLabel7;
+private VoltageLabel textLabel6;
+private VoltageLabel textLabel5;
+private VoltageLabel textLabel4;
+private VoltageLabel textLabel3;
+private VoltageLabel textLabel2;
+private VoltageLabel textLabel1;
 private VoltageAudioJack mModFreq;
 private VoltageSwitch mSwitchConfig;
 private VoltageKnob mKnobFreq1;
@@ -419,9 +538,11 @@ private VoltageAudioJack mInputJack;
 
 
 // Add your own variables and functions here
-Combfilter mComb1 = new Combfilter(8000);
-Combfilter mComb2 = new Combfilter(8000);
-Combfilter mComb3 = new Combfilter(8000);
+final int mDelayMax = 9000;
+
+Combfilter mComb1 = new Combfilter(mDelayMax);
+Combfilter mComb2 = new Combfilter(mDelayMax);
+Combfilter mComb3 = new Combfilter(mDelayMax);
 
 double modAmount = 1.f;
 
