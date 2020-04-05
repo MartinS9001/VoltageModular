@@ -59,7 +59,8 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    mModFreq.SetSize( 37, 37 );
    mModFreq.SetSkin( "Jack Straight" );
 
-   SetSkin( "05df95e93eb1425583e366ea585b0832" );
+
+   SetSkin( "fe9821e2d92340c7855bf3b2341bc5e8" );
 }
 
 //-------------------------------------------------------------------------------
@@ -73,6 +74,7 @@ public void Initialize()
 {
    // add your own code here
    mConfig = (int)mSwitchConfig.GetValue();
+   mDelayMod.SetGlideTime(0.005f);
 
 
 }
@@ -281,8 +283,9 @@ public void ProcessSample()
    
    if (mModFreq.IsConnected())
    {  
-      modAmount = (mModFreq.GetValue() / 5.f) * 10.f;
-      mDelay = mCenterFreq * modAmount;
+      modAmount = (mModFreq.GetValue() / 5.f) * 100.f;
+      mDelayMod.SetValue(mCenterFreq + modAmount);
+      mDelay = mDelayMod.GetSmoothValue();
       
    }
    
@@ -424,6 +427,8 @@ double modAmount = 1.f;
 
 double mDelay = 1.f;
 double mCenterFreq = 1.f;
+
+SmoothValue mDelayMod = new SmoothValue();
 
 int mConfig = 0;
 
