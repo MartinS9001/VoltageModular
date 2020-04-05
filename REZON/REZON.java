@@ -22,7 +22,7 @@ public class REZON extends VoltageModule
 
 public REZON( long moduleID, VoltageObjects voltageObjects )
 {
-   super( moduleID, voltageObjects, "My Company", "REZON", ModuleType.ModuleType_Effect, 2.0 );
+   super( moduleID, voltageObjects, "My Company", "REZON", ModuleType.ModuleType_Processor, 2.0 );
 
 
    mInputJack = new VoltageAudioJack( "mInputJack", "INPUT", this, JackType.JackType_AudioInput );
@@ -61,7 +61,7 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
 
    textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "R E Z O N" );
    AddComponent( textLabel1 );
-   textLabel1.SetPosition( 29, 17 );
+   textLabel1.SetPosition( 31, 17 );
    textLabel1.SetSize( 80, 30 );
    textLabel1.SetEditable( false, false );
    textLabel1.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
@@ -395,7 +395,7 @@ public void ProcessSample()
    if (mModFreq.IsConnected())
    {  
       modAmount = (mModFreq.GetValue() / 5.f) * 500.f;
-      mDelayMod.SetValue(mCenterFreq + modAmount);
+      mDelayMod.SetValue(abs(mCenterFreq + modAmount));
       mDelay = mDelayMod.GetSmoothValue();
       
    }
@@ -538,7 +538,7 @@ private VoltageAudioJack mInputJack;
 
 
 // Add your own variables and functions here
-final int mDelayMax = 9000;
+final int mDelayMax = 10000;
 
 Combfilter mComb1 = new Combfilter(mDelayMax);
 Combfilter mComb2 = new Combfilter(mDelayMax);
