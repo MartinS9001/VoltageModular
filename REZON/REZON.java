@@ -171,6 +171,34 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel8.SetMultiLineEdit( false );
    textLabel8.SetFont( "Arial", 10, false, false );
 
+   textLabel9 = new VoltageLabel( "textLabel9", "textLabel9", this, "FILTER" );
+   AddComponent( textLabel9 );
+   textLabel9.SetPosition( 94, 145 );
+   textLabel9.SetSize( 50, 30 );
+   textLabel9.SetEditable( false, false );
+   textLabel9.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel9.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel9.SetColor( new Color( 255, 255, 255, 255 ) );
+   textLabel9.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel9.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel9.SetBorderSize( 1 );
+   textLabel9.SetMultiLineEdit( false );
+   textLabel9.SetFont( "Arial", 12, false, false );
+
+   textLabel10 = new VoltageLabel( "textLabel10", "textLabel10", this, "DELAY" );
+   AddComponent( textLabel10 );
+   textLabel10.SetPosition( 93, 155 );
+   textLabel10.SetSize( 50, 30 );
+   textLabel10.SetEditable( false, false );
+   textLabel10.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel10.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel10.SetColor( new Color( 255, 255, 255, 255 ) );
+   textLabel10.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel10.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel10.SetBorderSize( 1 );
+   textLabel10.SetMultiLineEdit( false );
+   textLabel10.SetFont( "Arial", 12, false, false );
+
    SetSkin( "9a4e55f5d0cc4f488a6b6735091b9707" );
 }
 
@@ -526,6 +554,8 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
+private VoltageLabel textLabel10;
+private VoltageLabel textLabel9;
 private VoltageLabel textLabel8;
 private VoltageLabel textLabel7;
 private VoltageLabel textLabel6;
@@ -568,6 +598,8 @@ public class Combfilter
 
    double bX0[];
    double bY0[];
+   
+   SmoothValue output = new SmoothValue();
 
    
    public Combfilter(int maxD)
@@ -599,12 +631,14 @@ public class Combfilter
       if (rIndex >= (delay -1)) rIndex = 0;
 
       double y0 = a*signal + b*bX0[rIndex] + c*bY0[rIndex];
+      output.SetValue(y0);
 
       bX0[rIndex] = signal;
       bY0[rIndex] = y0;
       
       rIndex = rIndex+1;
       
+      //return output.GetValue();
       return y0;
    
    }
