@@ -27,19 +27,19 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
 
    mInputJack = new VoltageAudioJack( "mInputJack", "INPUT", this, JackType.JackType_AudioInput );
    AddComponent( mInputJack );
-   mInputJack.SetPosition( 48, 62 );
+   mInputJack.SetPosition( 48, 82 );
    mInputJack.SetSize( 37, 37 );
    mInputJack.SetSkin( "Jack Straight" );
 
    mOutputJack = new VoltageAudioJack( "mOutputJack", "OUTPUT", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputJack );
-   mOutputJack.SetPosition( 48, 293 );
+   mOutputJack.SetPosition( 48, 313 );
    mOutputJack.SetSize( 37, 37 );
    mOutputJack.SetSkin( "Jack Straight" );
 
    mKnobFreq1 = new VoltageKnob( "knob1", "knob1", this, 1, 2000, 1 );
    AddComponent( mKnobFreq1 );
-   mKnobFreq1.SetPosition( 35, 111 );
+   mKnobFreq1.SetPosition( 35, 131 );
    mKnobFreq1.SetSize( 65, 65 );
    mKnobFreq1.SetSkin( "Cosmo Large Black" );
    mKnobFreq1.SetRange( 1, 2000, 1, false, 0 );
@@ -49,19 +49,19 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
 
    mSwitchConfig = new VoltageSwitch( "mSwitchConfig", "Configuration", this, 0 );
    AddComponent( mSwitchConfig );
-   mSwitchConfig.SetPosition( 28, 241 );
+   mSwitchConfig.SetPosition( 28, 261 );
    mSwitchConfig.SetSize( 35, 35 );
    mSwitchConfig.SetSkin( "2-State Silver" );
 
    mModFreq = new VoltageAudioJack( "mModFreq", "CV IN FILTER FREQ", this, JackType.JackType_AudioInput );
    AddComponent( mModFreq );
-   mModFreq.SetPosition( 48, 185 );
+   mModFreq.SetPosition( 48, 205 );
    mModFreq.SetSize( 37, 37 );
    mModFreq.SetSkin( "Jack Straight" );
 
    textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "R E Z O N" );
    AddComponent( textLabel1 );
-   textLabel1.SetPosition( 31, 17 );
+   textLabel1.SetPosition( 31, 37 );
    textLabel1.SetSize( 80, 30 );
    textLabel1.SetEditable( false, false );
    textLabel1.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
@@ -75,7 +75,7 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
 
    textLabel2 = new VoltageLabel( "textLabel2", "textLabel2", this, "INPUT" );
    AddComponent( textLabel2 );
-   textLabel2.SetPosition( 69, 66 );
+   textLabel2.SetPosition( 69, 86 );
    textLabel2.SetSize( 73, 30 );
    textLabel2.SetEditable( false, false );
    textLabel2.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
@@ -89,7 +89,7 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
 
    textLabel3 = new VoltageLabel( "textLabel3", "textLabel3", this, "MOD" );
    AddComponent( textLabel3 );
-   textLabel3.SetPosition( 66, 188 );
+   textLabel3.SetPosition( 66, 208 );
    textLabel3.SetSize( 63, 30 );
    textLabel3.SetEditable( false, false );
    textLabel3.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
@@ -103,7 +103,7 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
 
    textLabel4 = new VoltageLabel( "textLabel4", "textLabel4", this, "OUTPUT" );
    AddComponent( textLabel4 );
-   textLabel4.SetPosition( 78, 297 );
+   textLabel4.SetPosition( 78, 317 );
    textLabel4.SetSize( 63, 30 );
    textLabel4.SetEditable( false, false );
    textLabel4.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
@@ -117,7 +117,7 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
 
    textLabel5 = new VoltageLabel( "textLabel5", "textLabel5", this, "FREQ" );
    AddComponent( textLabel5 );
-   textLabel5.SetPosition( 60, 178 );
+   textLabel5.SetPosition( 60, 198 );
    textLabel5.SetSize( 80, 30 );
    textLabel5.SetEditable( false, false );
    textLabel5.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
@@ -131,7 +131,7 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
 
    textLabel6 = new VoltageLabel( "textLabel6", "textLabel6", this, "INPUT" );
    AddComponent( textLabel6 );
-   textLabel6.SetPosition( 63, 199 );
+   textLabel6.SetPosition( 63, 219 );
    textLabel6.SetSize( 76, 30 );
    textLabel6.SetEditable( false, false );
    textLabel6.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
@@ -145,7 +145,7 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
 
    textLabel7 = new VoltageLabel( "textLabel7", "textLabel7", this, "IN SERIES" );
    AddComponent( textLabel7 );
-   textLabel7.SetPosition( 40, 233 );
+   textLabel7.SetPosition( 40, 253 );
    textLabel7.SetSize( 80, 30 );
    textLabel7.SetEditable( false, false );
    textLabel7.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
@@ -159,7 +159,7 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
 
    textLabel8 = new VoltageLabel( "textLabel8", "textLabel8", this, "PARALLEL" );
    AddComponent( textLabel8 );
-   textLabel8.SetPosition( 41, 253 );
+   textLabel8.SetPosition( 41, 273 );
    textLabel8.SetSize( 80, 30 );
    textLabel8.SetEditable( false, false );
    textLabel8.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
@@ -171,7 +171,7 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel8.SetMultiLineEdit( false );
    textLabel8.SetFont( "Arial", 10, false, false );
 
-   SetSkin( "205d1dfe24b8411f9e930809a52763ac" );
+   SetSkin( "9a4e55f5d0cc4f488a6b6735091b9707" );
 }
 
 //-------------------------------------------------------------------------------
@@ -225,6 +225,10 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
          {
             mDelay = doubleValue;
             mCenterFreq = doubleValue;
+            
+            //double mValueInFreq// mDelay = exp(-2*HALF_PI*freq/SampleRate);
+            
+           // mFreqDisplay.SetValue(mDelay);
          }
       }
       break;
@@ -601,7 +605,7 @@ public class Combfilter
       
       rIndex = rIndex+1;
       
-      return y0 * 0.7;
+      return y0;
    
    }
    

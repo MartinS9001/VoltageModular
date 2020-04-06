@@ -22,7 +22,7 @@ public class REZON extends VoltageModule
 
 public REZON( long moduleID, VoltageObjects voltageObjects )
 {
-   super( moduleID, voltageObjects, "My Company", "REZON", ModuleType.ModuleType_Effect, 2.0 );
+   super( moduleID, voltageObjects, "My Company", "REZON", ModuleType.ModuleType_Processor, 2.0 );
 
 
    mInputJack = new VoltageAudioJack( "mInputJack", "INPUT", this, JackType.JackType_AudioInput );
@@ -171,7 +171,14 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel8.SetMultiLineEdit( false );
    textLabel8.SetFont( "Arial", 10, false, false );
 
-   SetSkin( "205d1dfe24b8411f9e930809a52763ac" );
+   mFreqDisplay = new VoltageDigitalCounter( "mFreqDisplay", "FilterFreq", this, 5 );
+   AddComponent( mFreqDisplay );
+   mFreqDisplay.SetPosition( 5, 326 );
+   mFreqDisplay.SetSize( 42, 33 );
+   mFreqDisplay.SetSkin( "Gray" );
+   mFreqDisplay.SetJustificationFlags( VoltageDigitalCounter.Justification.Centered );
+
+   SetSkin( "9a4e55f5d0cc4f488a6b6735091b9707" );
 }
 
 //-------------------------------------------------------------------------------
@@ -225,6 +232,10 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
          {
             mDelay = doubleValue;
             mCenterFreq = doubleValue;
+            
+            //double mValueInFreq// mDelay = exp(-2*HALF_PI*freq/SampleRate);
+            
+           // mFreqDisplay.SetValue(mDelay);
          }
       }
       break;
@@ -522,6 +533,7 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
+private VoltageDigitalCounter mFreqDisplay;
 private VoltageLabel textLabel8;
 private VoltageLabel textLabel7;
 private VoltageLabel textLabel6;
@@ -601,7 +613,7 @@ public class Combfilter
       
       rIndex = rIndex+1;
       
-      return y0 * 0.7;
+      return y0;
    
    }
    
