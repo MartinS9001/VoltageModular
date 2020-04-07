@@ -199,7 +199,14 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel10.SetMultiLineEdit( false );
    textLabel10.SetFont( "Arial", 12, false, false );
 
-   SetSkin( "9a4e55f5d0cc4f488a6b6735091b9707" );
+   image1 = new VoltageImage( "image1", "image1", this, false );
+   AddComponent( image1 );
+   image1.SetPosition( 23, 6 );
+   image1.SetSize( 93, 25 );
+   image1.SetCurrentImage( "image image.png" );
+
+
+   SetSkin( "4ddedb68de1148d58b1c88de6db55d09" );
 }
 
 //-------------------------------------------------------------------------------
@@ -554,6 +561,7 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
+private VoltageImage image1;
 private VoltageLabel textLabel10;
 private VoltageLabel textLabel9;
 private VoltageLabel textLabel8;
