@@ -26,7 +26,7 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
 
 
 
-   SetSkin( "e0866f9d64a648909078b21a37838931" );
+   SetSkin( "daed73141d73492ab734145ecd596eae" );
 }
 
 //-------------------------------------------------------------------------------
@@ -330,7 +330,68 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Add your own variables and functions here
+public double Noise(int x)
+{
+   x = (x<<13) ^ x;
+   return (1.0 - ( (x * (x * x * 15731 + 789221) + 1376312589) & 0x7fffffff) / 1073741824.0); 
+   
+}
 
+public double CosineInt(double a, double b, double x)
+{
+   double ft = x * Values.PI;
+   double f = (1 - Math.cos(ft)) * 0.5f;
+   
+   return a * (1 - f) + b * f;
+}
+
+public double SmoothedNoise(double x)
+{
+   return Noise((int)x)/2 + Noise((int)x-1)/4 + Noise((int)x+1)/4;
+}
+
+public double InterpolatedNoise(double x)
+{
+   int intX = (int)x;
+   double fracX = x - intX;
+   
+   double v1 = SmoothedNoise(intX);
+   double v2 = SmoothedNoise(intX+1);
+   
+   return CosineInt(v1, v2, fracX);
+}
+
+
+public class Perlin
+{
+   double mTotal = 0.f;
+   double mPersistence = 0.f;
+   
+   int mNumberOfOctaves = 8;
+   
+   
+
+   
+   public Perlin(int maxD)
+   {
+      
+   }
+   
+   public void reset()
+   {
+      
+      
+      
+   }
+   
+   public double process(double signal)
+   {
+      
+      return 0;
+   
+   }
+   
+}
 
 
 
