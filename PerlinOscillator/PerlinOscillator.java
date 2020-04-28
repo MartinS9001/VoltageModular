@@ -16,17 +16,23 @@ import java.awt.*;
 
 
 
-public class MyModule extends VoltageModule
+public class PerlinNoise extends VoltageModule
 
 {
 
-public MyModule( long moduleID, VoltageObjects voltageObjects )
+public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 {
-   super( moduleID, voltageObjects, "My Company", "My Module", ModuleType.ModuleType_Utility, 2.0 );
+   super( moduleID, voltageObjects, "My Company", "PerlinNoise", ModuleType.ModuleType_Utility, 2.4 );
 
 
+   mOutputNoise1 = new VoltageAudioJack( "mOutputNoise1", "mOutputNoise1", this, JackType.JackType_AudioOutput );
+   AddComponent( mOutputNoise1 );
+   mOutputNoise1.SetPosition( 63, 285 );
+   mOutputNoise1.SetSize( 37, 37 );
+   mOutputNoise1.SetSkin( "Jack Round" );
 
-   SetSkin( "daed73141d73492ab734145ecd596eae" );
+
+   SetSkin( "e760aa7983ad40cab6b887c8a0502d0a" );
 }
 
 //-------------------------------------------------------------------------------
@@ -39,7 +45,7 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
 public void Initialize()
 {
    // add your own code here
-
+   mNoise.reset();
 
 
 }
@@ -234,7 +240,9 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
 public void ProcessSample()
 {
    // add your own code here
-
+   mOutputNoise1.SetValue(mNoise.process(mT));
+   
+   mT+=0.01;
 
 
 }
@@ -327,9 +335,14 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
+private VoltageAudioJack mOutputNoise1;
 
 
 // Add your own variables and functions here
+Perlin mNoise = new Perlin(0.5, 8);
+double mT = 0.0f;
+
+
 public double Noise(int x)
 {
    x = (x<<13) ^ x;
@@ -365,29 +378,39 @@ public double InterpolatedNoise(double x)
 public class Perlin
 {
    double mTotal = 0.f;
-   double mPersistence = 0.f;
+   double mPersistence = 0.25f;
    
    int mNumberOfOctaves = 8;
    
    
 
    
-   public Perlin(int maxD)
+   public Perlin(double Persistence, int NumberOfOctaves)
    {
+      mPersistence = Persistence;
+      mNumberOfOctaves = NumberOfOctaves;
       
    }
    
    public void reset()
    {
-      
+      mTotal = 0.0f;
       
       
    }
    
-   public double process(double signal)
+   public double process(double x)
    {
+      for(int i = 0; i < mNumberOfOctaves; i++)
+      {
+         double freq = Math.pow(2,i);
+         double amp = Math.pow(mPersistence, i);
+         
+         mTotal += InterpolatedNoise(x * freq) * amp;
       
-      return 0;
+      }
+      
+      return mTotal;
    
    }
    
