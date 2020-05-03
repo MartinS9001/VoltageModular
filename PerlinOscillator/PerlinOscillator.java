@@ -31,8 +31,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    mOutputNoise1.SetSize( 37, 37 );
    mOutputNoise1.SetSkin( "Jack Round" );
 
-
-   SetSkin( "59d108f7dd984c08b8e5adcfb3801810" );
+   SetSkin( "9c4c783cd9124a409a27a89d1e118e45" );
 }
 
 //-------------------------------------------------------------------------------
@@ -240,8 +239,11 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
 public void ProcessSample()
 {
    // add your own code here
-   mOutputNoise1.SetValue(mNoise.process(mT));
    
+   //A = InterpolatedNoise(c);
+   mOutputNoise1.SetValue(mNoise.process(mT)*5.f);
+   //mOutputNoise1.SetValue(A);
+   c++;
    mT+=0.01;
 
 
@@ -339,13 +341,16 @@ private VoltageAudioJack mOutputNoise1;
 
 
 // Add your own variables and functions here
-Perlin mNoise = new Perlin(0.01, 8);
+Perlin mNoise = new Perlin(0.5, 16);
 double mT = 0.0f;
+int c = 0;
+double A = 0.f;
 
 
 public double Noise(int x)
 {
    x = (x<<13) ^ x;
+   
    return (1.0 - ( (x * (x * x * 15731 + 789221) + 1376312589) & 0x7fffffff) / 1073741824.0); 
    
 }
@@ -358,9 +363,9 @@ public double CosineInt(double a, double b, double x)
    return a * (1 - f) + b * f;
 }
 
-public double SmoothedNoise(double x)
+public double SmoothedNoise(int x)
 {
-   return Noise((int)x)/2 + Noise((int)x-1)/4 + Noise((int)x+1)/4;
+   return Noise(x)/2 + Noise(x-1)/4 + Noise(x+1)/4;
 }
 
 public double InterpolatedNoise(double x)
@@ -401,12 +406,13 @@ public class Perlin
    
    public double process(double x)
    {
+      mTotal = 0;
       for(int i = 0; i < mNumberOfOctaves; i++)
       {
          double freq = Math.pow(2,i);
          double amp = Math.pow(mPersistence, i);
          
-         mTotal += InterpolatedNoise(x * freq) * amp;
+         mTotal = mTotal + InterpolatedNoise(x * freq) * amp;
       
       }
       
