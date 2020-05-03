@@ -206,7 +206,7 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    image1.SetCurrentImage( "image image.png" );
 
 
-   SetSkin( "4ddedb68de1148d58b1c88de6db55d09" );
+   SetSkin( "99e34283c2b844e486027dabe778a124" );
 }
 
 //-------------------------------------------------------------------------------
