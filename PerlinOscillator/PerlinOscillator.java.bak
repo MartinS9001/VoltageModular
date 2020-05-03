@@ -22,17 +22,17 @@ public class PerlinNoise extends VoltageModule
 
 public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 {
-   super( moduleID, voltageObjects, "My Company", "PerlinNoise", ModuleType.ModuleType_Utility, 2.0 );
+   super( moduleID, voltageObjects, "My Company", "PerlinNoise", ModuleType.ModuleType_Utility, 2.4 );
 
 
    mOutputNoise1 = new VoltageAudioJack( "mOutputNoise1", "mOutputNoise1", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise1 );
-   mOutputNoise1.SetPosition( 48, 272 );
+   mOutputNoise1.SetPosition( 63, 285 );
    mOutputNoise1.SetSize( 37, 37 );
-   mOutputNoise1.SetSkin( "Jack Straight" );
+   mOutputNoise1.SetSkin( "Jack Round" );
 
 
-   SetSkin( "ceec33b0cbc14d4eb319f973b7cc21a1" );
+   SetSkin( "59d108f7dd984c08b8e5adcfb3801810" );
 }
 
 //-------------------------------------------------------------------------------
@@ -339,7 +339,7 @@ private VoltageAudioJack mOutputNoise1;
 
 
 // Add your own variables and functions here
-Perlin mNoise = new Perlin(0.5, 8);
+Perlin mNoise = new Perlin(0.01, 8);
 double mT = 0.0f;
 
 

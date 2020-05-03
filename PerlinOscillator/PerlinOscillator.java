@@ -32,7 +32,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    mOutputNoise1.SetSkin( "Jack Round" );
 
 
-   SetSkin( "e760aa7983ad40cab6b887c8a0502d0a" );
+   SetSkin( "59d108f7dd984c08b8e5adcfb3801810" );
 }
 
 //-------------------------------------------------------------------------------
@@ -339,7 +339,7 @@ private VoltageAudioJack mOutputNoise1;
 
 
 // Add your own variables and functions here
-Perlin mNoise = new Perlin(0.5, 8);
+Perlin mNoise = new Perlin(0.01, 8);
 double mT = 0.0f;
 
 
