@@ -194,7 +194,7 @@ public Grinder( long moduleID, VoltageObjects voltageObjects )
    textLabel8.SetFont( "Arial", 10, false, false );
 
 
-   SetSkin( "1c0ac07baee544c58a0c007c1f731885" );
+   SetSkin( "29979b361fe64d59b763098fea151e05" );
 }
 
 //-------------------------------------------------------------------------------
@@ -489,7 +489,7 @@ public void ProcessSample()
       {
          mS1Gain.SetValue(0.0);
          mS2Gain.SetValue(0.0);
-         mS3Gain.SetValue(1.0);
+         mS3Gain.SetValue(1.2);
       }
       
       
@@ -497,7 +497,7 @@ public void ProcessSample()
       
       
       
-      outputJack.SetValue(signal);
+      outputJack.SetValue(signal*5.f);
    }
 
 
