@@ -22,16 +22,40 @@ public class PerlinNoise extends VoltageModule
 
 public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 {
-   super( moduleID, voltageObjects, "My Company", "PerlinNoise", ModuleType.ModuleType_Utility, 2.4 );
+   super( moduleID, voltageObjects, "My Company", "PerlinNoise", ModuleType.ModuleType_Utility, 3.6 );
 
 
    mOutputNoise1 = new VoltageAudioJack( "mOutputNoise1", "mOutputNoise1", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise1 );
-   mOutputNoise1.SetPosition( 63, 285 );
+   mOutputNoise1.SetPosition( 109, 146 );
    mOutputNoise1.SetSize( 37, 37 );
    mOutputNoise1.SetSkin( "Jack Round" );
 
-   SetSkin( "9c4c783cd9124a409a27a89d1e118e45" );
+   mOutputNoise2 = new VoltageAudioJack( "mOutputNoise2", "mOutputNoise2", this, JackType.JackType_AudioOutput );
+   AddComponent( mOutputNoise2 );
+   mOutputNoise2.SetPosition( 38, 247 );
+   mOutputNoise2.SetSize( 37, 37 );
+   mOutputNoise2.SetSkin( "Jack Round" );
+
+   mOutputNoise3 = new VoltageAudioJack( "mOutputNoise3", "mOutputNoise3", this, JackType.JackType_AudioOutput );
+   AddComponent( mOutputNoise3 );
+   mOutputNoise3.SetPosition( 185, 239 );
+   mOutputNoise3.SetSize( 37, 37 );
+   mOutputNoise3.SetSkin( "Jack Round" );
+
+   mOutputNoise4 = new VoltageAudioJack( "mOutputNoise4", "mOutputNoise4", this, JackType.JackType_AudioOutput );
+   AddComponent( mOutputNoise4 );
+   mOutputNoise4.SetPosition( 24, 34 );
+   mOutputNoise4.SetSize( 37, 37 );
+   mOutputNoise4.SetSkin( "Jack Round" );
+
+   mOutputNoise5 = new VoltageAudioJack( "mOutputNoise5", "mOutputNoise5", this, JackType.JackType_AudioOutput );
+   AddComponent( mOutputNoise5 );
+   mOutputNoise5.SetPosition( 189, 35 );
+   mOutputNoise5.SetSize( 37, 37 );
+   mOutputNoise5.SetSkin( "Jack Round" );
+
+   SetSkin( "332484f6834f4fb980e009e5bfe361e9" );
 }
 
 //-------------------------------------------------------------------------------
@@ -44,7 +68,11 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 public void Initialize()
 {
    // add your own code here
-   mNoise.reset();
+   mNoise1.reset();
+   mNoise2.reset();
+   mNoise3.reset();
+   mNoise4.reset();
+   mNoise5.reset();
 
 
 }
@@ -240,11 +268,15 @@ public void ProcessSample()
 {
    // add your own code here
    
-   //A = InterpolatedNoise(c);
-   mOutputNoise1.SetValue(mNoise.process(mT)*5.f);
-   //mOutputNoise1.SetValue(A);
-   c++;
-   mT+=0.01;
+   
+   mOutputNoise1.SetValue(mNoise1.process(mT)*5.f);
+   mOutputNoise2.SetValue(mNoise2.process(mT)*5.f);
+   mOutputNoise3.SetValue(mNoise3.process(mT)*5.f);
+   mOutputNoise4.SetValue(mNoise4.process(mT)*5.f);
+   mOutputNoise5.SetValue(mNoise5.process(mT)*5.f);
+   
+   
+   mT+=0.001;
 
 
 }
@@ -337,63 +369,50 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
+private VoltageAudioJack mOutputNoise5;
+private VoltageAudioJack mOutputNoise4;
+private VoltageAudioJack mOutputNoise3;
+private VoltageAudioJack mOutputNoise2;
 private VoltageAudioJack mOutputNoise1;
 
 
 // Add your own variables and functions here
-Perlin mNoise = new Perlin(0.5, 16);
+Perlin mNoise1 = new Perlin(0.7, 4, 0);
+Perlin mNoise2 = new Perlin(0.7, 32, 1);
+Perlin mNoise3 = new Perlin(0.7, 16, 2);
+Perlin mNoise4 = new Perlin(0.7, 32, 3);
+Perlin mNoise5 = new Perlin(0.7, 8, 4);
+
+
 double mT = 0.0f;
-int c = 0;
-double A = 0.f;
 
 
-public double Noise(int x)
-{
-   x = (x<<13) ^ x;
-   
-   return (1.0 - ( (x * (x * x * 15731 + 789221) + 1376312589) & 0x7fffffff) / 1073741824.0); 
-   
-}
 
-public double CosineInt(double a, double b, double x)
-{
-   double ft = x * Values.PI;
-   double f = (1 - Math.cos(ft)) * 0.5f;
-   
-   return a * (1 - f) + b * f;
-}
 
-public double SmoothedNoise(int x)
-{
-   return Noise(x)/2 + Noise(x-1)/4 + Noise(x+1)/4;
-}
-
-public double InterpolatedNoise(double x)
-{
-   int intX = (int)x;
-   double fracX = x - intX;
-   
-   double v1 = SmoothedNoise(intX);
-   double v2 = SmoothedNoise(intX+1);
-   
-   return CosineInt(v1, v2, fracX);
-}
 
 
 public class Perlin
 {
    double mTotal = 0.f;
-   double mPersistence = 0.25f;
+   double mPersistence = 0.f;
    
-   int mNumberOfOctaves = 8;
+   int mNumberOfOctaves = 0;
    
+   int mPrimeIndex = 0;
    
+   int[] mPrimes = new int[]{15731,
+   64499,
+   57389,
+   59441,
+   51329,
+   90107 };
 
    
-   public Perlin(double Persistence, int NumberOfOctaves)
+   public Perlin(double Persistence, int NumberOfOctaves, int PrimeIndex)
    {
       mPersistence = Persistence;
       mNumberOfOctaves = NumberOfOctaves;
+      mPrimeIndex = PrimeIndex;
       
    }
    
@@ -418,6 +437,39 @@ public class Perlin
       
       return mTotal;
    
+   }
+   
+   
+   public double Noise(int x)
+   {
+      x = (x<<13) ^ x;
+   
+      return (1.0 - ( (x * (x * x * mPrimes[mPrimeIndex] + 789221) + 1376312589) & 0x7fffffff) / 1073741824.0); 
+   
+   }
+
+   public double CosineInt(double a, double b, double x)
+   {
+      double ft = x * Values.PI;
+      double f = (1 - Math.cos(ft)) * 0.5f;
+   
+      return a * (1 - f) + b * f;
+   }
+
+   public double SmoothedNoise(int x)
+   {
+      return Noise(x)/2 + Noise(x-1)/4 + Noise(x+1)/4;
+   }
+
+   public double InterpolatedNoise(double x)
+   {
+      int intX = (int)x;
+      double fracX = x - intX;
+   
+      double v1 = SmoothedNoise(intX);
+      double v2 = SmoothedNoise(intX+1);
+   
+      return CosineInt(v1, v2, fracX);
    }
    
 }
