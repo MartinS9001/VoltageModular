@@ -1,4 +1,4 @@
-package com.mycompany.newmodule;
+package com.hypeaudio.perlinosc;
 
 
 import voltage.controllers.*;
@@ -22,40 +22,41 @@ public class PerlinNoise extends VoltageModule
 
 public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 {
-   super( moduleID, voltageObjects, "My Company", "PerlinNoise", ModuleType.ModuleType_Utility, 3.6 );
+   super( moduleID, voltageObjects, "My Company", "PerlinNoise", ModuleType.ModuleType_Source, 1.4 );
 
 
    mOutputNoise1 = new VoltageAudioJack( "mOutputNoise1", "mOutputNoise1", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise1 );
-   mOutputNoise1.SetPosition( 109, 146 );
-   mOutputNoise1.SetSize( 37, 37 );
-   mOutputNoise1.SetSkin( "Jack Round" );
+   mOutputNoise1.SetPosition( 8, 37 );
+   mOutputNoise1.SetSize( 25, 25 );
+   mOutputNoise1.SetSkin( "Jack Round 25px" );
 
    mOutputNoise2 = new VoltageAudioJack( "mOutputNoise2", "mOutputNoise2", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise2 );
-   mOutputNoise2.SetPosition( 38, 247 );
+   mOutputNoise2.SetPosition( 5, 102 );
    mOutputNoise2.SetSize( 37, 37 );
    mOutputNoise2.SetSkin( "Jack Round" );
 
    mOutputNoise3 = new VoltageAudioJack( "mOutputNoise3", "mOutputNoise3", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise3 );
-   mOutputNoise3.SetPosition( 185, 239 );
+   mOutputNoise3.SetPosition( 5, 172 );
    mOutputNoise3.SetSize( 37, 37 );
    mOutputNoise3.SetSkin( "Jack Round" );
 
    mOutputNoise4 = new VoltageAudioJack( "mOutputNoise4", "mOutputNoise4", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise4 );
-   mOutputNoise4.SetPosition( 24, 34 );
+   mOutputNoise4.SetPosition( 5, 240 );
    mOutputNoise4.SetSize( 37, 37 );
    mOutputNoise4.SetSkin( "Jack Round" );
 
    mOutputNoise5 = new VoltageAudioJack( "mOutputNoise5", "mOutputNoise5", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise5 );
-   mOutputNoise5.SetPosition( 189, 35 );
+   mOutputNoise5.SetPosition( 5, 313 );
    mOutputNoise5.SetSize( 37, 37 );
    mOutputNoise5.SetSkin( "Jack Round" );
 
-   SetSkin( "332484f6834f4fb980e009e5bfe361e9" );
+
+   SetSkin( "a98308ff2e134b53b1652d5ef171f119" );
 }
 
 //-------------------------------------------------------------------------------
