@@ -27,36 +27,136 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 
    mOutputNoise1 = new VoltageAudioJack( "mOutputNoise1", "mOutputNoise1", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise1 );
-   mOutputNoise1.SetPosition( 8, 37 );
+   mOutputNoise1.SetPosition( 18, 108 );
    mOutputNoise1.SetSize( 25, 25 );
    mOutputNoise1.SetSkin( "Jack Round 25px" );
 
    mOutputNoise2 = new VoltageAudioJack( "mOutputNoise2", "mOutputNoise2", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise2 );
-   mOutputNoise2.SetPosition( 5, 102 );
-   mOutputNoise2.SetSize( 37, 37 );
-   mOutputNoise2.SetSkin( "Jack Round" );
+   mOutputNoise2.SetPosition( 18, 158 );
+   mOutputNoise2.SetSize( 25, 25 );
+   mOutputNoise2.SetSkin( "Jack Round 25px" );
 
    mOutputNoise3 = new VoltageAudioJack( "mOutputNoise3", "mOutputNoise3", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise3 );
-   mOutputNoise3.SetPosition( 5, 172 );
-   mOutputNoise3.SetSize( 37, 37 );
-   mOutputNoise3.SetSkin( "Jack Round" );
+   mOutputNoise3.SetPosition( 18, 208 );
+   mOutputNoise3.SetSize( 25, 25 );
+   mOutputNoise3.SetSkin( "Jack Round 25px" );
 
    mOutputNoise4 = new VoltageAudioJack( "mOutputNoise4", "mOutputNoise4", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise4 );
-   mOutputNoise4.SetPosition( 5, 240 );
-   mOutputNoise4.SetSize( 37, 37 );
-   mOutputNoise4.SetSkin( "Jack Round" );
+   mOutputNoise4.SetPosition( 18, 258 );
+   mOutputNoise4.SetSize( 25, 25 );
+   mOutputNoise4.SetSkin( "Jack Round 25px" );
 
    mOutputNoise5 = new VoltageAudioJack( "mOutputNoise5", "mOutputNoise5", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise5 );
-   mOutputNoise5.SetPosition( 5, 313 );
-   mOutputNoise5.SetSize( 37, 37 );
-   mOutputNoise5.SetSkin( "Jack Round" );
+   mOutputNoise5.SetPosition( 18, 308 );
+   mOutputNoise5.SetSize( 25, 25 );
+   mOutputNoise5.SetSkin( "Jack Round 25px" );
+
+   mKnobNoise1Frequency = new VoltageKnob( "mKnobNoise1Frequency", "mKnobNoise1Frequency", this, 0.0, 1.0, 0.5 );
+   AddComponent( mKnobNoise1Frequency );
+   mKnobNoise1Frequency.SetPosition( 72, 105 );
+   mKnobNoise1Frequency.SetSize( 27, 27 );
+   mKnobNoise1Frequency.SetSkin( "Plastic Black" );
+   mKnobNoise1Frequency.SetRange( 0.0, 1.0, 0.5, false, 0 );
+   mKnobNoise1Frequency.SetKnobParams( 215, 145 );
+   mKnobNoise1Frequency.DisplayValueInPercent( false );
+   mKnobNoise1Frequency.SetKnobAdjustsRing( true );
+
+   mKnobNoise1Octaves = new VoltageKnob( "mKnobNoise1Octaves", "mKnobNoise1Octaves", this, 1, 24, 1 );
+   AddComponent( mKnobNoise1Octaves );
+   mKnobNoise1Octaves.SetPosition( 45, 81 );
+   mKnobNoise1Octaves.SetSize( 27, 27 );
+   mKnobNoise1Octaves.SetSkin( "Plastic Black" );
+   mKnobNoise1Octaves.SetRange( 1, 24, 1, false, 24 );
+   mKnobNoise1Octaves.SetKnobParams( 215, 145 );
+   mKnobNoise1Octaves.DisplayValueInPercent( false );
+   mKnobNoise1Octaves.SetKnobAdjustsRing( true );
+
+   mKnobNoise1Frequency_1 = new VoltageKnob( "mKnobNoise1Frequency_1", "mKnobNoise1Frequency_1", this, 0.0, 1.0, 0.5 );
+   AddComponent( mKnobNoise1Frequency_1 );
+   mKnobNoise1Frequency_1.SetPosition( 70, 160 );
+   mKnobNoise1Frequency_1.SetSize( 27, 27 );
+   mKnobNoise1Frequency_1.SetSkin( "Plastic Black" );
+   mKnobNoise1Frequency_1.SetRange( 0.0, 1.0, 0.5, false, 0 );
+   mKnobNoise1Frequency_1.SetKnobParams( 215, 145 );
+   mKnobNoise1Frequency_1.DisplayValueInPercent( false );
+   mKnobNoise1Frequency_1.SetKnobAdjustsRing( true );
+
+   mKnobNoise2Octaves = new VoltageKnob( "mKnobNoise2Octaves", "mKnobNoise2Octaves", this, 0.0, 1.0, 0.5 );
+   AddComponent( mKnobNoise2Octaves );
+   mKnobNoise2Octaves.SetPosition( 43, 136 );
+   mKnobNoise2Octaves.SetSize( 27, 27 );
+   mKnobNoise2Octaves.SetSkin( "Plastic Black" );
+   mKnobNoise2Octaves.SetRange( 0.0, 1.0, 0.5, false, 0 );
+   mKnobNoise2Octaves.SetKnobParams( 215, 145 );
+   mKnobNoise2Octaves.DisplayValueInPercent( false );
+   mKnobNoise2Octaves.SetKnobAdjustsRing( true );
+
+   mKnobNoise1Frequency_2 = new VoltageKnob( "mKnobNoise1Frequency_2", "mKnobNoise1Frequency_2", this, 0.0, 1.0, 0.5 );
+   AddComponent( mKnobNoise1Frequency_2 );
+   mKnobNoise1Frequency_2.SetPosition( 70, 207 );
+   mKnobNoise1Frequency_2.SetSize( 27, 27 );
+   mKnobNoise1Frequency_2.SetSkin( "Plastic Black" );
+   mKnobNoise1Frequency_2.SetRange( 0.0, 1.0, 0.5, false, 0 );
+   mKnobNoise1Frequency_2.SetKnobParams( 215, 145 );
+   mKnobNoise1Frequency_2.DisplayValueInPercent( false );
+   mKnobNoise1Frequency_2.SetKnobAdjustsRing( true );
+
+   mKnobNoise3Octaves = new VoltageKnob( "mKnobNoise3Octaves", "mKnobNoise3Octaves", this, 0.0, 1.0, 0.5 );
+   AddComponent( mKnobNoise3Octaves );
+   mKnobNoise3Octaves.SetPosition( 43, 183 );
+   mKnobNoise3Octaves.SetSize( 27, 27 );
+   mKnobNoise3Octaves.SetSkin( "Plastic Black" );
+   mKnobNoise3Octaves.SetRange( 0.0, 1.0, 0.5, false, 0 );
+   mKnobNoise3Octaves.SetKnobParams( 215, 145 );
+   mKnobNoise3Octaves.DisplayValueInPercent( false );
+   mKnobNoise3Octaves.SetKnobAdjustsRing( true );
+
+   mKnobNoise1Frequency_3 = new VoltageKnob( "mKnobNoise1Frequency_3", "mKnobNoise1Frequency_3", this, 0.0, 1.0, 0.5 );
+   AddComponent( mKnobNoise1Frequency_3 );
+   mKnobNoise1Frequency_3.SetPosition( 71, 256 );
+   mKnobNoise1Frequency_3.SetSize( 27, 27 );
+   mKnobNoise1Frequency_3.SetSkin( "Plastic Black" );
+   mKnobNoise1Frequency_3.SetRange( 0.0, 1.0, 0.5, false, 0 );
+   mKnobNoise1Frequency_3.SetKnobParams( 215, 145 );
+   mKnobNoise1Frequency_3.DisplayValueInPercent( false );
+   mKnobNoise1Frequency_3.SetKnobAdjustsRing( true );
+
+   mKnobNoise4Octaves = new VoltageKnob( "mKnobNoise4Octaves", "mKnobNoise4Octaves", this, 0.0, 1.0, 0.5 );
+   AddComponent( mKnobNoise4Octaves );
+   mKnobNoise4Octaves.SetPosition( 44, 232 );
+   mKnobNoise4Octaves.SetSize( 27, 27 );
+   mKnobNoise4Octaves.SetSkin( "Plastic Black" );
+   mKnobNoise4Octaves.SetRange( 0.0, 1.0, 0.5, false, 0 );
+   mKnobNoise4Octaves.SetKnobParams( 215, 145 );
+   mKnobNoise4Octaves.DisplayValueInPercent( false );
+   mKnobNoise4Octaves.SetKnobAdjustsRing( true );
+
+   mKnobNoise1Frequency_4 = new VoltageKnob( "mKnobNoise1Frequency_4", "mKnobNoise1Frequency_4", this, 0.0, 1.0, 0.5 );
+   AddComponent( mKnobNoise1Frequency_4 );
+   mKnobNoise1Frequency_4.SetPosition( 70, 309 );
+   mKnobNoise1Frequency_4.SetSize( 27, 27 );
+   mKnobNoise1Frequency_4.SetSkin( "Plastic Black" );
+   mKnobNoise1Frequency_4.SetRange( 0.0, 1.0, 0.5, false, 0 );
+   mKnobNoise1Frequency_4.SetKnobParams( 215, 145 );
+   mKnobNoise1Frequency_4.DisplayValueInPercent( false );
+   mKnobNoise1Frequency_4.SetKnobAdjustsRing( true );
+
+   mKnobNoise5Octaves = new VoltageKnob( "mKnobNoise5Octaves", "mKnobNoise5Octaves", this, 0.0, 1.0, 0.5 );
+   AddComponent( mKnobNoise5Octaves );
+   mKnobNoise5Octaves.SetPosition( 43, 284 );
+   mKnobNoise5Octaves.SetSize( 27, 27 );
+   mKnobNoise5Octaves.SetSkin( "Plastic Black" );
+   mKnobNoise5Octaves.SetRange( 0.0, 1.0, 0.5, false, 0 );
+   mKnobNoise5Octaves.SetKnobParams( 215, 145 );
+   mKnobNoise5Octaves.DisplayValueInPercent( false );
+   mKnobNoise5Octaves.SetKnobAdjustsRing( true );
 
 
-   SetSkin( "a98308ff2e134b53b1652d5ef171f119" );
+   SetSkin( "cba77359cc2b448c9a93ce70fce1af0d" );
 }
 
 //-------------------------------------------------------------------------------
@@ -109,6 +209,10 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    {
       case Knob_Changed:   // doubleValue is the new VoltageKnob value
       {
+         if(component == mKnobNoise1Octaves)
+         {
+            mNoise1.setOctaves((int)doubleValue);
+         }
       }
       break;
    
@@ -370,6 +474,16 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
+private VoltageKnob mKnobNoise5Octaves;
+private VoltageKnob mKnobNoise1Frequency_4;
+private VoltageKnob mKnobNoise4Octaves;
+private VoltageKnob mKnobNoise1Frequency_3;
+private VoltageKnob mKnobNoise3Octaves;
+private VoltageKnob mKnobNoise1Frequency_2;
+private VoltageKnob mKnobNoise2Octaves;
+private VoltageKnob mKnobNoise1Frequency_1;
+private VoltageKnob mKnobNoise1Octaves;
+private VoltageKnob mKnobNoise1Frequency;
 private VoltageAudioJack mOutputNoise5;
 private VoltageAudioJack mOutputNoise4;
 private VoltageAudioJack mOutputNoise3;
@@ -439,6 +553,18 @@ public class Perlin
       return mTotal;
    
    }
+   
+   public void setOctaves(int newOctValue)
+   {
+      mNumberOfOctaves = newOctValue;
+   }
+   
+   public void setFrequency(int newPerValue)
+   {
+      mPersistence = newPerValue;
+   }
+   
+   
    
    
    public double Noise(int x)
