@@ -39,7 +39,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 
    mOutputNoise3 = new VoltageAudioJack( "mOutputNoise3", "mOutputNoise3", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise3 );
-   mOutputNoise3.SetPosition( 17, 208 );
+   mOutputNoise3.SetPosition( 18, 208 );
    mOutputNoise3.SetSize( 25, 25 );
    mOutputNoise3.SetSkin( "Jack Round 25px" );
 
@@ -67,7 +67,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 
    mKnobNoise1Octaves = new VoltageKnob( "mKnobNoise1Octaves", "mKnobNoise1Octaves", this, 1, 24, 1 );
    AddComponent( mKnobNoise1Octaves );
-   mKnobNoise1Octaves.SetPosition( 45, 81 );
+   mKnobNoise1Octaves.SetPosition( 44, 86 );
    mKnobNoise1Octaves.SetSize( 27, 27 );
    mKnobNoise1Octaves.SetSkin( "Plastic Black" );
    mKnobNoise1Octaves.SetRange( 1, 24, 1, false, 24 );
@@ -87,7 +87,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 
    mKnobNoise2Octaves = new VoltageKnob( "mKnobNoise2Octaves", "mKnobNoise2Octaves", this, 1, 24, 1 );
    AddComponent( mKnobNoise2Octaves );
-   mKnobNoise2Octaves.SetPosition( 43, 136 );
+   mKnobNoise2Octaves.SetPosition( 44, 136 );
    mKnobNoise2Octaves.SetSize( 27, 27 );
    mKnobNoise2Octaves.SetSkin( "Plastic Black" );
    mKnobNoise2Octaves.SetRange( 1, 24, 1, false, 24 );
@@ -107,7 +107,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 
    mKnobNoise3Octaves = new VoltageKnob( "mKnobNoise3Octaves", "mKnobNoise3Octaves", this, 1, 24, 1 );
    AddComponent( mKnobNoise3Octaves );
-   mKnobNoise3Octaves.SetPosition( 43, 183 );
+   mKnobNoise3Octaves.SetPosition( 44, 186 );
    mKnobNoise3Octaves.SetSize( 27, 27 );
    mKnobNoise3Octaves.SetSkin( "Plastic Black" );
    mKnobNoise3Octaves.SetRange( 1, 24, 1, false, 24 );
@@ -127,7 +127,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 
    mKnobNoise4Octaves = new VoltageKnob( "mKnobNoise4Octaves", "mKnobNoise4Octaves", this, 1, 24, 1 );
    AddComponent( mKnobNoise4Octaves );
-   mKnobNoise4Octaves.SetPosition( 44, 232 );
+   mKnobNoise4Octaves.SetPosition( 44, 236 );
    mKnobNoise4Octaves.SetSize( 27, 27 );
    mKnobNoise4Octaves.SetSkin( "Plastic Black" );
    mKnobNoise4Octaves.SetRange( 1, 24, 1, false, 24 );
@@ -147,7 +147,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 
    mKnobNoise5Octaves = new VoltageKnob( "mKnobNoise5Octaves", "mKnobNoise5Octaves", this, 1, 24, 1 );
    AddComponent( mKnobNoise5Octaves );
-   mKnobNoise5Octaves.SetPosition( 43, 286 );
+   mKnobNoise5Octaves.SetPosition( 44, 286 );
    mKnobNoise5Octaves.SetSize( 27, 27 );
    mKnobNoise5Octaves.SetSkin( "Plastic Black" );
    mKnobNoise5Octaves.SetRange( 1, 24, 1, false, 24 );
@@ -155,8 +155,64 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    mKnobNoise5Octaves.DisplayValueInPercent( false );
    mKnobNoise5Octaves.SetKnobAdjustsRing( true );
 
+   textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "P E R L I N N O I S E" );
+   AddComponent( textLabel1 );
+   textLabel1.SetPosition( 10, 26 );
+   textLabel1.SetSize( 80, 30 );
+   textLabel1.SetEditable( false, false );
+   textLabel1.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel1.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel1.SetColor( new Color( 144, 142, 142, 255 ) );
+   textLabel1.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel1.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel1.SetBorderSize( 1 );
+   textLabel1.SetMultiLineEdit( false );
+   textLabel1.SetFont( "Arial", 14, false, false );
 
-   SetSkin( "9d24579916e745da88d4f871af4e7d7a" );
+   textLabel4 = new VoltageLabel( "textLabel4", "textLabel4", this, "hype audio" );
+   AddComponent( textLabel4 );
+   textLabel4.SetPosition( 10, 0 );
+   textLabel4.SetSize( 80, 24 );
+   textLabel4.SetEditable( false, false );
+   textLabel4.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel4.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel4.SetColor( new Color( 144, 142, 142, 255 ) );
+   textLabel4.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel4.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel4.SetBorderSize( 1 );
+   textLabel4.SetMultiLineEdit( false );
+   textLabel4.SetFont( "Arial", 14, false, false );
+
+   textLabel2 = new VoltageLabel( "textLabel2", "textLabel2", this, "Oct" );
+   AddComponent( textLabel2 );
+   textLabel2.SetPosition( 44, 67 );
+   textLabel2.SetSize( 27, 16 );
+   textLabel2.SetEditable( false, false );
+   textLabel2.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel2.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel2.SetColor( new Color( 144, 142, 142, 255 ) );
+   textLabel2.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel2.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel2.SetBorderSize( 1 );
+   textLabel2.SetMultiLineEdit( false );
+   textLabel2.SetFont( "Arial", 14, false, false );
+
+   textLabel3 = new VoltageLabel( "textLabel3", "textLabel3", this, "Per" );
+   AddComponent( textLabel3 );
+   textLabel3.SetPosition( 71, 90 );
+   textLabel3.SetSize( 27, 16 );
+   textLabel3.SetEditable( false, false );
+   textLabel3.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel3.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel3.SetColor( new Color( 144, 142, 142, 255 ) );
+   textLabel3.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel3.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel3.SetBorderSize( 1 );
+   textLabel3.SetMultiLineEdit( false );
+   textLabel3.SetFont( "Arial", 14, false, false );
+
+
+   SetSkin( "7340a6fb36ce4acb9e3609be0ca2d7cd" );
 }
 
 //-------------------------------------------------------------------------------
@@ -435,15 +491,75 @@ public void ProcessSample()
 {
    // add your own code here
    
+   if(mOutputNoise1.IsConnected())
+   {
+      mOutputNoise1.SetValue(mNoise1.process(mT)*5.f);
+      
+      
+   }
+   else
+   {
+      mOutputNoise1.SetValue(0.f);
+      
+   }
    
-   mOutputNoise1.SetValue(mNoise1.process(mT)*5.f);
-   mOutputNoise2.SetValue(mNoise2.process(mT)*5.f);
-   mOutputNoise3.SetValue(mNoise3.process(mT)*5.f);
-   mOutputNoise4.SetValue(mNoise4.process(mT)*5.f);
-   mOutputNoise5.SetValue(mNoise5.process(mT)*5.f);
+   
+   
+   if(mOutputNoise2.IsConnected())
+   {
+      mOutputNoise2.SetValue(mNoise2.process(mT)*5.f);
+      
+   }
+   else
+   {
+      mOutputNoise2.SetValue(0.f);
+      
+   }
+   
+   
+   if(mOutputNoise3.IsConnected())
+   {
+      mOutputNoise3.SetValue(mNoise3.process(mT)*5.f);
+      
+   }
+   else
+   {
+      mOutputNoise3.SetValue(0.f);
+      
+   }
+   
+   
+   if(mOutputNoise4.IsConnected()) 
+   {
+      mOutputNoise4.SetValue(mNoise4.process(mT)*5.f);
+      
+   }
+   else
+   {
+      mOutputNoise4.SetValue(0.f);
+      
+   }
+   
+   
+   if(mOutputNoise5.IsConnected()) 
+   {
+      mOutputNoise5.SetValue(mNoise5.process(mT)*5.f);
+      
+   }
+   else
+   {
+      mOutputNoise5.SetValue(0.f);
+      
+   }
    
    
    mT+=0.001;
+   
+   
+   
+   
+   
+   
 
 
 }
@@ -536,6 +652,10 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
+private VoltageLabel textLabel3;
+private VoltageLabel textLabel2;
+private VoltageLabel textLabel4;
+private VoltageLabel textLabel1;
 private VoltageKnob mKnobNoise5Octaves;
 private VoltageKnob mKnobNoise5Frequency;
 private VoltageKnob mKnobNoise4Octaves;
@@ -562,7 +682,7 @@ Perlin mNoise5 = new Perlin(0.7, 8, 4);
 
 
 double mT = 0.0f;
-
+boolean mIsCounterRunning = false;
 
 
 
