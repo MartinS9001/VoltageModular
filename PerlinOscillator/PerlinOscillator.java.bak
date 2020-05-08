@@ -674,11 +674,11 @@ private VoltageAudioJack mOutputNoise1;
 
 
 // Add your own variables and functions here
-Perlin mNoise1 = new Perlin(0.7, 4, 0);
-Perlin mNoise2 = new Perlin(0.7, 32, 1);
-Perlin mNoise3 = new Perlin(0.7, 16, 2);
-Perlin mNoise4 = new Perlin(0.7, 32, 3);
-Perlin mNoise5 = new Perlin(0.7, 8, 4);
+Perlin mNoise1 = new Perlin(0.5, 4, 0);
+Perlin mNoise2 = new Perlin(0.5, 4, 1);
+Perlin mNoise3 = new Perlin(0.5, 4, 2);
+Perlin mNoise4 = new Perlin(0.5, 4, 3);
+Perlin mNoise5 = new Perlin(0.5, 4, 4);
 
 
 double mT = 0.0f;
@@ -693,9 +693,16 @@ public class Perlin
    double mTotal = 0.f;
    double mPersistence = 0.f;
    
+   
+   
    int mNumberOfOctaves = 0;
    
    int mPrimeIndex = 0;
+   
+   //SmoothValue mOctavesSmooth = new SmoothValue();
+   SmoothValue mPersistanceSmooth = new SmoothValue();
+   
+   Limiter mClamp = new Limiter();
    
    int[] mPrimes = new int[]{15731,
    64499,
@@ -711,11 +718,17 @@ public class Perlin
       mNumberOfOctaves = NumberOfOctaves;
       mPrimeIndex = PrimeIndex;
       
+      //mOctavesSmooth.SetValue(NumberOfOctaves);
+      mPersistanceSmooth.SetValue(Persistence);
+      
+      mClamp.SetThresholdDecibels(-1.f);
+      
    }
    
    public void reset()
    {
       mTotal = 0.0f;
+      mClamp.Reset();
       
       
    }
@@ -726,25 +739,27 @@ public class Perlin
       for(int i = 0; i < mNumberOfOctaves; i++)
       {
          double freq = Math.pow(2,i);
-         double amp = Math.pow(mPersistence, i);
+         double amp = Math.pow(mPersistanceSmooth.GetValue(), i);
          
          mTotal = mTotal + interpolatedNoise(x * freq) * amp;
-         
+         mClamp.ProcessSample(mTotal);
       
       }
-      if (mTotal > 1.f) return 1.f;
-      else return mTotal;
+      //if (mTotal > 1.f) return 1.f;
+      return mTotal;
    
    }
    
    public void setOctaves(int newOctValue)
    {
+      //mOctavesSmooth.SetValue(newOctValue);
       mNumberOfOctaves = newOctValue;
    }
    
    public void setFrequency(double newPerValue)
    {
-      mPersistence = newPerValue;
+      mPersistanceSmooth.SetValue(newPerValue);
+      //mPersistence = newPerValue;
    }
    
    
