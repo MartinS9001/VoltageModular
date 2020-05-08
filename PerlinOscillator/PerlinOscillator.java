@@ -55,12 +55,12 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    mOutputNoise5.SetSize( 25, 25 );
    mOutputNoise5.SetSkin( "Jack Round 25px" );
 
-   mKnobNoise1Frequency = new VoltageKnob( "mKnobNoise1Frequency", "mKnobNoise1Frequency", this, 0.0, 0.6, 0.25 );
+   mKnobNoise1Frequency = new VoltageKnob( "mKnobNoise1Frequency", "mKnobNoise1Frequency", this, 0.0, 0.5, 0.25 );
    AddComponent( mKnobNoise1Frequency );
    mKnobNoise1Frequency.SetPosition( 70, 108 );
    mKnobNoise1Frequency.SetSize( 27, 27 );
    mKnobNoise1Frequency.SetSkin( "Plastic Black" );
-   mKnobNoise1Frequency.SetRange( 0.0, 0.6, 0.25, false, 0 );
+   mKnobNoise1Frequency.SetRange( 0.0, 0.5, 0.25, false, 0 );
    mKnobNoise1Frequency.SetKnobParams( 215, 145 );
    mKnobNoise1Frequency.DisplayValueInPercent( false );
    mKnobNoise1Frequency.SetKnobAdjustsRing( true );
@@ -75,12 +75,12 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    mKnobNoise1Octaves.DisplayValueInPercent( false );
    mKnobNoise1Octaves.SetKnobAdjustsRing( true );
 
-   mKnobNoise2Frequency = new VoltageKnob( "mKnobNoise2Frequency", "mKnobNoise2Frequency", this, 0.0, 0.6, 0.25 );
+   mKnobNoise2Frequency = new VoltageKnob( "mKnobNoise2Frequency", "mKnobNoise2Frequency", this, 0.0, 0.5, 0.25 );
    AddComponent( mKnobNoise2Frequency );
    mKnobNoise2Frequency.SetPosition( 70, 158 );
    mKnobNoise2Frequency.SetSize( 27, 27 );
    mKnobNoise2Frequency.SetSkin( "Plastic Black" );
-   mKnobNoise2Frequency.SetRange( 0.0, 0.6, 0.25, false, 0 );
+   mKnobNoise2Frequency.SetRange( 0.0, 0.5, 0.25, false, 0 );
    mKnobNoise2Frequency.SetKnobParams( 215, 145 );
    mKnobNoise2Frequency.DisplayValueInPercent( false );
    mKnobNoise2Frequency.SetKnobAdjustsRing( true );
@@ -95,12 +95,12 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    mKnobNoise2Octaves.DisplayValueInPercent( false );
    mKnobNoise2Octaves.SetKnobAdjustsRing( true );
 
-   mKnobNoise3Frequency = new VoltageKnob( "mKnobNoise3Frequency", "mKnobNoise3Frequency", this, 0.0, 0.6, 0.25 );
+   mKnobNoise3Frequency = new VoltageKnob( "mKnobNoise3Frequency", "mKnobNoise3Frequency", this, 0.0, 0.5, 0.25 );
    AddComponent( mKnobNoise3Frequency );
    mKnobNoise3Frequency.SetPosition( 70, 208 );
    mKnobNoise3Frequency.SetSize( 27, 27 );
    mKnobNoise3Frequency.SetSkin( "Plastic Black" );
-   mKnobNoise3Frequency.SetRange( 0.0, 0.6, 0.25, false, 0 );
+   mKnobNoise3Frequency.SetRange( 0.0, 0.5, 0.25, false, 0 );
    mKnobNoise3Frequency.SetKnobParams( 215, 145 );
    mKnobNoise3Frequency.DisplayValueInPercent( false );
    mKnobNoise3Frequency.SetKnobAdjustsRing( true );
@@ -115,12 +115,12 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    mKnobNoise3Octaves.DisplayValueInPercent( false );
    mKnobNoise3Octaves.SetKnobAdjustsRing( true );
 
-   mKnobNoise4Frequency = new VoltageKnob( "mKnobNoise4Frequency", "mKnobNoise4Frequency", this, 0.0, 0.6, 0.25 );
+   mKnobNoise4Frequency = new VoltageKnob( "mKnobNoise4Frequency", "mKnobNoise4Frequency", this, 0.0, 0.5, 0.25 );
    AddComponent( mKnobNoise4Frequency );
    mKnobNoise4Frequency.SetPosition( 70, 258 );
    mKnobNoise4Frequency.SetSize( 27, 27 );
    mKnobNoise4Frequency.SetSkin( "Plastic Black" );
-   mKnobNoise4Frequency.SetRange( 0.0, 0.6, 0.25, false, 0 );
+   mKnobNoise4Frequency.SetRange( 0.0, 0.5, 0.25, false, 0 );
    mKnobNoise4Frequency.SetKnobParams( 215, 145 );
    mKnobNoise4Frequency.DisplayValueInPercent( false );
    mKnobNoise4Frequency.SetKnobAdjustsRing( true );
@@ -135,12 +135,12 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    mKnobNoise4Octaves.DisplayValueInPercent( false );
    mKnobNoise4Octaves.SetKnobAdjustsRing( true );
 
-   mKnobNoise5Frequency = new VoltageKnob( "mKnobNoise5Frequency", "mKnobNoise5Frequency", this, 0.0, 0.6, 0.25 );
+   mKnobNoise5Frequency = new VoltageKnob( "mKnobNoise5Frequency", "mKnobNoise5Frequency", this, 0.0, 0.5, 0.25 );
    AddComponent( mKnobNoise5Frequency );
    mKnobNoise5Frequency.SetPosition( 70, 308 );
    mKnobNoise5Frequency.SetSize( 27, 27 );
    mKnobNoise5Frequency.SetSkin( "Plastic Black" );
-   mKnobNoise5Frequency.SetRange( 0.0, 0.6, 0.25, false, 0 );
+   mKnobNoise5Frequency.SetRange( 0.0, 0.5, 0.25, false, 0 );
    mKnobNoise5Frequency.SetKnobParams( 215, 145 );
    mKnobNoise5Frequency.DisplayValueInPercent( false );
    mKnobNoise5Frequency.SetKnobAdjustsRing( true );
@@ -212,7 +212,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    textLabel3.SetFont( "Arial", 14, false, false );
 
 
-   SetSkin( "7340a6fb36ce4acb9e3609be0ca2d7cd" );
+   SetSkin( "391e7ff523da40dc939c55adc3b7c7f5" );
 }
 
 //-------------------------------------------------------------------------------
@@ -308,27 +308,27 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
          
          if(component == mKnobNoise1Frequency)
          {
-            mNoise1.setFrequency((int)doubleValue);
+            mNoise1.setFrequency(doubleValue);
          }
          
          if(component == mKnobNoise2Frequency)
          {
-            mNoise2.setFrequency((int)doubleValue);
+            mNoise2.setFrequency(doubleValue);
          }
          
          if(component == mKnobNoise3Frequency)
          {
-            mNoise3.setFrequency((int)doubleValue);
+            mNoise3.setFrequency(doubleValue);
          }
          
          if(component == mKnobNoise4Frequency)
          {
-            mNoise4.setFrequency((int)doubleValue);
+            mNoise4.setFrequency(doubleValue);
          }
          
          if(component == mKnobNoise5Frequency)
          {
-            mNoise5.setFrequency((int)doubleValue);
+            mNoise5.setFrequency(doubleValue);
          }
          
       }
@@ -729,10 +729,11 @@ public class Perlin
          double amp = Math.pow(mPersistence, i);
          
          mTotal = mTotal + interpolatedNoise(x * freq) * amp;
+         
       
       }
-      
-      return mTotal;
+      if (mTotal > 1.f) return 1.f;
+      else return mTotal;
    
    }
    
