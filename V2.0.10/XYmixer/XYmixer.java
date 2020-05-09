@@ -25,15 +25,18 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
    super( moduleID, voltageObjects, "My Module", ModuleType.ModuleType_Utility, 2.0 );
 
 
-   canvas1 = new VoltageCanvas( "canvas1", "canvas1", this, 118, 214 );
-   AddComponent( canvas1 );
-   canvas1.SetWantsMouseNotifications( false );
-   canvas1.SetPosition( 16, 96 );
-   canvas1.SetSize( 118, 214 );
+   mEllipseXY = new VoltageEllipse( "mEllipseXY", "XYcontroller_1", this );
+   AddComponent( mEllipseXY );
+   mEllipseXY.SetWantsMouseNotifications( true );
+   mEllipseXY.SetPosition( 41, 60 );
+   mEllipseXY.SetSize( 50, 50 );
+   mEllipseXY.SetEllipseColor( new Color( 165, 165, 165, 255 ) );
+   mEllipseXY.SetBorderColor( new Color( 0, 0, 0, 255 ) );
+   mEllipseXY.SetBorderSize( 0 );
 
 
    canBeBypassed = false;
-   SetSkin( "2b9c75b5339141858bed8d1e154317a9" );
+   SetSkin( "1f71fe2595364ca187198d87056b7bfb" );
 }
 
 //-------------------------------------------------------------------------------
@@ -46,7 +49,7 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
 public void Initialize()
 {
    // add your own code here
-
+   StartGuiUpdateTimer();
 
 
 }
@@ -112,11 +115,23 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case GUI_Update_Timer:   // Called every 50ms (by default) if turned on
       {
+         //mEllipseXY.SetPosition(mEllipseXY.GetX() + 1, mEllipseXY.GetY()+1);
+         
+         
+         
       }
       break;
    
       case Object_MouseMove:   // called when mouse is over an object that receives mouse notifications. 'object' parameter is a VoltageMouseKeyFlags object.
-      {
+      {  
+         
+         
+         
+         if(xyMousePressed == true)
+         {
+            
+            mEllipseXY.SetPosition(x, y);
+         }
       }
       break;
    
@@ -127,11 +142,17 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Object_LeftButtonDown:   // called when user left-clicks on an object that receives mouse notifications. 'object' parameter is a VoltageMouseKeyFlags object.
       {
+         if(component == mEllipseXY)
+         {
+            xyMousePressed = true;
+         }
+      
       }
       break;
    
       case Object_LeftButtonUp:   // called when user releases left mouse button on an object that receives mouse notifications. 'object' parameter is a VoltageMouseKeyFlags object.
       {
+         xyMousePressed = false;
       }
       break;
    
@@ -154,7 +175,6 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Canvas_Painting:   // About to paint canvas.  object is a java.awt.Rectangle with painting boundaries
       {
-         draw();
       }
       break;
    
@@ -262,7 +282,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
 public void ProcessSample()
 {
    // add your own code here
-
+   
 
 
 }
@@ -355,21 +375,13 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
-private VoltageCanvas canvas1;
+private VoltageEllipse mEllipseXY;
 
 
 // Add your own variables and functions here
+boolean xyMousePressed = false;
 
-void draw()
-{
-   Graphics2D g = canvas1.GetGraphics();
-   
-   Color bgColor = new Color(54, 54, 74, 255);
-   g.setBackground(bgColor);
-   g.clearRect(0, 0, canvas1.GetWidth(), canvas1.GetHeight());
-}
-
-
+public int x = 1;
 
 
 }
