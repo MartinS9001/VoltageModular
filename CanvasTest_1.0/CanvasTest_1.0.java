@@ -25,11 +25,21 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
    super( moduleID, voltageObjects, "My Company", "My Module", ModuleType.ModuleType_Utility, 2.0 );
 
 
-   canvas1 = new VoltageCanvas( "canvas1", "canvas1", this, 100, 360 );
+   canvas1 = new VoltageCanvas( "canvas1", "canvas1", this, 262, 199 );
    AddComponent( canvas1 );
    canvas1.SetPosition( 0, 0 );
 
-   SetSkin( "3a191230bac744f7b157b83e655daf9c" );
+   knob1 = new VoltageKnob( "knob1", "knob1", this, 0.0, 10, 1 );
+   AddComponent( knob1 );
+   knob1.SetPosition( 50, 263 );
+   knob1.SetSize( 27, 27 );
+   knob1.SetSkin( "Plastic White" );
+   knob1.SetRange( 0.0, 10, 1, false, 10 );
+   knob1.SetKnobParams( 215, 145 );
+   knob1.DisplayValueInPercent( false );
+   knob1.SetKnobAdjustsRing( true );
+
+   SetSkin( "7d459c2eb62e44b181bb4f2fb79510dc" );
 }
 
 //-------------------------------------------------------------------------------
@@ -78,6 +88,10 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    {
       case Knob_Changed:   // doubleValue is the new VoltageKnob value
       {
+         if(component == knob1)
+         {
+            x = (int)doubleValue;
+         }
       }
       break;
    
@@ -108,6 +122,8 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case GUI_Update_Timer:   // Called every 50ms (by default) if turned on
       {
+         
+         canvas1.Invalidate();
       }
       break;
    
@@ -120,7 +136,8 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Canvas_Painting:   // About to paint canvas.  object is a java.awt.Rectangle with painting boundaries
       {
-         draw();
+         draw(x);
+        
       }
       break;
    
@@ -238,7 +255,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
 public void ProcessSample()
 {
    // add your own code here
-
+   
 
 
 }
@@ -331,21 +348,30 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
+private VoltageKnob knob1;
 private VoltageCanvas canvas1;
 
 
 // Add your own variables and functions here
-void draw()
+
+int x = 0;
+
+public void draw(int posx)
 {
    Graphics2D g = canvas1.GetGraphics();
    
-   Color bgColor = new Color(54, 54, 74, 255);
-   g.setBackground(bgColor);
+   //Color bgColor = new Color(54, 54, 74, 255);
+   //g.setBackground(bgColor);
    
-   g.setColor(Color.PINK);
-   g.fillRect(100, 100, 100, 100);
    
-   g.clearRect(0, 0, canvas1.GetWidth(), canvas1.GetHeight());
+   Color rectColor = new Color(255, 255, 255, 255);
+   g.setStroke(new BasicStroke(2));
+   g.setColor(rectColor);
+   g.fillRect(posx, 0, 20, 20);
+   
+   //g.dispose();
+   
+   
 }
 
 
