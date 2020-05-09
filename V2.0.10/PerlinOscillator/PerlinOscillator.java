@@ -256,7 +256,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "c547dfdf09874b06903b9f551ecdb5cf" );
+   SetSkin( "786b18f45ed940a3a2e8a7a9a3124d1b" );
 }
 
 //-------------------------------------------------------------------------------
@@ -743,7 +743,7 @@ public class Perlin
    
    int mPrimeIndex = 0;
    
-   //SmoothValue mOctavesSmooth = new SmoothValue();
+   SmoothValue mOctavesSmooth = new SmoothValue();
    SmoothValue mPersistanceSmooth = new SmoothValue();
    
    Limiter mClamp = new Limiter();
@@ -762,12 +762,12 @@ public class Perlin
       mNumberOfOctaves = NumberOfOctaves;
       mPrimeIndex = PrimeIndex;
       
-      //mOctavesSmooth.SetValue(NumberOfOctaves);
+      mOctavesSmooth.SetValue(NumberOfOctaves);
       mPersistanceSmooth.SetValue(Persistence);
       
       mClamp.SetThresholdDecibels(-3.f);
-      mClamp.SetAttackTime(5.f);
-      mClamp.SetReleaseTime(20.f);
+      mClamp.SetAttackTime(3.f);
+      mClamp.SetReleaseTime(15.f);
       
    }
    
@@ -782,7 +782,7 @@ public class Perlin
    public double process(double x)
    {
       mTotal = 0.f;
-      for(int i = 0; i < mNumberOfOctaves; i++)
+      for(int i = 0; i < mOctavesSmooth.GetValue(); i++)
       {
          double freq = Math.pow(2,i);
          double amp = Math.pow(mPersistanceSmooth.GetValue(), i);
@@ -798,8 +798,8 @@ public class Perlin
    
    public void setOctaves(int newOctValue)
    {
-      //mOctavesSmooth.SetValue(newOctValue);
-      mNumberOfOctaves = newOctValue;
+      mOctavesSmooth.SetValue(newOctValue);
+      //mNumberOfOctaves = newOctValue;
    }
    
    public void setFrequency(double newPerValue)
