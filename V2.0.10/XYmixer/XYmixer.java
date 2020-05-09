@@ -36,7 +36,7 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "1f71fe2595364ca187198d87056b7bfb" );
+   SetSkin( "7801ef0c07df45e69f668c4294797da9" );
 }
 
 //-------------------------------------------------------------------------------
@@ -282,7 +282,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
 public void ProcessSample()
 {
    // add your own code here
-   
+
 
 
 }
