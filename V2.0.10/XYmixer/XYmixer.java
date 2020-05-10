@@ -330,7 +330,9 @@ public void ProcessSample()
    double signalC = 0.f;
    double signalD = 0.f;
    
-   outputSignal.SetValue((input * signalA) * mVolX + (input * signalB) * (5.f - mVolX));
+   outputSignal.SetValue(input * signalB / 5.f);
+   
+   //outputSignal.SetValue(((input * signalA) / 5.f) * (5.f - mVolX) + ((input * signalB) / 5.f) * mVolX);
 
 
 }
