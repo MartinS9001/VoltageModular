@@ -28,12 +28,21 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
    rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
    AddComponent( rectangle0 );
    rectangle0.SetWantsMouseNotifications( true );
-   rectangle0.SetPosition( 53, 97 );
+   rectangle0.SetPosition( 55, 96 );
    rectangle0.SetSize( 144, 144 );
    rectangle0.SetRectangleColor( new Color( 165, 165, 165, 255 ) );
    rectangle0.SetBorderColor( new Color( 0, 0, 0, 255 ) );
    rectangle0.SetBorderSize( 0 );
    rectangle0.SetCornerSize( 0 );
+
+   xyPointer = new VoltageEllipse( "ellipse2", "ellipse2", this );
+   AddComponent( xyPointer );
+   xyPointer.SetWantsMouseNotifications( true );
+   xyPointer.SetPosition( 116, 157 );
+   xyPointer.SetSize( 15, 15 );
+   xyPointer.SetEllipseColor( new Color( 38, 56, 126, 255 ) );
+   xyPointer.SetBorderColor( new Color( 0, 0, 0, 255 ) );
+   xyPointer.SetBorderSize( 0 );
 
    inputMultiA = new VoltageAudioJack( "inputJack1", "inputJack1", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiA );
@@ -93,7 +102,7 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
 public void Initialize()
 {
    // add your own code here
-   StartGuiUpdateTimer();
+  
 
 
 }
@@ -168,10 +177,47 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Object_MouseMove:   // called when mouse is over an object that receives mouse notifications. 'object' parameter is a VoltageMouseKeyFlags object.
       {
-         if(xyMousePressed == true)
+         if(component == rectangle0)
          {
-            mVolX = ((double)x / 144.f) * 5.f;
-            mVolY = ((double)y / 144.f) * 5.f;
+            inXYRect = true;
+         }
+         
+         if(component == xyPointer)
+         {
+            inPointer = true;
+         }
+         
+         if(xyMousePressed == true && inXYRect == true)
+         {
+            nX = x;
+            nY = y;
+         
+            if(nX <= 0) nX = 0;
+            if(nY <= 0) nY = 0;
+            if(nX >= 144) nX = 144;
+            if(nY >= 144) nY = 144;
+            
+            xyPointer.SetPosition(nX + 56 - 7, nY + 96 - 7);
+            mVolX = ((double)nX / 144.f) * 5.f;
+            mVolY = ((double)nY / 144.f) * 5.f;
+            
+            
+            
+         }
+         
+         if(xyMousePressed == true && inPointer == true)
+         {
+            nX = xyPointer.GetX() - 55 + x;
+            nY = xyPointer.GetY() - 96 + y;
+         
+            if(nX <= 0) nX = 0;
+            if(nY <= 0) nY = 0;
+            if(nX >= 144) nX = 144;
+            if(nY >= 144) nY = 144;
+         
+            xyPointer.SetPosition(nX + 55 - 7, nY + 96 - 7);
+            mVolX = ((double)nX / 144.f) * 5.f;
+            mVolY = ((double)nY / 144.f) * 5.f;
             
          }
          
@@ -182,6 +228,32 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Object_MouseLeave:  // called when mouse leaves an object that receives mouse notifications. 'object' parameter is a VoltageMouseKeyFlags object.
       {
+      
+         if(component == rectangle0) 
+         {
+            inXYRect = false;
+            xyMousePressed = false;
+           
+            if(nX <= 0) nX = 0;
+            if(nY <= 0) nY = 0;
+            if(nX >= 144) nX = 144;
+            if(nY >= 144) nY = 144;
+            
+         }
+         
+         if(component == xyPointer)
+         {
+            inPointer = false;
+            xyMousePressed = false;
+            
+            if(nX <= 0) nX = 0;
+            if(nY <= 0) nY = 0;
+            if(nX >= 144) nX = 144;
+            if(nY >= 144) nY = 144;
+            
+            
+         }
+         
       }
       break;
    
@@ -189,10 +261,41 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
       {
          if(component == rectangle0)
          {
-            mVolX = ((double)x / 144.f) * 5.f;
-            mVolY = ((double)y / 144.f) * 5.f;
+            nX = x;
+            nY = y;
+         
+            if(nX <= 0) nX = 0;
+            if(nY <= 0) nY = 0;
+            if(nX >= 144) nX = 144;
+            if(nY >= 144) nY = 144;
+            
+            xyPointer.SetPosition(nX + 56 - 7, nY + 96 - 7);
+            mVolX = ((double)nX / 144.f) * 5.f;
+            mVolY = ((double)nY / 144.f) * 5.f;
+            
             xyMousePressed = true;
+            
          }
+         
+         if(component == xyPointer)
+         {
+            nX = xyPointer.GetX() - 55 + x;
+            nY = xyPointer.GetY() - 96 + y;
+         
+            if(nX <= 0) nX = 0;
+            if(nY <= 0) nY = 0;
+            if(nX >= 144) nX = 144;
+            if(nY >= 144) nY = 144;
+      
+            xyPointer.SetPosition(nX + 55 - 7, nY + 96 - 7);
+            mVolX = ((double)nX / 144.f) * 5.f;
+            mVolY = ((double)nY / 144.f) * 5.f;
+            
+            xyMousePressed = true;
+            
+         }
+         
+         
       
       }
       break;
@@ -443,11 +546,16 @@ private VoltageAudioJack inputMultiC;
 private VoltageAudioJack inputMultiB;
 private VoltageAudioJack outputSignal;
 private VoltageAudioJack inputMultiA;
+private VoltageEllipse xyPointer;
 private VoltageRectangle rectangle0;
 
 
 // Add your own variables and functions here
 boolean xyMousePressed = false;
+boolean inXYRect = false;
+boolean inPointer = false;
+
+int nX, nY = 0;
 
 double mVolX = 1.0f;
 double mVolY = 1.0f;
