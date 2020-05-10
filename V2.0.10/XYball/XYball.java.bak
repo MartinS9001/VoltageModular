@@ -25,64 +25,104 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
    super( moduleID, voltageObjects, "My Module", ModuleType.ModuleType_Processor, 3.4 );
 
 
-   rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
-   AddComponent( rectangle0 );
-   rectangle0.SetWantsMouseNotifications( true );
-   rectangle0.SetPosition( 55, 96 );
-   rectangle0.SetSize( 144, 144 );
-   rectangle0.SetRectangleColor( new Color( 165, 165, 165, 255 ) );
-   rectangle0.SetBorderColor( new Color( 0, 0, 0, 255 ) );
-   rectangle0.SetBorderSize( 0 );
-   rectangle0.SetCornerSize( 0 );
-
    outputCvX = new VoltageAudioJack( "outputJack1", "outputJack1", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvX );
    outputCvX.SetWantsMouseNotifications( false );
-   outputCvX.SetPosition( 44, 242 );
+   outputCvX.SetPosition( 37, 312 );
    outputCvX.SetSize( 37, 37 );
    outputCvX.SetSkin( "Jack Straight" );
+
+   rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
+   AddComponent( rectangle0 );
+   rectangle0.SetWantsMouseNotifications( true );
+   rectangle0.SetPosition( 56, 136 );
+   rectangle0.SetSize( 144, 144 );
+   rectangle0.SetRectangleColor( new Color( 16, 16, 16, 0 ) );
+   rectangle0.SetBorderColor( new Color( 3, 53, 85, 255 ) );
+   rectangle0.SetBorderSize( 3 );
+   rectangle0.SetCornerSize( 0 );
 
    xyPointer = new VoltageEllipse( "ellipse2", "ellipse2", this );
    AddComponent( xyPointer );
    xyPointer.SetWantsMouseNotifications( true );
-   xyPointer.SetPosition( 116, 157 );
+   xyPointer.SetPosition( 106, 197 );
    xyPointer.SetSize( 15, 15 );
-   xyPointer.SetEllipseColor( new Color( 38, 56, 126, 255 ) );
+   xyPointer.SetEllipseColor( new Color( 3, 53, 85, 255 ) );
    xyPointer.SetBorderColor( new Color( 0, 0, 0, 255 ) );
    xyPointer.SetBorderSize( 0 );
 
    outputCvY = new VoltageAudioJack( "outputJack3", "outputJack3", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvY );
    outputCvY.SetWantsMouseNotifications( false );
-   outputCvY.SetPosition( 165, 243 );
+   outputCvY.SetPosition( 179, 310 );
    outputCvY.SetSize( 37, 37 );
    outputCvY.SetSkin( "Jack Straight" );
 
-   mKnobSpeedX = new VoltageKnob( "knob1", "knob1", this, 1, 10, 1 );
-   AddComponent( mKnobSpeedX );
-   mKnobSpeedX.SetWantsMouseNotifications( false );
-   mKnobSpeedX.SetPosition( 51, 49 );
-   mKnobSpeedX.SetSize( 27, 27 );
-   mKnobSpeedX.SetSkin( "Plastic White" );
-   mKnobSpeedX.SetRange( 1, 10, 1, false, 10 );
-   mKnobSpeedX.SetKnobParams( 215, 145 );
-   mKnobSpeedX.DisplayValueInPercent( false );
-   mKnobSpeedX.SetKnobAdjustsRing( true );
+   textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "hype audio" );
+   AddComponent( textLabel1 );
+   textLabel1.SetWantsMouseNotifications( false );
+   textLabel1.SetPosition( 83, 6 );
+   textLabel1.SetSize( 80, 30 );
+   textLabel1.SetEditable( false, false );
+   textLabel1.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel1.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel1.SetColor( new Color( 183, 183, 183, 255 ) );
+   textLabel1.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel1.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel1.SetBorderSize( 1 );
+   textLabel1.SetMultiLineEdit( false );
+   textLabel1.SetIsNumberEditor( false );
+   textLabel1.SetNumberEditorRange( 0, 100 );
+   textLabel1.SetNumberEditorInterval( 1 );
+   textLabel1.SetNumberEditorUsesMouseWheel( false );
+   textLabel1.SetHasCustomTextHoverColor( false );
+   textLabel1.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
+   textLabel1.SetFont( "Arial", 14, false, false );
 
+   textLabel2 = new VoltageLabel( "textLabel2", "textLabel2", this, "T H E  B A L L" );
+   AddComponent( textLabel2 );
+   textLabel2.SetWantsMouseNotifications( false );
+   textLabel2.SetPosition( 44, 38 );
+   textLabel2.SetSize( 164, 30 );
+   textLabel2.SetEditable( false, false );
+   textLabel2.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel2.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel2.SetColor( new Color( 183, 183, 183, 255 ) );
+   textLabel2.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel2.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel2.SetBorderSize( 1 );
+   textLabel2.SetMultiLineEdit( false );
+   textLabel2.SetIsNumberEditor( false );
+   textLabel2.SetNumberEditorRange( 0, 100 );
+   textLabel2.SetNumberEditorInterval( 1 );
+   textLabel2.SetNumberEditorUsesMouseWheel( false );
+   textLabel2.SetHasCustomTextHoverColor( false );
+   textLabel2.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
+   textLabel2.SetFont( "Arial", 20, false, false );
 
-   mKnobSpeedY = new VoltageKnob( "knob2", "knob2", this, 1, 10, 1 );
+   mKnobSpeedY = new VoltageSlider( "slider1", "slider1", this, false, 1, 10, 1, 10 );
    AddComponent( mKnobSpeedY );
    mKnobSpeedY.SetWantsMouseNotifications( false );
-   mKnobSpeedY.SetPosition( 173, 48 );
-   mKnobSpeedY.SetSize( 27, 27 );
-   mKnobSpeedY.SetSkin( "Plastic White" );
-   mKnobSpeedY.SetRange( 1, 10, 1, false, 10 );
-   mKnobSpeedY.SetKnobParams( 215, 145 );
-   mKnobSpeedY.DisplayValueInPercent( false );
-   mKnobSpeedY.SetKnobAdjustsRing( true );
+   mKnobSpeedY.SetPosition( 57, 118 );
+   mKnobSpeedY.SetSize( 144, 17 );
+   mKnobSpeedY.SetSkin( "Straight Black Plain Horizontal" );
+   mKnobSpeedY.DisplayValueInPercent( true );
+   mKnobSpeedY.SetTrackSize( 17 );
+   mKnobSpeedY.SetSliderSize( 5, 5 );
+
+
+   mKnobSpeedX = new VoltageSlider( "slider2", "slider2", this, true, 1, 10, 1, 10 );
+   AddComponent( mKnobSpeedX );
+   mKnobSpeedX.SetWantsMouseNotifications( false );
+   mKnobSpeedX.SetPosition( 34, 137 );
+   mKnobSpeedX.SetSize( 17, 144 );
+   mKnobSpeedX.SetSkin( "Straight Black Plain" );
+   mKnobSpeedX.DisplayValueInPercent( true );
+   mKnobSpeedX.SetTrackSize( 17 );
+   mKnobSpeedX.SetSliderSize( 5, 5 );
 
    canBeBypassed = false;
-   SetSkin( "901997880093466fa8ad45d45052310a" );
+   SetSkin( "38734a51aac6463fad423d6b5f04cda1" );
 }
 
 //-------------------------------------------------------------------------------
@@ -97,7 +137,20 @@ public void Initialize()
    // add your own code here
    
    StartGuiUpdateTimer(25);
+   
+   nX = xyPointer.GetX();
+   nY = xyPointer.GetY();
 
+   ballS = xyPointer.GetWidth();
+
+   speedX = (int)mKnobSpeedX.GetValue();
+   speedY = (int)mKnobSpeedY.GetValue();
+
+   padXStart = rectangle0.GetX();
+   padYStart = rectangle0.GetY();
+
+   padXEnd = padXStart + rectangle0.GetWidth();
+   padYEnd = padYStart + rectangle0.GetHeight();
 
 }
 
@@ -132,9 +185,15 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    {
       case Knob_Changed:   // doubleValue is the new VoltageKnob value
       {
+         
+      }
+      break;
+   
+      case Slider_Changed:   // doubleValue is the new slider value
+      {
          if(component == mKnobSpeedX)
          {
-            if(speedX < 0)
+            if(speedX <= 0)
             {
                speedX = (-1) * (int)doubleValue;
             }
@@ -148,7 +207,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
          
          if(component == mKnobSpeedY)
          {
-            if(speedY < 0)
+            if(speedY <= 0)
             {
                speedY = (-1) * (int)doubleValue;
             }
@@ -157,11 +216,6 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
                speedY = (int)doubleValue;
             }
          }
-      }
-      break;
-   
-      case Slider_Changed:   // doubleValue is the new slider value
-      {
       }
       break;
    
@@ -567,12 +621,14 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
-private VoltageKnob mKnobSpeedY;
-private VoltageKnob mKnobSpeedX;
+private VoltageSlider mKnobSpeedX;
+private VoltageSlider mKnobSpeedY;
+private VoltageLabel textLabel2;
+private VoltageLabel textLabel1;
 private VoltageAudioJack outputCvY;
 private VoltageEllipse xyPointer;
-private VoltageAudioJack outputCvX;
 private VoltageRectangle rectangle0;
+private VoltageAudioJack outputCvX;
 
 
 // Add your own variables and functions here
@@ -580,19 +636,19 @@ boolean xyMousePressed = false;
 boolean inXYRect = false;
 boolean inPointer = false;
 
-int nX = 85;
-int nY = 120;
+int nX;
+int nY;
 
-int ballS = 15;
+int ballS;
 
-int speedX = 1;
-int speedY = 1;
+int speedX;
+int speedY;
 
-int padXStart = 55;
-int padYStart = 96;
+int padXStart;
+int padYStart;
 
-int padXEnd = 55 + 144;
-int padYEnd = 96 + 144;
+int padXEnd;
+int padYEnd;
 
 SmoothValue cvX = new SmoothValue();
 SmoothValue cvY = new SmoothValue();
