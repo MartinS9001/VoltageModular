@@ -22,21 +22,64 @@ public class MyModule extends VoltageModule
 
 public MyModule( long moduleID, VoltageObjects voltageObjects )
 {
-   super( moduleID, voltageObjects, "My Module", ModuleType.ModuleType_Utility, 2.0 );
+   super( moduleID, voltageObjects, "My Module", ModuleType.ModuleType_Processor, 3.4 );
 
 
-   mEllipseXY = new VoltageEllipse( "mEllipseXY", "XYcontroller_1", this );
-   AddComponent( mEllipseXY );
-   mEllipseXY.SetWantsMouseNotifications( true );
-   mEllipseXY.SetPosition( 41, 60 );
-   mEllipseXY.SetSize( 50, 50 );
-   mEllipseXY.SetEllipseColor( new Color( 165, 165, 165, 255 ) );
-   mEllipseXY.SetBorderColor( new Color( 0, 0, 0, 255 ) );
-   mEllipseXY.SetBorderSize( 0 );
+   rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
+   AddComponent( rectangle0 );
+   rectangle0.SetWantsMouseNotifications( true );
+   rectangle0.SetPosition( 53, 97 );
+   rectangle0.SetSize( 144, 144 );
+   rectangle0.SetRectangleColor( new Color( 165, 165, 165, 255 ) );
+   rectangle0.SetBorderColor( new Color( 0, 0, 0, 255 ) );
+   rectangle0.SetBorderSize( 0 );
+   rectangle0.SetCornerSize( 0 );
+
+   inputMultiA = new VoltageAudioJack( "inputJack1", "inputJack1", this, JackType.JackType_AudioInput );
+   AddComponent( inputMultiA );
+   inputMultiA.SetWantsMouseNotifications( false );
+   inputMultiA.SetPosition( 7, 152 );
+   inputMultiA.SetSize( 37, 37 );
+   inputMultiA.SetSkin( "Jack Straight" );
+
+   outputSignal = new VoltageAudioJack( "outputJack1", "outputJack1", this, JackType.JackType_AudioOutput );
+   AddComponent( outputSignal );
+   outputSignal.SetWantsMouseNotifications( false );
+   outputSignal.SetPosition( 108, 314 );
+   outputSignal.SetSize( 37, 37 );
+   outputSignal.SetSkin( "Jack Straight" );
+
+   inputMultiB = new VoltageAudioJack( "inputJack2", "inputJack2", this, JackType.JackType_AudioInput );
+   AddComponent( inputMultiB );
+   inputMultiB.SetWantsMouseNotifications( false );
+   inputMultiB.SetPosition( 203, 148 );
+   inputMultiB.SetSize( 37, 37 );
+   inputMultiB.SetSkin( "Jack Straight" );
+
+   inputMultiC = new VoltageAudioJack( "inputJack3", "inputJack3", this, JackType.JackType_AudioInput );
+   AddComponent( inputMultiC );
+   inputMultiC.SetWantsMouseNotifications( false );
+   inputMultiC.SetPosition( 107, 59 );
+   inputMultiC.SetSize( 37, 37 );
+   inputMultiC.SetSkin( "Jack Straight" );
+
+   inputMultiD = new VoltageAudioJack( "inputJack4", "inputJack4", this, JackType.JackType_AudioInput );
+   AddComponent( inputMultiD );
+   inputMultiD.SetWantsMouseNotifications( false );
+   inputMultiD.SetPosition( 106, 242 );
+   inputMultiD.SetSize( 37, 37 );
+   inputMultiD.SetSkin( "Jack Straight" );
+
+   inputSignal = new VoltageAudioJack( "inputJack5", "inputJack5", this, JackType.JackType_AudioInput );
+   AddComponent( inputSignal );
+   inputSignal.SetWantsMouseNotifications( false );
+   inputSignal.SetPosition( 3, 6 );
+   inputSignal.SetSize( 37, 37 );
+   inputSignal.SetSkin( "Jack Straight" );
 
 
    canBeBypassed = false;
-   SetSkin( "7801ef0c07df45e69f668c4294797da9" );
+   SetSkin( "e9aedf8fd32546b89aa10337bec399ed" );
 }
 
 //-------------------------------------------------------------------------------
@@ -123,15 +166,15 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
       break;
    
       case Object_MouseMove:   // called when mouse is over an object that receives mouse notifications. 'object' parameter is a VoltageMouseKeyFlags object.
-      {  
-         
-         
-         
-         if(xyMousePressed == true)
+      {
+         if(component == rectangle0)
          {
+            mVolX = ((double)x / 144.f) * 5.f;
             
-            mEllipseXY.SetPosition(x, y);
          }
+         
+         
+         
       }
       break;
    
@@ -142,17 +185,14 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Object_LeftButtonDown:   // called when user left-clicks on an object that receives mouse notifications. 'object' parameter is a VoltageMouseKeyFlags object.
       {
-         if(component == mEllipseXY)
-         {
-            xyMousePressed = true;
-         }
+         
       
       }
       break;
    
       case Object_LeftButtonUp:   // called when user releases left mouse button on an object that receives mouse notifications. 'object' parameter is a VoltageMouseKeyFlags object.
       {
-         xyMousePressed = false;
+         
       }
       break;
    
@@ -282,7 +322,15 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
 public void ProcessSample()
 {
    // add your own code here
-
+   double input = inputSignal.GetValue();
+   
+   
+   double signalA = inputMultiA.GetValue();
+   double signalB = inputMultiB.GetValue();
+   double signalC = 0.f;
+   double signalD = 0.f;
+   
+   outputSignal.SetValue((input * signalA) * mVolX + (input * signalB) * (5.f - mVolX));
 
 
 }
@@ -375,13 +423,20 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
-private VoltageEllipse mEllipseXY;
+private VoltageAudioJack inputSignal;
+private VoltageAudioJack inputMultiD;
+private VoltageAudioJack inputMultiC;
+private VoltageAudioJack inputMultiB;
+private VoltageAudioJack outputSignal;
+private VoltageAudioJack inputMultiA;
+private VoltageRectangle rectangle0;
 
 
 // Add your own variables and functions here
 boolean xyMousePressed = false;
 
-public int x = 1;
+double mVolX = 1.0f;
+double mVolY = 1.0f;
 
 
 }
