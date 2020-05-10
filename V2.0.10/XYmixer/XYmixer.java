@@ -78,6 +78,7 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
    inputSignal.SetSkin( "Jack Straight" );
 
 
+
    canBeBypassed = false;
    SetSkin( "e9aedf8fd32546b89aa10337bec399ed" );
 }
@@ -167,9 +168,10 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Object_MouseMove:   // called when mouse is over an object that receives mouse notifications. 'object' parameter is a VoltageMouseKeyFlags object.
       {
-         if(component == rectangle0)
+         if(xyMousePressed == true)
          {
             mVolX = ((double)x / 144.f) * 5.f;
+            mVolY = ((double)y / 144.f) * 5.f;
             
          }
          
@@ -185,14 +187,19 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Object_LeftButtonDown:   // called when user left-clicks on an object that receives mouse notifications. 'object' parameter is a VoltageMouseKeyFlags object.
       {
-         
+         if(component == rectangle0)
+         {
+            mVolX = ((double)x / 144.f) * 5.f;
+            mVolY = ((double)y / 144.f) * 5.f;
+            xyMousePressed = true;
+         }
       
       }
       break;
    
       case Object_LeftButtonUp:   // called when user releases left mouse button on an object that receives mouse notifications. 'object' parameter is a VoltageMouseKeyFlags object.
       {
-         
+         xyMousePressed = false; 
       }
       break;
    
@@ -327,12 +334,17 @@ public void ProcessSample()
    
    double signalA = inputMultiA.GetValue();
    double signalB = inputMultiB.GetValue();
-   double signalC = 0.f;
-   double signalD = 0.f;
+   double signalC = inputMultiC.GetValue();
+   double signalD = inputMultiD.GetValue();
    
-   outputSignal.SetValue(input * signalB / 5.f);
+   //outputSignal.SetValue(input * signalB / 5.f);
    
-   //outputSignal.SetValue(((input * signalA) / 5.f) * (5.f - mVolX) + ((input * signalB) / 5.f) * mVolX);
+   double output = ((input * signalA) / 5.f) * (5.f - mVolX) 
+                 + ((input * signalB) / 5.f) * mVolX
+                 + ((input * signalC) / 5.f) * (5.f - mVolY)
+                 + ((input * signalD) / 5.f) * mVolY;
+   
+   outputSignal.SetValue(output / 6.f);
 
 
 }
