@@ -59,14 +59,14 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    inputMultiC = new VoltageAudioJack( "inputJack3", "inputJack3", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiC );
    inputMultiC.SetWantsMouseNotifications( false );
-   inputMultiC.SetPosition( 215, 86 );
+   inputMultiC.SetPosition( 217, 86 );
    inputMultiC.SetSize( 25, 25 );
    inputMultiC.SetSkin( "Jack Round 25px" );
 
    inputMultiD = new VoltageAudioJack( "inputJack4", "inputJack4", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiD );
    inputMultiD.SetWantsMouseNotifications( false );
-   inputMultiD.SetPosition( 216, 279 );
+   inputMultiD.SetPosition( 218, 279 );
    inputMultiD.SetSize( 25, 25 );
    inputMultiD.SetSkin( "Jack Round 25px" );
 
@@ -127,20 +127,6 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    textLabel2.SetHasCustomTextHoverColor( false );
    textLabel2.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel2.SetFont( "Arial", 14, false, false );
-
-   modCvX = new VoltageAudioJack( "inputJack6", "inputJack6", this, JackType.JackType_AudioInput );
-   AddComponent( modCvX );
-   modCvX.SetWantsMouseNotifications( false );
-   modCvX.SetPosition( 216, 53 );
-   modCvX.SetSize( 25, 25 );
-   modCvX.SetSkin( "Jack Round 25px" );
-
-   modCvY = new VoltageAudioJack( "inputJack7", "inputJack7", this, JackType.JackType_AudioInput );
-   AddComponent( modCvY );
-   modCvY.SetWantsMouseNotifications( false );
-   modCvY.SetPosition( 215, 311 );
-   modCvY.SetSize( 25, 25 );
-   modCvY.SetSkin( "Jack Round 25px" );
 
 
 
@@ -229,21 +215,25 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Jack_Connected:   // longValue is the new cable ID
       {
-         
+         /*
          if(component == modCvX)
          {
             modX = true;
+            nX = ((int)modCvX.GetValue() + 5) * 14;
+            xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
+            
          }
          
          if(component == modCvY)
          {
             modY = true;
-         }
+         }*/
       }
       break;
    
       case Jack_Disconnected:   // All cables have been disconnected from this jack
       {
+         /*
          if(component == modCvX)
          {
             modX = false;
@@ -252,7 +242,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
          if(component == modCvY)
          {
             modY = false;
-         }
+         }*/
       }
       break;
    
@@ -277,7 +267,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             inPointer = true;
          }
          
-         if(xyMousePressed == true && inXYRect == true)
+         if(xyMousePressed == true && inXYRect == true && modX == false)
          {
             nX = x;
             nY = y;
@@ -295,7 +285,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             
          }
          
-         if(xyMousePressed == true && inPointer == true)
+         if(xyMousePressed == true && inPointer == true && modX == false)
          {
             nX = xyPointer.GetX() - padXStart + x;
             nY = xyPointer.GetY() - padYStart + y;
@@ -349,7 +339,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Object_LeftButtonDown:   // called when user left-clicks on an object that receives mouse notifications. 'object' parameter is a VoltageMouseKeyFlags object.
       {
-         if(component == rectangle0)
+         if(component == rectangle0 && modX == false)
          {
             nX = x;
             nY = y;
@@ -367,7 +357,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             
          }
          
-         if(component == xyPointer)
+         if(component == xyPointer && modX == false)
          {
             nX = xyPointer.GetX() - padXStart + x;
             nY = xyPointer.GetY() - padYStart + y;
@@ -630,8 +620,6 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
-private VoltageAudioJack modCvY;
-private VoltageAudioJack modCvX;
 private VoltageLabel textLabel2;
 private VoltageLabel textLabel1;
 private VoltageEllipse xyPointer;
