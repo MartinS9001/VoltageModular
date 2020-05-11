@@ -28,40 +28,40 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
    outputCvX = new VoltageAudioJack( "outputJack1", "outputJack1", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvX );
    outputCvX.SetWantsMouseNotifications( false );
-   outputCvX.SetPosition( 37, 312 );
+   outputCvX.SetPosition( 37, 285 );
    outputCvX.SetSize( 37, 37 );
    outputCvX.SetSkin( "Jack Straight" );
+
+   xyPointer = new VoltageEllipse( "ellipse2", "ellipse2", this );
+   AddComponent( xyPointer );
+   xyPointer.SetWantsMouseNotifications( true );
+   xyPointer.SetPosition( 106, 170 );
+   xyPointer.SetSize( 15, 15 );
+   xyPointer.SetEllipseColor( new Color( 3, 53, 85, 255 ) );
+   xyPointer.SetBorderColor( new Color( 0, 0, 0, 255 ) );
+   xyPointer.SetBorderSize( 0 );
 
    rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
    AddComponent( rectangle0 );
    rectangle0.SetWantsMouseNotifications( true );
-   rectangle0.SetPosition( 56, 136 );
+   rectangle0.SetPosition( 56, 109 );
    rectangle0.SetSize( 144, 144 );
    rectangle0.SetRectangleColor( new Color( 16, 16, 16, 0 ) );
    rectangle0.SetBorderColor( new Color( 3, 53, 85, 255 ) );
    rectangle0.SetBorderSize( 3 );
    rectangle0.SetCornerSize( 0 );
 
-   xyPointer = new VoltageEllipse( "ellipse2", "ellipse2", this );
-   AddComponent( xyPointer );
-   xyPointer.SetWantsMouseNotifications( true );
-   xyPointer.SetPosition( 106, 197 );
-   xyPointer.SetSize( 15, 15 );
-   xyPointer.SetEllipseColor( new Color( 3, 53, 85, 255 ) );
-   xyPointer.SetBorderColor( new Color( 0, 0, 0, 255 ) );
-   xyPointer.SetBorderSize( 0 );
-
    outputCvY = new VoltageAudioJack( "outputJack3", "outputJack3", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvY );
    outputCvY.SetWantsMouseNotifications( false );
-   outputCvY.SetPosition( 179, 310 );
+   outputCvY.SetPosition( 179, 283 );
    outputCvY.SetSize( 37, 37 );
    outputCvY.SetSkin( "Jack Straight" );
 
    textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "hype audio" );
    AddComponent( textLabel1 );
    textLabel1.SetWantsMouseNotifications( false );
-   textLabel1.SetPosition( 83, 6 );
+   textLabel1.SetPosition( 83, 12 );
    textLabel1.SetSize( 80, 30 );
    textLabel1.SetEditable( false, false );
    textLabel1.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
@@ -82,7 +82,7 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
    textLabel2 = new VoltageLabel( "textLabel2", "textLabel2", this, "T H E  B A L L" );
    AddComponent( textLabel2 );
    textLabel2.SetWantsMouseNotifications( false );
-   textLabel2.SetPosition( 44, 38 );
+   textLabel2.SetPosition( 44, 44 );
    textLabel2.SetSize( 164, 30 );
    textLabel2.SetEditable( false, false );
    textLabel2.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
@@ -103,26 +103,26 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
    mKnobSpeedY = new VoltageSlider( "slider1", "slider1", this, false, 1, 10, 1, 10 );
    AddComponent( mKnobSpeedY );
    mKnobSpeedY.SetWantsMouseNotifications( false );
-   mKnobSpeedY.SetPosition( 57, 118 );
+   mKnobSpeedY.SetPosition( 57, 91 );
    mKnobSpeedY.SetSize( 144, 17 );
    mKnobSpeedY.SetSkin( "Straight Black Plain Horizontal" );
    mKnobSpeedY.DisplayValueInPercent( true );
    mKnobSpeedY.SetTrackSize( 17 );
    mKnobSpeedY.SetSliderSize( 5, 5 );
 
-
    mKnobSpeedX = new VoltageSlider( "slider2", "slider2", this, true, 1, 10, 1, 10 );
    AddComponent( mKnobSpeedX );
    mKnobSpeedX.SetWantsMouseNotifications( false );
-   mKnobSpeedX.SetPosition( 34, 137 );
+   mKnobSpeedX.SetPosition( 34, 110 );
    mKnobSpeedX.SetSize( 17, 144 );
    mKnobSpeedX.SetSkin( "Straight Black Plain" );
    mKnobSpeedX.DisplayValueInPercent( true );
    mKnobSpeedX.SetTrackSize( 17 );
    mKnobSpeedX.SetSliderSize( 5, 5 );
 
+
    canBeBypassed = false;
-   SetSkin( "38734a51aac6463fad423d6b5f04cda1" );
+   SetSkin( "a92d3948afae436587598dffcbaf087f" );
 }
 
 //-------------------------------------------------------------------------------
@@ -245,11 +245,29 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
          nX = nX + speedX;
          nY = nY + speedY;
          
-         if(nX <= padXStart) speedX = speedX * (-1);
-         if(nY <= padYStart) speedY = speedY * (-1);
-         if(nX >= padXEnd - ballS) speedX = speedX * (-1);
-         if(nY >= padYEnd - ballS) speedY = speedY * (-1);
+         if(nX <= padXStart) 
+         {
+            nX = padXStart;
+            speedX = speedX * (-1);
+         }
          
+         if(nY <= padYStart) 
+         {
+            nY = padYStart;
+            speedY = speedY * (-1);
+         }
+         
+         if(nX >= padXEnd - ballS) 
+         {
+            nX = padXEnd - ballS;
+            speedX = speedX * (-1);
+         }
+         
+         if(nY >= padYEnd - ballS) 
+         {
+            nY = padYEnd - ballS;
+            speedY = speedY * (-1);
+         }
          
          
       }
@@ -626,8 +644,8 @@ private VoltageSlider mKnobSpeedY;
 private VoltageLabel textLabel2;
 private VoltageLabel textLabel1;
 private VoltageAudioJack outputCvY;
-private VoltageEllipse xyPointer;
 private VoltageRectangle rectangle0;
+private VoltageEllipse xyPointer;
 private VoltageAudioJack outputCvX;
 
 

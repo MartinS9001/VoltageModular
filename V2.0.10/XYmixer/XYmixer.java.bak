@@ -1,4 +1,4 @@
-package com.mycompany.newmodule;
+package com.hypeaudio.dimensions;
 
 
 import voltage.controllers.*;
@@ -16,80 +16,136 @@ import java.awt.*;
 
 
 
-public class MyModule extends VoltageModule
+public class XYRing extends VoltageModule
 
 {
 
-public MyModule( long moduleID, VoltageObjects voltageObjects )
+public XYRing( long moduleID, VoltageObjects voltageObjects )
 {
-   super( moduleID, voltageObjects, "My Module", ModuleType.ModuleType_Processor, 3.4 );
+   super( moduleID, voltageObjects, "DIMENSIONS", ModuleType.ModuleType_Effect, 6.4 );
 
-
-   rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
-   AddComponent( rectangle0 );
-   rectangle0.SetWantsMouseNotifications( true );
-   rectangle0.SetPosition( 55, 96 );
-   rectangle0.SetSize( 144, 144 );
-   rectangle0.SetRectangleColor( new Color( 165, 165, 165, 255 ) );
-   rectangle0.SetBorderColor( new Color( 0, 0, 0, 255 ) );
-   rectangle0.SetBorderSize( 0 );
-   rectangle0.SetCornerSize( 0 );
-
-   xyPointer = new VoltageEllipse( "ellipse2", "ellipse2", this );
-   AddComponent( xyPointer );
-   xyPointer.SetWantsMouseNotifications( true );
-   xyPointer.SetPosition( 116, 157 );
-   xyPointer.SetSize( 15, 15 );
-   xyPointer.SetEllipseColor( new Color( 38, 56, 126, 255 ) );
-   xyPointer.SetBorderColor( new Color( 0, 0, 0, 255 ) );
-   xyPointer.SetBorderSize( 0 );
 
    inputMultiA = new VoltageAudioJack( "inputJack1", "inputJack1", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiA );
    inputMultiA.SetWantsMouseNotifications( false );
-   inputMultiA.SetPosition( 7, 152 );
-   inputMultiA.SetSize( 37, 37 );
-   inputMultiA.SetSkin( "Jack Straight" );
+   inputMultiA.SetPosition( 119, 181 );
+   inputMultiA.SetSize( 25, 25 );
+   inputMultiA.SetSkin( "Jack Round 25px" );
+
+   rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
+   AddComponent( rectangle0 );
+   rectangle0.SetWantsMouseNotifications( true );
+   rectangle0.SetPosition( 158, 123 );
+   rectangle0.SetSize( 144, 144 );
+   rectangle0.SetRectangleColor( new Color( 165, 165, 165, 0 ) );
+   rectangle0.SetBorderColor( new Color( 3, 53, 85, 255 ) );
+   rectangle0.SetBorderSize( 3 );
+   rectangle0.SetCornerSize( 0 );
 
    outputSignal = new VoltageAudioJack( "outputJack1", "outputJack1", this, JackType.JackType_AudioOutput );
    AddComponent( outputSignal );
    outputSignal.SetWantsMouseNotifications( false );
-   outputSignal.SetPosition( 108, 314 );
-   outputSignal.SetSize( 37, 37 );
-   outputSignal.SetSkin( "Jack Straight" );
+   outputSignal.SetPosition( 426, 181 );
+   outputSignal.SetSize( 25, 25 );
+   outputSignal.SetSkin( "Jack Round 25px" );
 
    inputMultiB = new VoltageAudioJack( "inputJack2", "inputJack2", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiB );
    inputMultiB.SetWantsMouseNotifications( false );
-   inputMultiB.SetPosition( 203, 148 );
-   inputMultiB.SetSize( 37, 37 );
-   inputMultiB.SetSkin( "Jack Straight" );
+   inputMultiB.SetPosition( 315, 181 );
+   inputMultiB.SetSize( 25, 25 );
+   inputMultiB.SetSkin( "Jack Round 25px" );
 
    inputMultiC = new VoltageAudioJack( "inputJack3", "inputJack3", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiC );
    inputMultiC.SetWantsMouseNotifications( false );
-   inputMultiC.SetPosition( 107, 59 );
-   inputMultiC.SetSize( 37, 37 );
-   inputMultiC.SetSkin( "Jack Straight" );
+   inputMultiC.SetPosition( 215, 86 );
+   inputMultiC.SetSize( 25, 25 );
+   inputMultiC.SetSkin( "Jack Round 25px" );
 
    inputMultiD = new VoltageAudioJack( "inputJack4", "inputJack4", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiD );
    inputMultiD.SetWantsMouseNotifications( false );
-   inputMultiD.SetPosition( 106, 242 );
-   inputMultiD.SetSize( 37, 37 );
-   inputMultiD.SetSkin( "Jack Straight" );
+   inputMultiD.SetPosition( 216, 279 );
+   inputMultiD.SetSize( 25, 25 );
+   inputMultiD.SetSkin( "Jack Round 25px" );
 
    inputSignal = new VoltageAudioJack( "inputJack5", "inputJack5", this, JackType.JackType_AudioInput );
    AddComponent( inputSignal );
    inputSignal.SetWantsMouseNotifications( false );
-   inputSignal.SetPosition( 3, 6 );
-   inputSignal.SetSize( 37, 37 );
-   inputSignal.SetSkin( "Jack Straight" );
+   inputSignal.SetPosition( 10, 180 );
+   inputSignal.SetSize( 25, 25 );
+   inputSignal.SetSkin( "Jack Round 25px" );
+
+   xyPointer = new VoltageEllipse( "ellipse2", "ellipse2", this );
+   AddComponent( xyPointer );
+   xyPointer.SetWantsMouseNotifications( true );
+   xyPointer.SetPosition( 220, 186 );
+   xyPointer.SetSize( 15, 15 );
+   xyPointer.SetEllipseColor( new Color( 3, 53, 85, 255 ) );
+   xyPointer.SetBorderColor( new Color( 0, 0, 0, 255 ) );
+   xyPointer.SetBorderSize( 0 );
+
+   textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "hype audio" );
+   AddComponent( textLabel1 );
+   textLabel1.SetWantsMouseNotifications( false );
+   textLabel1.SetPosition( 40, 20 );
+   textLabel1.SetSize( 80, 30 );
+   textLabel1.SetEditable( false, false );
+   textLabel1.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel1.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel1.SetColor( new Color( 167, 164, 164, 255 ) );
+   textLabel1.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel1.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel1.SetBorderSize( 1 );
+   textLabel1.SetMultiLineEdit( false );
+   textLabel1.SetIsNumberEditor( false );
+   textLabel1.SetNumberEditorRange( 0, 100 );
+   textLabel1.SetNumberEditorInterval( 1 );
+   textLabel1.SetNumberEditorUsesMouseWheel( false );
+   textLabel1.SetHasCustomTextHoverColor( false );
+   textLabel1.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
+   textLabel1.SetFont( "Arial", 16, false, false );
+
+   textLabel2 = new VoltageLabel( "textLabel2", "textLabel2", this, "D I M E N S I O N S" );
+   AddComponent( textLabel2 );
+   textLabel2.SetWantsMouseNotifications( false );
+   textLabel2.SetPosition( 289, 21 );
+   textLabel2.SetSize( 138, 30 );
+   textLabel2.SetEditable( false, false );
+   textLabel2.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel2.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel2.SetColor( new Color( 167, 164, 164, 255 ) );
+   textLabel2.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel2.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel2.SetBorderSize( 1 );
+   textLabel2.SetMultiLineEdit( false );
+   textLabel2.SetIsNumberEditor( false );
+   textLabel2.SetNumberEditorRange( 0, 100 );
+   textLabel2.SetNumberEditorInterval( 1 );
+   textLabel2.SetNumberEditorUsesMouseWheel( false );
+   textLabel2.SetHasCustomTextHoverColor( false );
+   textLabel2.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
+   textLabel2.SetFont( "Arial", 14, false, false );
+
+   modCvX = new VoltageAudioJack( "inputJack6", "inputJack6", this, JackType.JackType_AudioInput );
+   AddComponent( modCvX );
+   modCvX.SetWantsMouseNotifications( false );
+   modCvX.SetPosition( 216, 53 );
+   modCvX.SetSize( 25, 25 );
+   modCvX.SetSkin( "Jack Round 25px" );
+
+   modCvY = new VoltageAudioJack( "inputJack7", "inputJack7", this, JackType.JackType_AudioInput );
+   AddComponent( modCvY );
+   modCvY.SetWantsMouseNotifications( false );
+   modCvY.SetPosition( 215, 311 );
+   modCvY.SetSize( 25, 25 );
+   modCvY.SetSkin( "Jack Round 25px" );
 
 
 
    canBeBypassed = false;
-   SetSkin( "e9aedf8fd32546b89aa10337bec399ed" );
+   SetSkin( "f44d868c40784eb69dea6b9894b98fb8" );
 }
 
 //-------------------------------------------------------------------------------
@@ -102,7 +158,22 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
 public void Initialize()
 {
    // add your own code here
-  
+   nX = xyPointer.GetX();
+   nY = xyPointer.GetY();
+
+   ballR = (xyPointer.GetWidth())/2;
+
+   mVolX.SetValue(2.5f);
+   mVolY.SetValue(2.5f);
+
+   padXStart = rectangle0.GetX();
+   padYStart = rectangle0.GetY();
+
+   padXEnd = padXStart + rectangle0.GetWidth();
+   padYEnd = padYStart + rectangle0.GetHeight();
+   
+   padW = rectangle0.GetWidth();
+   padH = rectangle0.GetHeight();
 
 
 }
@@ -158,17 +229,36 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Jack_Connected:   // longValue is the new cable ID
       {
+         
+         if(component == modCvX)
+         {
+            modX = true;
+         }
+         
+         if(component == modCvY)
+         {
+            modY = true;
+         }
       }
       break;
    
       case Jack_Disconnected:   // All cables have been disconnected from this jack
       {
+         if(component == modCvX)
+         {
+            modX = false;
+         }
+         
+         if(component == modCvY)
+         {
+            modY = false;
+         }
       }
       break;
    
       case GUI_Update_Timer:   // Called every 50ms (by default) if turned on
       {
-         //mEllipseXY.SetPosition(mEllipseXY.GetX() + 1, mEllipseXY.GetY()+1);
+         
          
          
          
@@ -194,12 +284,12 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
          
             if(nX <= 0) nX = 0;
             if(nY <= 0) nY = 0;
-            if(nX >= 144) nX = 144;
-            if(nY >= 144) nY = 144;
+            if(nX >= padW) nX = padW;
+            if(nY >= padH) nY = padH;
             
-            xyPointer.SetPosition(nX + 56 - 7, nY + 96 - 7);
-            mVolX = ((double)nX / 144.f) * 5.f;
-            mVolY = ((double)nY / 144.f) * 5.f;
+            xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
+            mVolX.SetValue(((double)nX / (double)padW) * 5.f);
+            mVolY.SetValue(((double)nY / (double)padH) * 5.f);
             
             
             
@@ -207,17 +297,17 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
          
          if(xyMousePressed == true && inPointer == true)
          {
-            nX = xyPointer.GetX() - 55 + x;
-            nY = xyPointer.GetY() - 96 + y;
+            nX = xyPointer.GetX() - padXStart + x;
+            nY = xyPointer.GetY() - padYStart + y;
          
             if(nX <= 0) nX = 0;
             if(nY <= 0) nY = 0;
-            if(nX >= 144) nX = 144;
-            if(nY >= 144) nY = 144;
+            if(nX >= padW) nX = padW;
+            if(nY >= padH) nY = padH;
          
-            xyPointer.SetPosition(nX + 55 - 7, nY + 96 - 7);
-            mVolX = ((double)nX / 144.f) * 5.f;
-            mVolY = ((double)nY / 144.f) * 5.f;
+            xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
+            mVolX.SetValue(((double)nX / (double)padW) * 5.f);
+            mVolY.SetValue(((double)nY / (double)padH) * 5.f);
             
          }
          
@@ -236,8 +326,8 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
            
             if(nX <= 0) nX = 0;
             if(nY <= 0) nY = 0;
-            if(nX >= 144) nX = 144;
-            if(nY >= 144) nY = 144;
+            if(nX >= padW) nX = padW;
+            if(nY >= padH) nY = padH;
             
          }
          
@@ -248,8 +338,8 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             
             if(nX <= 0) nX = 0;
             if(nY <= 0) nY = 0;
-            if(nX >= 144) nX = 144;
-            if(nY >= 144) nY = 144;
+            if(nX >= padW) nX = padW;
+            if(nY >= padH) nY = padH;
             
             
          }
@@ -266,12 +356,12 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
          
             if(nX <= 0) nX = 0;
             if(nY <= 0) nY = 0;
-            if(nX >= 144) nX = 144;
-            if(nY >= 144) nY = 144;
+            if(nX >= padW) nX = padW;
+            if(nY >= padH) nY = padH;
             
-            xyPointer.SetPosition(nX + 56 - 7, nY + 96 - 7);
-            mVolX = ((double)nX / 144.f) * 5.f;
-            mVolY = ((double)nY / 144.f) * 5.f;
+            xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
+            mVolX.SetValue(((double)nX / (double)padW) * 5.f);
+            mVolY.SetValue(((double)nY / (double)padH) * 5.f);
             
             xyMousePressed = true;
             
@@ -279,17 +369,17 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
          
          if(component == xyPointer)
          {
-            nX = xyPointer.GetX() - 55 + x;
-            nY = xyPointer.GetY() - 96 + y;
+            nX = xyPointer.GetX() - padXStart + x;
+            nY = xyPointer.GetY() - padYStart + y;
          
             if(nX <= 0) nX = 0;
             if(nY <= 0) nY = 0;
-            if(nX >= 144) nX = 144;
-            if(nY >= 144) nY = 144;
+            if(nX >= padW) nX = padW;
+            if(nY >= padH) nY = padH;
       
-            xyPointer.SetPosition(nX + 55 - 7, nY + 96 - 7);
-            mVolX = ((double)nX / 144.f) * 5.f;
-            mVolY = ((double)nY / 144.f) * 5.f;
+            xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
+            mVolX.SetValue(((double)nX / (double)padW) * 5.f);
+            mVolY.SetValue(((double)nY / (double)padH) * 5.f);
             
             xyMousePressed = true;
             
@@ -442,10 +532,10 @@ public void ProcessSample()
    
    //outputSignal.SetValue(input * signalB / 5.f);
    
-   double output = ((input * signalA) / 5.f) * (5.f - mVolX) 
-                 + ((input * signalB) / 5.f) * mVolX
-                 + ((input * signalC) / 5.f) * (5.f - mVolY)
-                 + ((input * signalD) / 5.f) * mVolY;
+   double output = ((input * signalA) / 5.f) * (5.f - mVolX.GetValue()) 
+                 + ((input * signalB) / 5.f) * mVolX.GetValue()
+                 + ((input * signalC) / 5.f) * (5.f - mVolY.GetValue())
+                 + ((input * signalD) / 5.f) * mVolY.GetValue();
    
    outputSignal.SetValue(output / 6.f);
 
@@ -540,14 +630,18 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
+private VoltageAudioJack modCvY;
+private VoltageAudioJack modCvX;
+private VoltageLabel textLabel2;
+private VoltageLabel textLabel1;
+private VoltageEllipse xyPointer;
 private VoltageAudioJack inputSignal;
 private VoltageAudioJack inputMultiD;
 private VoltageAudioJack inputMultiC;
 private VoltageAudioJack inputMultiB;
 private VoltageAudioJack outputSignal;
-private VoltageAudioJack inputMultiA;
-private VoltageEllipse xyPointer;
 private VoltageRectangle rectangle0;
+private VoltageAudioJack inputMultiA;
 
 
 // Add your own variables and functions here
@@ -555,10 +649,32 @@ boolean xyMousePressed = false;
 boolean inXYRect = false;
 boolean inPointer = false;
 
-int nX, nY = 0;
 
-double mVolX = 1.0f;
-double mVolY = 1.0f;
+
+int nX;
+int nY;
+
+int ballR;
+
+
+
+int padXStart;
+int padYStart;
+
+int padXEnd;
+int padYEnd;
+
+int padW;
+int padH;
+
+SmoothValue mVolX = new SmoothValue();
+SmoothValue mVolY = new SmoothValue();
+
+boolean modX = false;
+boolean modY = false;
+
+//double mVolX = 1.0f;
+//double mVolY = 1.0f;
 
 
 }
