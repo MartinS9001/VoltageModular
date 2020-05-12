@@ -32,16 +32,6 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    inputMultiA.SetSize( 25, 25 );
    inputMultiA.SetSkin( "Jack Round 25px" );
 
-   rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
-   AddComponent( rectangle0 );
-   rectangle0.SetWantsMouseNotifications( true );
-   rectangle0.SetPosition( 158, 123 );
-   rectangle0.SetSize( 144, 144 );
-   rectangle0.SetRectangleColor( new Color( 165, 165, 165, 0 ) );
-   rectangle0.SetBorderColor( new Color( 3, 53, 85, 255 ) );
-   rectangle0.SetBorderSize( 3 );
-   rectangle0.SetCornerSize( 0 );
-
    outputSignal = new VoltageAudioJack( "outputJack1", "outputJack1", this, JackType.JackType_AudioOutput );
    AddComponent( outputSignal );
    outputSignal.SetWantsMouseNotifications( false );
@@ -59,7 +49,7 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    inputMultiC = new VoltageAudioJack( "inputJack3", "inputJack3", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiC );
    inputMultiC.SetWantsMouseNotifications( false );
-   inputMultiC.SetPosition( 217, 86 );
+   inputMultiC.SetPosition( 218, 86 );
    inputMultiC.SetSize( 25, 25 );
    inputMultiC.SetSkin( "Jack Round 25px" );
 
@@ -73,7 +63,7 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    inputSignal = new VoltageAudioJack( "inputJack5", "inputJack5", this, JackType.JackType_AudioInput );
    AddComponent( inputSignal );
    inputSignal.SetWantsMouseNotifications( false );
-   inputSignal.SetPosition( 10, 180 );
+   inputSignal.SetPosition( 10, 181 );
    inputSignal.SetSize( 25, 25 );
    inputSignal.SetSkin( "Jack Round 25px" );
 
@@ -85,6 +75,16 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    xyPointer.SetEllipseColor( new Color( 3, 53, 85, 255 ) );
    xyPointer.SetBorderColor( new Color( 0, 0, 0, 255 ) );
    xyPointer.SetBorderSize( 0 );
+
+   rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
+   AddComponent( rectangle0 );
+   rectangle0.SetWantsMouseNotifications( true );
+   rectangle0.SetPosition( 158, 123 );
+   rectangle0.SetSize( 144, 144 );
+   rectangle0.SetRectangleColor( new Color( 165, 165, 165, 0 ) );
+   rectangle0.SetBorderColor( new Color( 3, 53, 85, 255 ) );
+   rectangle0.SetBorderSize( 3 );
+   rectangle0.SetCornerSize( 0 );
 
    textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "hype audio" );
    AddComponent( textLabel1 );
@@ -129,9 +129,8 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    textLabel2.SetFont( "Arial", 14, false, false );
 
 
-
    canBeBypassed = false;
-   SetSkin( "f44d868c40784eb69dea6b9894b98fb8" );
+   SetSkin( "79387b498ab44b59830acb31a8324ed0" );
 }
 
 //-------------------------------------------------------------------------------
@@ -160,6 +159,10 @@ public void Initialize()
    
    padW = rectangle0.GetWidth();
    padH = rectangle0.GetHeight();
+   
+   outputLimiter.SetThresholdDecibels(-3.f);
+   outputLimiter.SetAttackTime(3.f);
+   outputLimiter.SetReleaseTime(15.f);
 
 
 }
@@ -527,7 +530,9 @@ public void ProcessSample()
                  + ((input * signalC) / 5.f) * (5.f - mVolY.GetValue())
                  + ((input * signalD) / 5.f) * mVolY.GetValue();
    
-   outputSignal.SetValue(output / 6.f);
+   
+   
+   outputSignal.SetValue(outputLimiter.ProcessSample(output / 5.f));
 
 
 }
@@ -622,13 +627,13 @@ public void SetStateInformation(byte[] stateInfo)
 // Auto-generated variables
 private VoltageLabel textLabel2;
 private VoltageLabel textLabel1;
+private VoltageRectangle rectangle0;
 private VoltageEllipse xyPointer;
 private VoltageAudioJack inputSignal;
 private VoltageAudioJack inputMultiD;
 private VoltageAudioJack inputMultiC;
 private VoltageAudioJack inputMultiB;
 private VoltageAudioJack outputSignal;
-private VoltageRectangle rectangle0;
 private VoltageAudioJack inputMultiA;
 
 
@@ -660,6 +665,8 @@ SmoothValue mVolY = new SmoothValue();
 
 boolean modX = false;
 boolean modY = false;
+
+Limiter outputLimiter = new Limiter();
 
 //double mVolX = 1.0f;
 //double mVolY = 1.0f;
