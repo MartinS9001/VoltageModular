@@ -255,9 +255,8 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    textLabel3.SetFont( "Arial", 14, false, false );
 
 
-
    canBeBypassed = false;
-   SetSkin( "e3f9806364994e94b2504f3acedd71c1" );
+   SetSkin( "b2ed5f70dfeb49b0ae7d82b61b8925d4" );
 }
 
 //-------------------------------------------------------------------------------
@@ -697,9 +696,9 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
+private VoltageLabel textLabel4;
 private VoltageLabel textLabel3;
 private VoltageLabel textLabel2;
-private VoltageLabel textLabel4;
 private VoltageLabel textLabel1;
 private VoltageKnob mKnobNoise5Octaves;
 private VoltageKnob mKnobNoise5Frequency;
