@@ -25,42 +25,42 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    super( moduleID, voltageObjects, "DIMENSIONS", ModuleType.ModuleType_Effect, 6.4 );
 
 
-   inputMultiA = new VoltageAudioJack( "inputJack1", "inputJack1", this, JackType.JackType_AudioInput );
+   inputMultiA = new VoltageAudioJack( "inputMultiA", "inputMultiA", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiA );
    inputMultiA.SetWantsMouseNotifications( false );
    inputMultiA.SetPosition( 119, 181 );
    inputMultiA.SetSize( 25, 25 );
    inputMultiA.SetSkin( "Jack Round 25px" );
 
-   outputSignal = new VoltageAudioJack( "outputJack1", "outputJack1", this, JackType.JackType_AudioOutput );
+   outputSignal = new VoltageAudioJack( "outputSignal", "outputSignal", this, JackType.JackType_AudioOutput );
    AddComponent( outputSignal );
    outputSignal.SetWantsMouseNotifications( false );
    outputSignal.SetPosition( 426, 181 );
    outputSignal.SetSize( 25, 25 );
    outputSignal.SetSkin( "Jack Round 25px" );
 
-   inputMultiB = new VoltageAudioJack( "inputJack2", "inputJack2", this, JackType.JackType_AudioInput );
+   inputMultiB = new VoltageAudioJack( "inputMultiB", "inputMultiB", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiB );
    inputMultiB.SetWantsMouseNotifications( false );
    inputMultiB.SetPosition( 315, 181 );
    inputMultiB.SetSize( 25, 25 );
    inputMultiB.SetSkin( "Jack Round 25px" );
 
-   inputMultiC = new VoltageAudioJack( "inputJack3", "inputJack3", this, JackType.JackType_AudioInput );
+   inputMultiC = new VoltageAudioJack( "inputMultiC", "inputMultiC", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiC );
    inputMultiC.SetWantsMouseNotifications( false );
    inputMultiC.SetPosition( 218, 86 );
    inputMultiC.SetSize( 25, 25 );
    inputMultiC.SetSkin( "Jack Round 25px" );
 
-   inputMultiD = new VoltageAudioJack( "inputJack4", "inputJack4", this, JackType.JackType_AudioInput );
+   inputMultiD = new VoltageAudioJack( "inputMultiD", "inputMultiD", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiD );
    inputMultiD.SetWantsMouseNotifications( false );
    inputMultiD.SetPosition( 218, 279 );
    inputMultiD.SetSize( 25, 25 );
    inputMultiD.SetSkin( "Jack Round 25px" );
 
-   inputSignal = new VoltageAudioJack( "inputJack5", "inputJack5", this, JackType.JackType_AudioInput );
+   inputSignal = new VoltageAudioJack( "inputSignal", "inputSignal", this, JackType.JackType_AudioInput );
    AddComponent( inputSignal );
    inputSignal.SetWantsMouseNotifications( false );
    inputSignal.SetPosition( 10, 181 );
@@ -128,9 +128,23 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    textLabel2.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel2.SetFont( "Arial", 14, false, false );
 
+   inputXCV = new VoltageAudioJack( "inputXCV", "inputXCV", this, JackType.JackType_AudioInput );
+   AddComponent( inputXCV );
+   inputXCV.SetWantsMouseNotifications( false );
+   inputXCV.SetPosition( 131, 80 );
+   inputXCV.SetSize( 25, 25 );
+   inputXCV.SetSkin( "Jack Round 25px" );
+
+   inputYCV = new VoltageAudioJack( "inputYCV", "inputYCV", this, JackType.JackType_AudioInput );
+   AddComponent( inputYCV );
+   inputYCV.SetWantsMouseNotifications( false );
+   inputYCV.SetPosition( 331, 281 );
+   inputYCV.SetSize( 25, 25 );
+   inputYCV.SetSkin( "Jack Round 25px" );
+
 
    canBeBypassed = false;
-   SetSkin( "288ad4a129574182b1403025d93c9b63" );
+   SetSkin( "408df2c7a7264145be8775aa03f12100" );
 }
 
 //-------------------------------------------------------------------------------
@@ -163,6 +177,8 @@ public void Initialize()
    outputLimiter.SetThresholdDecibels(-3.f);
    outputLimiter.SetAttackTime(3.f);
    outputLimiter.SetReleaseTime(15.f);
+   
+   StartGuiUpdateTimer(30);
 
 
 }
@@ -218,39 +234,94 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Jack_Connected:   // longValue is the new cable ID
       {
-         /*
-         if(component == modCvX)
+         
+         if(component == inputXCV)
          {
             modX = true;
-            nX = ((int)modCvX.GetValue() + 5) * 14;
+            
+            
+            nX = xyPointer.GetX() - padXStart + ballR + (int)(inputXCV.GetValue() * 10.f);
+            nY = xyPointer.GetY() - padYStart + ballR;
+            
+            if(nX <= 0) nX = 0;
+            if(nY <= 0) nY = 0;
+            if(nX >= padW) nX = padW;
+            if(nY >= padH) nY = padH;
+            
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
+            mVolX.SetValue(((double)nX / (double)padW) * 5.f);
+            
             
          }
          
-         if(component == modCvY)
+         if(component == inputYCV)
          {
             modY = true;
-         }*/
+            
+            
+            nX = xyPointer.GetX() - padXStart + ballR;
+            nY = xyPointer.GetY() - padYStart + ballR + (int)(inputYCV.GetValue() * 10.f);
+            
+            if(nX <= 0) nX = 0;
+            if(nY <= 0) nY = 0;
+            if(nX >= padW) nX = padW;
+            if(nY >= padH) nY = padH;
+            
+            xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
+            mVolY.SetValue(((double)nY / (double)padH) * 5.f);
+            
+         }
       }
       break;
    
       case Jack_Disconnected:   // All cables have been disconnected from this jack
       {
-         /*
-         if(component == modCvX)
+         
+         if(component == inputXCV)
          {
             modX = false;
          }
          
-         if(component == modCvY)
+         if(component == inputYCV)
          {
             modY = false;
-         }*/
+         }
       }
       break;
    
       case GUI_Update_Timer:   // Called every 50ms (by default) if turned on
       {
+      
+         if(modX == true)
+         {
+            
+            nX = xyPointer.GetX() - padXStart + ballR + (int)(inputXCV.GetValue() * 10.f);
+            nY = xyPointer.GetY() - padYStart + ballR;
+            
+            if(nX <= 0) nX = 0;
+            if(nY <= 0) nY = 0;
+            if(nX >= padW) nX = padW;
+            if(nY >= padH) nY = padH;
+            
+            xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
+            mVolX.SetValue(((double)nX / (double)padW) * 5.f);
+            
+         }
+         
+         if(modY == true)
+         {
+            
+            nX = xyPointer.GetX() - padXStart + ballR;
+            nY = xyPointer.GetY() - padYStart + ballR + (int)(inputYCV.GetValue() * 10.f);
+            
+            if(nX <= 0) nX = 0;
+            if(nY <= 0) nY = 0;
+            if(nX >= padW) nX = padW;
+            if(nY >= padH) nY = padH;
+            
+            xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
+            mVolY.SetValue(((double)nY / (double)padH) * 5.f);
+         }
          
          
          
@@ -270,7 +341,18 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             inPointer = true;
          }
          
-         if(xyMousePressed == true && inXYRect == true && modX == false)
+         if(modX == true || modY == true)
+         {
+            modCV = true;
+         }
+         
+         if(modX == false && modY == false)
+         {
+            modCV = false;
+         }
+         
+         
+         if(xyMousePressed == true && inXYRect == true && modCV == false)
          {
             nX = x;
             nY = y;
@@ -288,7 +370,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             
          }
          
-         if(xyMousePressed == true && inPointer == true && modX == false)
+         if(xyMousePressed == true && inPointer == true && modCV == false)
          {
             nX = xyPointer.GetX() - padXStart + x;
             nY = xyPointer.GetY() - padYStart + y;
@@ -342,7 +424,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Object_LeftButtonDown:   // called when user left-clicks on an object that receives mouse notifications. 'object' parameter is a VoltageMouseKeyFlags object.
       {
-         if(component == rectangle0 && modX == false)
+         if(component == rectangle0 && modCV == false)
          {
             nX = x;
             nY = y;
@@ -360,7 +442,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             
          }
          
-         if(component == xyPointer && modX == false)
+         if(component == xyPointer && modCV == false)
          {
             nX = xyPointer.GetX() - padXStart + x;
             nY = xyPointer.GetY() - padYStart + y;
@@ -625,6 +707,8 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
+private VoltageAudioJack inputYCV;
+private VoltageAudioJack inputXCV;
 private VoltageLabel textLabel2;
 private VoltageLabel textLabel1;
 private VoltageRectangle rectangle0;
@@ -665,6 +749,7 @@ SmoothValue mVolY = new SmoothValue();
 
 boolean modX = false;
 boolean modY = false;
+boolean modCV = false;
 
 Limiter outputLimiter = new Limiter();
 
