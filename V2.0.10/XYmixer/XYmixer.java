@@ -25,6 +25,16 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    super( moduleID, voltageObjects, "DIMENSIONS", ModuleType.ModuleType_Effect, 6.4 );
 
 
+   rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
+   AddComponent( rectangle0 );
+   rectangle0.SetWantsMouseNotifications( true );
+   rectangle0.SetPosition( 158, 123 );
+   rectangle0.SetSize( 144, 144 );
+   rectangle0.SetRectangleColor( new Color( 165, 165, 165, 0 ) );
+   rectangle0.SetBorderColor( new Color( 3, 53, 85, 255 ) );
+   rectangle0.SetBorderSize( 3 );
+   rectangle0.SetCornerSize( 0 );
+
    inputMultiA = new VoltageAudioJack( "inputMultiA", "inputMultiA", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiA );
    inputMultiA.SetWantsMouseNotifications( false );
@@ -75,16 +85,6 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    xyPointer.SetEllipseColor( new Color( 3, 53, 85, 255 ) );
    xyPointer.SetBorderColor( new Color( 0, 0, 0, 255 ) );
    xyPointer.SetBorderSize( 0 );
-
-   rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
-   AddComponent( rectangle0 );
-   rectangle0.SetWantsMouseNotifications( true );
-   rectangle0.SetPosition( 158, 123 );
-   rectangle0.SetSize( 144, 144 );
-   rectangle0.SetRectangleColor( new Color( 165, 165, 165, 0 ) );
-   rectangle0.SetBorderColor( new Color( 3, 53, 85, 255 ) );
-   rectangle0.SetBorderSize( 3 );
-   rectangle0.SetCornerSize( 0 );
 
    textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "hype audio" );
    AddComponent( textLabel1 );
@@ -143,8 +143,9 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    inputYCV.SetSkin( "Jack Round 25px" );
 
 
+
    canBeBypassed = false;
-   SetSkin( "408df2c7a7264145be8775aa03f12100" );
+   SetSkin( "821eb392000448638600d8cf8e766ebe" );
 }
 
 //-------------------------------------------------------------------------------
@@ -161,10 +162,7 @@ public void Initialize()
    nY = xyPointer.GetY();
 
    ballR = (xyPointer.GetWidth())/2;
-
-   mVolX.SetValue(2.5f);
-   mVolY.SetValue(2.5f);
-
+   
    padXStart = rectangle0.GetX();
    padYStart = rectangle0.GetY();
 
@@ -173,6 +171,12 @@ public void Initialize()
    
    padW = rectangle0.GetWidth();
    padH = rectangle0.GetHeight();
+   
+   mVolX.SetValue(((double)nX / (double)padW) * 5.f);
+   mVolY.SetValue(((double)nY / (double)padH) * 5.f);
+   
+   //mVolX.SetValue(2.5f);
+   //mVolY.SetValue(2.5f);
    
    outputLimiter.SetThresholdDecibels(-3.f);
    outputLimiter.SetAttackTime(3.f);
@@ -249,7 +253,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             if(nY >= padH) nY = padH;
             
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
-            mVolX.SetValue(((double)nX / (double)padW) * 5.f);
+            
             
             
          }
@@ -268,7 +272,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             if(nY >= padH) nY = padH;
             
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
-            mVolY.SetValue(((double)nY / (double)padH) * 5.f);
+            
             
          }
       }
@@ -304,7 +308,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             if(nY >= padH) nY = padH;
             
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
-            mVolX.SetValue(((double)nX / (double)padW) * 5.f);
+            //mVolX.SetValue(((double)nX / (double)padW) * 5.f);
             
          }
          
@@ -320,7 +324,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             if(nY >= padH) nY = padH;
             
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
-            mVolY.SetValue(((double)nY / (double)padH) * 5.f);
+            //mVolY.SetValue(((double)nY / (double)padH) * 5.f);
          }
          
          
@@ -363,8 +367,8 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             if(nY >= padH) nY = padH;
             
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
-            mVolX.SetValue(((double)nX / (double)padW) * 5.f);
-            mVolY.SetValue(((double)nY / (double)padH) * 5.f);
+            //mVolX.SetValue(((double)nX / (double)padW) * 5.f);
+            //mVolY.SetValue(((double)nY / (double)padH) * 5.f);
             
             
             
@@ -381,8 +385,8 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             if(nY >= padH) nY = padH;
          
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
-            mVolX.SetValue(((double)nX / (double)padW) * 5.f);
-            mVolY.SetValue(((double)nY / (double)padH) * 5.f);
+            //mVolX.SetValue(((double)nX / (double)padW) * 5.f);
+            //mVolY.SetValue(((double)nY / (double)padH) * 5.f);
             
          }
          
@@ -435,8 +439,8 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             if(nY >= padH) nY = padH;
             
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
-            mVolX.SetValue(((double)nX / (double)padW) * 5.f);
-            mVolY.SetValue(((double)nY / (double)padH) * 5.f);
+            //mVolX.SetValue(((double)nX / (double)padW) * 5.f);
+            //mVolY.SetValue(((double)nY / (double)padH) * 5.f);
             
             xyMousePressed = true;
             
@@ -453,8 +457,8 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             if(nY >= padH) nY = padH;
       
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
-            mVolX.SetValue(((double)nX / (double)padW) * 5.f);
-            mVolY.SetValue(((double)nY / (double)padH) * 5.f);
+            //mVolX.SetValue(((double)nX / (double)padW) * 5.f);
+            //mVolY.SetValue(((double)nY / (double)padH) * 5.f);
             
             xyMousePressed = true;
             
@@ -604,6 +608,9 @@ public void ProcessSample()
    double signalB = inputMultiB.GetValue();
    double signalC = inputMultiC.GetValue();
    double signalD = inputMultiD.GetValue();
+   
+   mVolX.SetValue(((double)nX / (double)padW) * 5.f);
+   mVolY.SetValue(((double)nY / (double)padH) * 5.f);
    
    //outputSignal.SetValue(input * signalB / 5.f);
    
