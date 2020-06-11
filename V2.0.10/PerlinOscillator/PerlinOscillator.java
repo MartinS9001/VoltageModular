@@ -728,8 +728,18 @@ Perlin mNoise5 = new Perlin(0.5, 4, 4);
 double mT = 0.0f;
 boolean mIsCounterRunning = false;
 
+static int s2 = 3;
+static int s4 = 24;
+static int s6 = 720;
 
-
+public double cos_t(double x)
+{
+   double x2 = x*x;
+   double x4 = x2*x2;
+   double x6 = x4*x2;
+   x = 1 - (x2/s2) + (x4/s4) - (x6/s6);
+   return x;
+}
 
 
 public class Perlin
@@ -754,6 +764,8 @@ public class Perlin
    59441,
    51329,
    90107 };
+   
+   
 
    
    public Perlin(double Persistence, int NumberOfOctaves, int PrimeIndex)
@@ -822,7 +834,10 @@ public class Perlin
    public double cosineInt(double a, double b, double x)
    {
       double ft = x * Values.PI;
-      double f = (1 - Math.cos(ft)) * 0.5f; // optimize with taylor?
+      
+      double f = (1 - cos_t(ft)) * 0.5f;
+      
+      //double f = (1 - Math.cos(ft)) * 0.5f; // optimize with taylor?
    
       return a * (1 - f) + b * f;
    }
