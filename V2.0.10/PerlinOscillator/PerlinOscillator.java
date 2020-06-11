@@ -256,7 +256,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "a798b99270fa4ef3a9a5b17acdc9eb4d" );
+   SetSkin( "bb7e65d4497d4dcaa44f2673a81d9103" );
 }
 
 //-------------------------------------------------------------------------------
@@ -696,9 +696,9 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
-private VoltageLabel textLabel4;
 private VoltageLabel textLabel3;
 private VoltageLabel textLabel2;
+private VoltageLabel textLabel4;
 private VoltageLabel textLabel1;
 private VoltageKnob mKnobNoise5Octaves;
 private VoltageKnob mKnobNoise5Frequency;
@@ -784,7 +784,7 @@ public class Perlin
       mTotal = 0.f;
       for(int i = 0; i < mOctavesSmooth.GetValue(); i++)
       {
-         double freq = Math.pow(2,i);
+         double freq = Math.pow(2,i); // this gets very intensive probably as well
          double amp = Math.pow(mPersistanceSmooth.GetValue(), i);
          
          mTotal = mTotal + interpolatedNoise(x * freq) * amp;
@@ -813,7 +813,7 @@ public class Perlin
    
    public double noise(int x)
    {
-      x = (x<<13) ^ x;
+      x = (x<<13) ^ x; //seems very consuming
    
       return (1.0 - ( (x * (x * x * mPrimes[mPrimeIndex] + 789221) + 1376312589) & 0x7fffffff) / 1073741824.0); 
    
@@ -822,7 +822,7 @@ public class Perlin
    public double cosineInt(double a, double b, double x)
    {
       double ft = x * Values.PI;
-      double f = (1 - Math.cos(ft)) * 0.5f;
+      double f = (1 - Math.cos(ft)) * 0.5f; // optimize with taylor?
    
       return a * (1 - f) + b * f;
    }
