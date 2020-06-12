@@ -839,7 +839,7 @@ public class Perlin
    {
       x = (x<<13) ^ x; //seems very consuming
    
-      return (1.0 - ( (x * (x * mPrimes[mPrimeIndex] + 789221) + 1376312589) & 0x7fffffff) / 1073741824.0); 
+      return (1.0 - ( (x * (x * x * mPrimes[mPrimeIndex] + 789221) + 1376312589) & 0x7fffffff) / 1073741824.0); 
       
    
    }
@@ -862,7 +862,7 @@ public class Perlin
 
    public double smoothedNoise(int x)
    {
-      return noise(x)/2 + noise(x-1)/4;// + noise(x+1)/4;
+      return noise(x)/2 + noise(x-1)/4 + noise(x+1)/4;
    }
 
    public double interpolatedNoise(double x)
