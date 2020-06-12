@@ -255,9 +255,8 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    textLabel3.SetFont( "Arial", 14, false, false );
 
 
-
    canBeBypassed = false;
-   SetSkin( "fd65b97c26904b609d466d8612311e84" );
+   SetSkin( "43f3f3e56b6a4a07959c68c2c01502df" );
 }
 
 //-------------------------------------------------------------------------------
@@ -840,7 +839,7 @@ public class Perlin
    {
       x = (x<<13) ^ x; //seems very consuming
    
-      return (1.0 - ( (x * (x * x * mPrimes[mPrimeIndex] + 789221) + 1376312589) & 0x7fffffff) / 1073741824.0); 
+      return (1.0 - ( (x * (x * mPrimes[mPrimeIndex] + 789221) + 1376312589) & 0x7fffffff) / 1073741824.0); 
       
    
    }
