@@ -71,13 +71,13 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    mKnobNoise1Frequency.DisplayValueInPercent( false );
    mKnobNoise1Frequency.SetKnobAdjustsRing( true );
 
-   mKnobNoise1Octaves = new VoltageKnob( "mKnobNoise1Octaves", "Octaves 1", this, 4, 24, 4 );
+   mKnobNoise1Octaves = new VoltageKnob( "mKnobNoise1Octaves", "Octaves 1", this, 2, 8, 2 );
    AddComponent( mKnobNoise1Octaves );
    mKnobNoise1Octaves.SetWantsMouseNotifications( false );
    mKnobNoise1Octaves.SetPosition( 44, 86 );
    mKnobNoise1Octaves.SetSize( 27, 27 );
    mKnobNoise1Octaves.SetSkin( "Plastic Black" );
-   mKnobNoise1Octaves.SetRange( 4, 24, 4, false, 21 );
+   mKnobNoise1Octaves.SetRange( 2, 8, 2, false, 7 );
    mKnobNoise1Octaves.SetKnobParams( 215, 145 );
    mKnobNoise1Octaves.DisplayValueInPercent( false );
    mKnobNoise1Octaves.SetKnobAdjustsRing( true );
@@ -93,13 +93,13 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    mKnobNoise2Frequency.DisplayValueInPercent( false );
    mKnobNoise2Frequency.SetKnobAdjustsRing( true );
 
-   mKnobNoise2Octaves = new VoltageKnob( "mKnobNoise2Octaves", "Octaves 2", this, 4, 24, 4 );
+   mKnobNoise2Octaves = new VoltageKnob( "mKnobNoise2Octaves", "Octaves 2", this, 2, 8, 2 );
    AddComponent( mKnobNoise2Octaves );
    mKnobNoise2Octaves.SetWantsMouseNotifications( false );
    mKnobNoise2Octaves.SetPosition( 44, 136 );
    mKnobNoise2Octaves.SetSize( 27, 27 );
    mKnobNoise2Octaves.SetSkin( "Plastic Black" );
-   mKnobNoise2Octaves.SetRange( 4, 24, 4, false, 21 );
+   mKnobNoise2Octaves.SetRange( 2, 8, 2, false, 7 );
    mKnobNoise2Octaves.SetKnobParams( 215, 145 );
    mKnobNoise2Octaves.DisplayValueInPercent( false );
    mKnobNoise2Octaves.SetKnobAdjustsRing( true );
@@ -115,13 +115,13 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    mKnobNoise3Frequency.DisplayValueInPercent( false );
    mKnobNoise3Frequency.SetKnobAdjustsRing( true );
 
-   mKnobNoise3Octaves = new VoltageKnob( "mKnobNoise3Octaves", "Octaves 3", this, 4, 24, 4 );
+   mKnobNoise3Octaves = new VoltageKnob( "mKnobNoise3Octaves", "Octaves 3", this, 2, 8, 2 );
    AddComponent( mKnobNoise3Octaves );
    mKnobNoise3Octaves.SetWantsMouseNotifications( false );
    mKnobNoise3Octaves.SetPosition( 44, 186 );
    mKnobNoise3Octaves.SetSize( 27, 27 );
    mKnobNoise3Octaves.SetSkin( "Plastic Black" );
-   mKnobNoise3Octaves.SetRange( 4, 24, 4, false, 21 );
+   mKnobNoise3Octaves.SetRange( 2, 8, 2, false, 7 );
    mKnobNoise3Octaves.SetKnobParams( 215, 145 );
    mKnobNoise3Octaves.DisplayValueInPercent( false );
    mKnobNoise3Octaves.SetKnobAdjustsRing( true );
@@ -137,13 +137,13 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    mKnobNoise4Frequency.DisplayValueInPercent( false );
    mKnobNoise4Frequency.SetKnobAdjustsRing( true );
 
-   mKnobNoise4Octaves = new VoltageKnob( "mKnobNoise4Octaves", "Octaves 4", this, 4, 24, 4 );
+   mKnobNoise4Octaves = new VoltageKnob( "mKnobNoise4Octaves", "Octaves 4", this, 2, 8, 2 );
    AddComponent( mKnobNoise4Octaves );
    mKnobNoise4Octaves.SetWantsMouseNotifications( false );
    mKnobNoise4Octaves.SetPosition( 44, 236 );
    mKnobNoise4Octaves.SetSize( 27, 27 );
    mKnobNoise4Octaves.SetSkin( "Plastic Black" );
-   mKnobNoise4Octaves.SetRange( 4, 24, 4, false, 21 );
+   mKnobNoise4Octaves.SetRange( 2, 8, 2, false, 7 );
    mKnobNoise4Octaves.SetKnobParams( 215, 145 );
    mKnobNoise4Octaves.DisplayValueInPercent( false );
    mKnobNoise4Octaves.SetKnobAdjustsRing( true );
@@ -159,13 +159,13 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    mKnobNoise5Frequency.DisplayValueInPercent( false );
    mKnobNoise5Frequency.SetKnobAdjustsRing( true );
 
-   mKnobNoise5Octaves = new VoltageKnob( "mKnobNoise5Octaves", "Octaves 5", this, 4, 24, 4 );
+   mKnobNoise5Octaves = new VoltageKnob( "mKnobNoise5Octaves", "Octaves 5", this, 2, 8, 2 );
    AddComponent( mKnobNoise5Octaves );
    mKnobNoise5Octaves.SetWantsMouseNotifications( false );
    mKnobNoise5Octaves.SetPosition( 44, 286 );
    mKnobNoise5Octaves.SetSize( 27, 27 );
    mKnobNoise5Octaves.SetSkin( "Plastic Black" );
-   mKnobNoise5Octaves.SetRange( 4, 24, 4, false, 21 );
+   mKnobNoise5Octaves.SetRange( 2, 8, 2, false, 7 );
    mKnobNoise5Octaves.SetKnobParams( 215, 145 );
    mKnobNoise5Octaves.DisplayValueInPercent( false );
    mKnobNoise5Octaves.SetKnobAdjustsRing( true );
@@ -255,8 +255,9 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    textLabel3.SetFont( "Arial", 14, false, false );
 
 
+
    canBeBypassed = false;
-   SetSkin( "bb7e65d4497d4dcaa44f2673a81d9103" );
+   SetSkin( "fd65b97c26904b609d466d8612311e84" );
 }
 
 //-------------------------------------------------------------------------------
@@ -728,18 +729,6 @@ Perlin mNoise5 = new Perlin(0.5, 4, 4);
 double mT = 0.0f;
 boolean mIsCounterRunning = false;
 
-static int s2 = 3;
-static int s4 = 24;
-static int s6 = 720;
-
-public double cos_t(double x)
-{
-   double x2 = x*x;
-   double x4 = x2*x2;
-   double x6 = x4*x2;
-   x = 1 - (x2/s2) + (x4/s4) - (x6/s6);
-   return x;
-}
 
 
 public class Perlin
@@ -765,7 +754,30 @@ public class Perlin
    51329,
    90107 };
    
-   
+   int[] mFreqs = new int[]{1,
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   256,
+   512,
+   1024,
+   2048,
+   4096,
+   8192,
+   16384,
+   32768,
+   65536,
+   131072,
+   262144,
+   524288,
+   1048576,
+   2097152,
+   4194304,
+   8388608,
+   16777216};
 
    
    public Perlin(double Persistence, int NumberOfOctaves, int PrimeIndex)
@@ -796,7 +808,8 @@ public class Perlin
       mTotal = 0.f;
       for(int i = 0; i < mOctavesSmooth.GetValue(); i++)
       {
-         double freq = Math.pow(2,i); // this gets very intensive probably as well
+         
+         double freq = mFreqs[i];
          double amp = Math.pow(mPersistanceSmooth.GetValue(), i);
          
          mTotal = mTotal + interpolatedNoise(x * freq) * amp;
@@ -828,23 +841,29 @@ public class Perlin
       x = (x<<13) ^ x; //seems very consuming
    
       return (1.0 - ( (x * (x * x * mPrimes[mPrimeIndex] + 789221) + 1376312589) & 0x7fffffff) / 1073741824.0); 
+      
    
+   }
+   
+   public double linearInt(double a, double b, double x)
+   {
+      return  a*(1-x) + b*x;
    }
 
    public double cosineInt(double a, double b, double x)
    {
       double ft = x * Values.PI;
       
-      double f = (1 - cos_t(ft)) * 0.5f;
+      //double f = (1 - cos_t(ft)) * 0.5f;
       
-      //double f = (1 - Math.cos(ft)) * 0.5f; // optimize with taylor?
+      double f = (1 - Math.cos(ft)) * 0.5f; // optimize with taylor?
    
       return a * (1 - f) + b * f;
    }
 
    public double smoothedNoise(int x)
    {
-      return noise(x)/2 + noise(x-1)/4 + noise(x+1)/4;
+      return noise(x)/2 + noise(x-1)/4;// + noise(x+1)/4;
    }
 
    public double interpolatedNoise(double x)
@@ -854,8 +873,10 @@ public class Perlin
    
       double v1 = smoothedNoise(intX);
       double v2 = smoothedNoise(intX+1);
-   
-      return cosineInt(v1, v2, fracX);
+      
+      return linearInt(v1, v2, fracX);
+      
+      //return cosineInt(v1, v2, fracX);
    }
    
 }
