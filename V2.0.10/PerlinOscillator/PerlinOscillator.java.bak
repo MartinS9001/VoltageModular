@@ -22,38 +22,38 @@ public class PerlinNoise extends VoltageModule
 
 public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 {
-   super( moduleID, voltageObjects, "Perlin Noise", ModuleType.ModuleType_Source, 1.4 );
+   super( moduleID, voltageObjects, "Perlin Noise", ModuleType.ModuleType_Source, 2.4 );
 
 
-   mOutputNoise1 = new VoltageAudioJack( "mOutputNoise1", "mOutputNoise1", this, JackType.JackType_AudioOutput );
+   mOutputNoise1 = new VoltageAudioJack( "mOutputNoise1", "Output Noise 1", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise1 );
    mOutputNoise1.SetWantsMouseNotifications( false );
    mOutputNoise1.SetPosition( 18, 108 );
    mOutputNoise1.SetSize( 25, 25 );
    mOutputNoise1.SetSkin( "Jack Round 25px" );
 
-   mOutputNoise2 = new VoltageAudioJack( "mOutputNoise2", "mOutputNoise2", this, JackType.JackType_AudioOutput );
+   mOutputNoise2 = new VoltageAudioJack( "mOutputNoise2", "Output Noise 2", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise2 );
    mOutputNoise2.SetWantsMouseNotifications( false );
    mOutputNoise2.SetPosition( 18, 158 );
    mOutputNoise2.SetSize( 25, 25 );
    mOutputNoise2.SetSkin( "Jack Round 25px" );
 
-   mOutputNoise3 = new VoltageAudioJack( "mOutputNoise3", "mOutputNoise3", this, JackType.JackType_AudioOutput );
+   mOutputNoise3 = new VoltageAudioJack( "mOutputNoise3", "Output Noise 3", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise3 );
    mOutputNoise3.SetWantsMouseNotifications( false );
    mOutputNoise3.SetPosition( 18, 208 );
    mOutputNoise3.SetSize( 25, 25 );
    mOutputNoise3.SetSkin( "Jack Round 25px" );
 
-   mOutputNoise4 = new VoltageAudioJack( "mOutputNoise4", "mOutputNoise4", this, JackType.JackType_AudioOutput );
+   mOutputNoise4 = new VoltageAudioJack( "mOutputNoise4", "Output Noise 4", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise4 );
    mOutputNoise4.SetWantsMouseNotifications( false );
    mOutputNoise4.SetPosition( 18, 258 );
    mOutputNoise4.SetSize( 25, 25 );
    mOutputNoise4.SetSkin( "Jack Round 25px" );
 
-   mOutputNoise5 = new VoltageAudioJack( "mOutputNoise5", "mOutputNoise5", this, JackType.JackType_AudioOutput );
+   mOutputNoise5 = new VoltageAudioJack( "mOutputNoise5", "Output Noise 5", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputNoise5 );
    mOutputNoise5.SetWantsMouseNotifications( false );
    mOutputNoise5.SetPosition( 18, 308 );
@@ -173,7 +173,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "P E R L I N N O I S E" );
    AddComponent( textLabel1 );
    textLabel1.SetWantsMouseNotifications( false );
-   textLabel1.SetPosition( 10, 26 );
+   textLabel1.SetPosition( 48, 26 );
    textLabel1.SetSize( 80, 30 );
    textLabel1.SetEditable( false, false );
    textLabel1.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
@@ -194,7 +194,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    textLabel4 = new VoltageLabel( "textLabel4", "textLabel4", this, "hype audio" );
    AddComponent( textLabel4 );
    textLabel4.SetWantsMouseNotifications( false );
-   textLabel4.SetPosition( 10, 0 );
+   textLabel4.SetPosition( 48, 0 );
    textLabel4.SetSize( 80, 24 );
    textLabel4.SetEditable( false, false );
    textLabel4.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
@@ -212,7 +212,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    textLabel4.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel4.SetFont( "Arial", 14, false, false );
 
-   textLabel2 = new VoltageLabel( "textLabel2", "textLabel2", this, "Oct" );
+   textLabel2 = new VoltageLabel( "textLabel2", "Octaves Knobs", this, "Oct" );
    AddComponent( textLabel2 );
    textLabel2.SetWantsMouseNotifications( false );
    textLabel2.SetPosition( 44, 67 );
@@ -233,7 +233,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    textLabel2.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel2.SetFont( "Arial", 14, false, false );
 
-   textLabel3 = new VoltageLabel( "textLabel3", "textLabel3", this, "Per" );
+   textLabel3 = new VoltageLabel( "textLabel3", "Persistance Knobs", this, "Per" );
    AddComponent( textLabel3 );
    textLabel3.SetWantsMouseNotifications( false );
    textLabel3.SetPosition( 71, 90 );
@@ -254,7 +254,69 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    textLabel3.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel3.SetFont( "Arial", 14, false, false );
 
+   mPerCV1 = new VoltageAudioJack( "mPerCV1", "Persistence CV 1", this, JackType.JackType_AudioInput );
+   AddComponent( mPerCV1 );
+   mPerCV1.SetWantsMouseNotifications( false );
+   mPerCV1.SetPosition( 117, 108 );
+   mPerCV1.SetSize( 25, 25 );
+   mPerCV1.SetSkin( "Jack Round 25px" );
 
+   mPerCV2 = new VoltageAudioJack( "mPerCV2", "Persistence CV 2", this, JackType.JackType_AudioInput );
+   AddComponent( mPerCV2 );
+   mPerCV2.SetWantsMouseNotifications( false );
+   mPerCV2.SetPosition( 117, 158 );
+   mPerCV2.SetSize( 25, 25 );
+   mPerCV2.SetSkin( "Jack Round 25px" );
+
+   mPerCV3 = new VoltageAudioJack( "mPerCV3", "Persistence CV 3", this, JackType.JackType_AudioInput );
+   AddComponent( mPerCV3 );
+   mPerCV3.SetWantsMouseNotifications( false );
+   mPerCV3.SetPosition( 117, 208 );
+   mPerCV3.SetSize( 25, 25 );
+   mPerCV3.SetSkin( "Jack Round 25px" );
+
+   mPerCV4 = new VoltageAudioJack( "mPerCV4", "Persistence CV 4", this, JackType.JackType_AudioInput );
+   AddComponent( mPerCV4 );
+   mPerCV4.SetWantsMouseNotifications( false );
+   mPerCV4.SetPosition( 117, 258 );
+   mPerCV4.SetSize( 25, 25 );
+   mPerCV4.SetSkin( "Jack Round 25px" );
+
+   mPerCV5 = new VoltageAudioJack( "mPerCV5", "Persistence CV 5", this, JackType.JackType_AudioInput );
+   AddComponent( mPerCV5 );
+   mPerCV5.SetWantsMouseNotifications( false );
+   mPerCV5.SetPosition( 117, 308 );
+   mPerCV5.SetSize( 25, 25 );
+   mPerCV5.SetSkin( "Jack Round 25px" );
+
+   mOptSwitch = new VoltageSwitch( "mOptSwitch", "Optimization Switch", this, 0 );
+   AddComponent( mOptSwitch );
+   mOptSwitch.SetWantsMouseNotifications( false );
+   mOptSwitch.SetPosition( 100, 332 );
+   mOptSwitch.SetSize( 12, 21 );
+   mOptSwitch.SetSkin( "2-State Slide" );
+
+
+   textLabel6 = new VoltageLabel( "textLabel6", "Persistence CV Inputs", this, "Per CV" );
+   AddComponent( textLabel6 );
+   textLabel6.SetWantsMouseNotifications( false );
+   textLabel6.SetPosition( 113, 90 );
+   textLabel6.SetSize( 40, 16 );
+   textLabel6.SetEditable( false, false );
+   textLabel6.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel6.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel6.SetColor( new Color( 144, 142, 142, 255 ) );
+   textLabel6.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel6.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel6.SetBorderSize( 1 );
+   textLabel6.SetMultiLineEdit( false );
+   textLabel6.SetIsNumberEditor( false );
+   textLabel6.SetNumberEditorRange( 0, 100 );
+   textLabel6.SetNumberEditorInterval( 1 );
+   textLabel6.SetNumberEditorUsesMouseWheel( false );
+   textLabel6.SetHasCustomTextHoverColor( false );
+   textLabel6.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
+   textLabel6.SetFont( "Arial", 14, false, false );
 
    canBeBypassed = false;
    SetSkin( "d1e6d7f324ac4743b2230aca23e0d8cc" );
@@ -391,6 +453,14 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Switch_Changed:   // doubleValue is the new switch value
       {
+         if(component == mOptSwitch)
+         {
+            mNoise1.setOptimization((int)doubleValue);
+            mNoise2.setOptimization((int)doubleValue);
+            mNoise3.setOptimization((int)doubleValue);
+            mNoise4.setOptimization((int)doubleValue);
+            mNoise5.setOptimization((int)doubleValue);
+         }
       }
       break;
    
@@ -538,7 +608,8 @@ public void ProcessSample()
    
    if(mOutputNoise1.IsConnected())
    {
-      mOutputNoise1.SetValue(mNoise1.process(mT)*5.f);
+      if(mPerCV1.IsConnected()) mOutputNoise1.SetValue(mNoise1.process(mT, mPerCV1.GetValue(), true) * 5.f);
+      else mOutputNoise1.SetValue(mNoise1.process(mT, 1.0, false) * 5.f);
       
       
    }
@@ -552,7 +623,7 @@ public void ProcessSample()
    
    if(mOutputNoise2.IsConnected())
    {
-      mOutputNoise2.SetValue(mNoise2.process(mT)*5.f);
+      mOutputNoise2.SetValue(mNoise2.process(mT, 1.0, false) * 5.f);
       
    }
    else
@@ -564,7 +635,7 @@ public void ProcessSample()
    
    if(mOutputNoise3.IsConnected())
    {
-      mOutputNoise3.SetValue(mNoise3.process(mT)*5.f);
+      mOutputNoise3.SetValue(mNoise3.process(mT, 1.0, false) * 5.f);
       
    }
    else
@@ -576,7 +647,7 @@ public void ProcessSample()
    
    if(mOutputNoise4.IsConnected()) 
    {
-      mOutputNoise4.SetValue(mNoise4.process(mT)*5.f);
+      mOutputNoise4.SetValue(mNoise4.process(mT, 1.0, false) * 5.f);
       
    }
    else
@@ -588,7 +659,7 @@ public void ProcessSample()
    
    if(mOutputNoise5.IsConnected()) 
    {
-      mOutputNoise5.SetValue(mNoise5.process(mT)*5.f);
+      mOutputNoise5.SetValue(mNoise5.process(mT, 1.0, false) * 5.f);
       
    }
    else
@@ -697,6 +768,13 @@ public void SetStateInformation(byte[] stateInfo)
 
 
 // Auto-generated variables
+private VoltageLabel textLabel6;
+private VoltageSwitch mOptSwitch;
+private VoltageAudioJack mPerCV5;
+private VoltageAudioJack mPerCV4;
+private VoltageAudioJack mPerCV3;
+private VoltageAudioJack mPerCV2;
+private VoltageAudioJack mPerCV1;
 private VoltageLabel textLabel3;
 private VoltageLabel textLabel2;
 private VoltageLabel textLabel4;
@@ -736,6 +814,9 @@ public class Perlin
    double mTotal = 0.f;
    double mPersistence = 0.f;
    
+   //boolean modPer = false;
+   
+   int mOptimized = 0;
    
    
    int mNumberOfOctaves = 0;
@@ -804,7 +885,7 @@ public class Perlin
       
    }
    
-   public double process(double x)
+   public double process(double x, double modP, boolean modPer)
    {
       mTotal = 0.f;
       for(int i = 0; i < mOctavesSmooth.GetValue(); i++)
@@ -812,7 +893,11 @@ public class Perlin
          
          double freq = mFreqs[i];
          //double freq = Math.pow(2, i);
-         double amp = Math.pow(mPersistanceSmooth.GetValue(), i);
+         if(modPer == true)
+         {
+            modP = 0.049 * modP + 0.255;
+         }
+         double amp = Math.pow(mPersistanceSmooth.GetValue() * modP, i);
          
          mTotal = mTotal + interpolatedNoise(x * freq) * amp;
          mClamp.ProcessSample(mTotal);
@@ -825,8 +910,10 @@ public class Perlin
    
    public void setOctaves(int newOctValue)
    {
-      mOctavesSmooth.SetValue(newOctValue);
-      //mNumberOfOctaves = newOctValue;
+      mNumberOfOctaves = newOctValue;
+      if(mOptimized == 1) mOctavesSmooth.SetValue(newOctValue/2);
+      else mOctavesSmooth.SetValue(newOctValue);
+      
    }
    
    public void setFrequency(double newPerValue)
@@ -835,6 +922,16 @@ public class Perlin
       //mPersistence = newPerValue;
    }
    
+   public void setOptimization(int newOpt)
+   {
+      
+      mOptimized = newOpt;
+      setOctaves(mNumberOfOctaves);
+      
+      
+      
+      //mPersistence = newPerValue;
+   }
    
    
    
@@ -865,7 +962,7 @@ public class Perlin
 
    public double smoothedNoise(int x)
    {
-      return noise(x)/2 + noise(x-1)/4 + noise(x+1)/4;
+      return noise(x)/2 + noise(x-1)/2 + noise(x+1)/4;
    }
 
    public double interpolatedNoise(double x)
@@ -876,9 +973,12 @@ public class Perlin
       double v1 = smoothedNoise(intX);
       double v2 = smoothedNoise(intX+1);
       
-      return linearInt(v1, v2, fracX);
+      if(mOptimized == 1) return linearInt(v1, v2, fracX);
+      else return cosineInt(v1, v2, fracX);
       
-      //return cosineInt(v1, v2, fracX);
+      //return linearInt(v1, v2, fracX);
+      
+      
    }
    
 }
