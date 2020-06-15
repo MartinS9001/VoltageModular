@@ -25,6 +25,16 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    super( moduleID, voltageObjects, "DIMENSIONS", ModuleType.ModuleType_Effect, 6.4 );
 
 
+   rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
+   AddComponent( rectangle0 );
+   rectangle0.SetWantsMouseNotifications( true );
+   rectangle0.SetPosition( 158, 123 );
+   rectangle0.SetSize( 144, 144 );
+   rectangle0.SetRectangleColor( new Color( 165, 165, 165, 0 ) );
+   rectangle0.SetBorderColor( new Color( 3, 53, 85, 255 ) );
+   rectangle0.SetBorderSize( 3 );
+   rectangle0.SetCornerSize( 0 );
+
    inputMultiA = new VoltageAudioJack( "inputMultiA", "inputMultiA", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiA );
    inputMultiA.SetWantsMouseNotifications( false );
@@ -75,16 +85,6 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    xyPointer.SetEllipseColor( new Color( 3, 53, 85, 255 ) );
    xyPointer.SetBorderColor( new Color( 0, 0, 0, 255 ) );
    xyPointer.SetBorderSize( 0 );
-
-   rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
-   AddComponent( rectangle0 );
-   rectangle0.SetWantsMouseNotifications( true );
-   rectangle0.SetPosition( 158, 123 );
-   rectangle0.SetSize( 144, 144 );
-   rectangle0.SetRectangleColor( new Color( 165, 165, 165, 0 ) );
-   rectangle0.SetBorderColor( new Color( 3, 53, 85, 255 ) );
-   rectangle0.SetBorderSize( 3 );
-   rectangle0.SetCornerSize( 0 );
 
    textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "hype audio" );
    AddComponent( textLabel1 );
@@ -144,7 +144,7 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "821eb392000448638600d8cf8e766ebe" );
+   SetSkin( "46c1ec3be1e44a2d9dd3486faf1b801f" );
 }
 
 //-------------------------------------------------------------------------------
@@ -237,7 +237,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Jack_Connected:   // longValue is the new cable ID
       {
-         
+         /*
          if(component == inputXCV)
          {
             modX = true;
@@ -273,7 +273,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
             
             
-         }
+         }*/
       }
       break;
    
@@ -294,7 +294,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case GUI_Update_Timer:   // Called every 50ms (by default) if turned on
       {
-      
+         /*
          if(modX == true)
          {
             
@@ -324,7 +324,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
             //mVolY.SetValue(((double)nY / (double)padH) * 5.f);
-         }
+         }*/
          
          
          
@@ -607,6 +607,44 @@ public void ProcessSample()
    double signalB = inputMultiB.GetValue();
    double signalC = inputMultiC.GetValue();
    double signalD = inputMultiD.GetValue();
+   
+   
+   if(inputXCV.IsConnected())
+   {
+      modX = true;
+      double modSignal = 0.1f * (inputXCV.GetValue() - 5.f); 
+            
+            
+      mVolX.SetValue(((double)nX / (double)padW) * 5.f * modSignal);
+      
+      int modXPos = (int)(mVolX.GetValue() * 10.f);
+      
+      modXPos = padXStart + ((padXEnd - padXStart) / (50) * (modXPos));
+      
+      int pY = xyPointer.GetY();
+      
+      xyPointer.SetPosition(modXPos, pY);
+            
+   }
+         
+   if(inputYCV.IsConnected())
+   {
+      modY = true;
+            
+            
+      
+      nY = xyPointer.GetY() - padYStart + ballR + (int)(inputYCV.GetValue() * 10.f);
+            
+      if(nX <= 0) nX = 0;
+      if(nY <= 0) nY = 0;
+      if(nX >= padW) nX = padW;
+      if(nY >= padH) nY = padH;
+            
+      xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
+            
+            
+   }
+   
    
    mVolX.SetValue(((double)nX / (double)padW) * 5.f);
    mVolY.SetValue(((double)nY / (double)padH) * 5.f);

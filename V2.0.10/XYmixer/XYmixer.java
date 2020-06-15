@@ -143,9 +143,8 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    inputYCV.SetSkin( "Jack Round 25px" );
 
 
-
    canBeBypassed = false;
-   SetSkin( "821eb392000448638600d8cf8e766ebe" );
+   SetSkin( "46c1ec3be1e44a2d9dd3486faf1b801f" );
 }
 
 //-------------------------------------------------------------------------------
@@ -238,7 +237,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Jack_Connected:   // longValue is the new cable ID
       {
-         
+         /*
          if(component == inputXCV)
          {
             modX = true;
@@ -274,7 +273,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
             
             
-         }
+         }*/
       }
       break;
    
@@ -295,7 +294,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case GUI_Update_Timer:   // Called every 50ms (by default) if turned on
       {
-      
+         /*
          if(modX == true)
          {
             
@@ -325,7 +324,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
             //mVolY.SetValue(((double)nY / (double)padH) * 5.f);
-         }
+         }*/
          
          
          
@@ -608,6 +607,44 @@ public void ProcessSample()
    double signalB = inputMultiB.GetValue();
    double signalC = inputMultiC.GetValue();
    double signalD = inputMultiD.GetValue();
+   
+   
+   if(inputXCV.IsConnected())
+   {
+      modX = true;
+      double modSignal = 0.1f * (inputXCV.GetValue() - 5.f); 
+            
+            
+      mVolX.SetValue(((double)nX / (double)padW) * 5.f * modSignal);
+      
+      int modXPos = (int)(mVolX.GetValue() * 10.f);
+      
+      modXPos = padXStart + ((padXEnd - padXStart) / (50) * (modXPos));
+      
+      int pY = xyPointer.GetY();
+      
+      xyPointer.SetPosition(modXPos, pY);
+            
+   }
+         
+   if(inputYCV.IsConnected())
+   {
+      modY = true;
+            
+            
+      
+      nY = xyPointer.GetY() - padYStart + ballR + (int)(inputYCV.GetValue() * 10.f);
+            
+      if(nX <= 0) nX = 0;
+      if(nY <= 0) nY = 0;
+      if(nX >= padW) nX = padW;
+      if(nY >= padH) nY = padH;
+            
+      xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
+            
+            
+   }
+   
    
    mVolX.SetValue(((double)nX / (double)padW) * 5.f);
    mVolY.SetValue(((double)nY / (double)padH) * 5.f);

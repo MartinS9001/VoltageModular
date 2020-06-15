@@ -254,6 +254,27 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    textLabel3.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel3.SetFont( "Arial", 14, false, false );
 
+   textLabel6 = new VoltageLabel( "textLabel6", "Persistence CV Inputs", this, "Per CV" );
+   AddComponent( textLabel6 );
+   textLabel6.SetWantsMouseNotifications( false );
+   textLabel6.SetPosition( 113, 90 );
+   textLabel6.SetSize( 40, 16 );
+   textLabel6.SetEditable( false, false );
+   textLabel6.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel6.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel6.SetColor( new Color( 144, 142, 142, 255 ) );
+   textLabel6.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel6.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel6.SetBorderSize( 1 );
+   textLabel6.SetMultiLineEdit( false );
+   textLabel6.SetIsNumberEditor( false );
+   textLabel6.SetNumberEditorRange( 0, 100 );
+   textLabel6.SetNumberEditorInterval( 1 );
+   textLabel6.SetNumberEditorUsesMouseWheel( false );
+   textLabel6.SetHasCustomTextHoverColor( false );
+   textLabel6.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
+   textLabel6.SetFont( "Arial", 14, false, false );
+
    mPerCV1 = new VoltageAudioJack( "mPerCV1", "Persistence CV 1", this, JackType.JackType_AudioInput );
    AddComponent( mPerCV1 );
    mPerCV1.SetWantsMouseNotifications( false );
@@ -297,29 +318,8 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    mOptSwitch.SetSkin( "2-State Slide" );
 
 
-   textLabel6 = new VoltageLabel( "textLabel6", "Persistence CV Inputs", this, "Per CV" );
-   AddComponent( textLabel6 );
-   textLabel6.SetWantsMouseNotifications( false );
-   textLabel6.SetPosition( 113, 90 );
-   textLabel6.SetSize( 40, 16 );
-   textLabel6.SetEditable( false, false );
-   textLabel6.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
-   textLabel6.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
-   textLabel6.SetColor( new Color( 144, 142, 142, 255 ) );
-   textLabel6.SetBkColor( new Color( 65, 65, 65, 0 ) );
-   textLabel6.SetBorderColor( new Color( 0, 0, 0, 0 ) );
-   textLabel6.SetBorderSize( 1 );
-   textLabel6.SetMultiLineEdit( false );
-   textLabel6.SetIsNumberEditor( false );
-   textLabel6.SetNumberEditorRange( 0, 100 );
-   textLabel6.SetNumberEditorInterval( 1 );
-   textLabel6.SetNumberEditorUsesMouseWheel( false );
-   textLabel6.SetHasCustomTextHoverColor( false );
-   textLabel6.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
-   textLabel6.SetFont( "Arial", 14, false, false );
-
    canBeBypassed = false;
-   SetSkin( "d1e6d7f324ac4743b2230aca23e0d8cc" );
+   SetSkin( "c7f6c6b537434eb1aab1b6a4d13cff7e" );
 }
 
 //-------------------------------------------------------------------------------
@@ -775,9 +775,9 @@ private VoltageAudioJack mPerCV4;
 private VoltageAudioJack mPerCV3;
 private VoltageAudioJack mPerCV2;
 private VoltageAudioJack mPerCV1;
+private VoltageLabel textLabel4;
 private VoltageLabel textLabel3;
 private VoltageLabel textLabel2;
-private VoltageLabel textLabel4;
 private VoltageLabel textLabel1;
 private VoltageKnob mKnobNoise5Octaves;
 private VoltageKnob mKnobNoise5Frequency;
@@ -814,7 +814,7 @@ public class Perlin
    double mTotal = 0.f;
    double mPersistence = 0.f;
    
-   //boolean modPer = false;
+   boolean modPer = false;
    
    int mOptimized = 0;
    
@@ -875,6 +875,7 @@ public class Perlin
       mClamp.SetAttackTime(3.f);
       mClamp.SetReleaseTime(15.f);
       
+      
    }
    
    public void reset()
@@ -885,19 +886,26 @@ public class Perlin
       
    }
    
-   public double process(double x, double modP, boolean modPer)
+   public double process(double x, double modP, boolean modulate)
    {
       mTotal = 0.f;
+      modPer = modulate;
       for(int i = 0; i < mOctavesSmooth.GetValue(); i++)
       {
          
          double freq = mFreqs[i];
          //double freq = Math.pow(2, i);
+         double amp = 0.f;
          if(modPer == true)
          {
-            modP = 0.049 * modP + 0.255;
+            //modP = 0.1f * (modP + 5.f);
+            amp = Math.pow((mPersistanceSmooth.GetValue() * modP / 5.f), i);
          }
-         double amp = Math.pow(mPersistanceSmooth.GetValue() * modP, i);
+         else
+         {
+            amp = Math.pow(mPersistanceSmooth.GetValue(), i);
+         }
+         
          
          mTotal = mTotal + interpolatedNoise(x * freq) * amp;
          mClamp.ProcessSample(mTotal);
