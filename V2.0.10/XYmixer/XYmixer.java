@@ -144,7 +144,7 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "91bc88a8f18e4e5596a41d03db6978f3" );
+   SetSkin( "28df5518d90f45208f7fd65ee1659fab" );
 }
 
 //-------------------------------------------------------------------------------
@@ -620,9 +620,9 @@ public void ProcessSample()
    {
       modX = true;
                  
-      double modSignal = (inputXCV.GetValue() / 5.f); 
+      double modSignal = (inputXCV.GetValue() / 5.f);
                     
-      mVolX.SetValue(cVol + modSignal);
+      mVolX.SetValue(cVol + modXScale * modSignal); // add modulation scaler
    
       int pY = xyPointer.GetY();
       
