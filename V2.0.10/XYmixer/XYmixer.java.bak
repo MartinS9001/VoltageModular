@@ -11,7 +11,10 @@ import voltage.effects.*;
 import java.awt.*;
 
 // Add your own imports here
-
+import java.io.ByteArrayOutputStream;
+import java.io.ByteArrayInputStream;
+import java.util.Properties;
+import java.util.Hashtable;
 
 
 
@@ -135,16 +138,39 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    inputXCV.SetSize( 25, 25 );
    inputXCV.SetSkin( "Jack Round 25px" );
 
+   mKnobYCvScale = new VoltageKnob( "mKnobYCvScale", "Y CV Depth", this, 0.1, 5, 1 );
+   AddComponent( mKnobYCvScale );
+   mKnobYCvScale.SetWantsMouseNotifications( false );
+   mKnobYCvScale.SetPosition( 340, 282 );
+   mKnobYCvScale.SetSize( 24, 24 );
+   mKnobYCvScale.SetSkin( "Pointer Knob Black" );
+   mKnobYCvScale.SetRange( 0.1, 5, 1, false, 0 );
+   mKnobYCvScale.SetKnobParams( 215, 145 );
+   mKnobYCvScale.DisplayValueInPercent( false );
+   mKnobYCvScale.SetKnobAdjustsRing( true );
+
    inputYCV = new VoltageAudioJack( "inputYCV", "inputYCV", this, JackType.JackType_AudioInput );
    AddComponent( inputYCV );
    inputYCV.SetWantsMouseNotifications( false );
-   inputYCV.SetPosition( 331, 281 );
+   inputYCV.SetPosition( 312, 281 );
    inputYCV.SetSize( 25, 25 );
    inputYCV.SetSkin( "Jack Round 25px" );
 
+   mKnobXCvScale = new VoltageKnob( "mKnobXCvScale", "X CV Depth", this, 0.1, 5, 1 );
+   AddComponent( mKnobXCvScale );
+   mKnobXCvScale.SetWantsMouseNotifications( false );
+   mKnobXCvScale.SetPosition( 156, 69 );
+   mKnobXCvScale.SetSize( 24, 24 );
+   mKnobXCvScale.SetSkin( "Pointer Knob Black" );
+   mKnobXCvScale.SetRange( 0.1, 5, 1, false, 0 );
+   mKnobXCvScale.SetKnobParams( 215, 145 );
+   mKnobXCvScale.DisplayValueInPercent( false );
+   mKnobXCvScale.SetKnobAdjustsRing( true );
+
+
 
    canBeBypassed = false;
-   SetSkin( "28df5518d90f45208f7fd65ee1659fab" );
+   SetSkin( "a522094bc798446fbab139aacc5dbf30" );
 }
 
 //-------------------------------------------------------------------------------
@@ -185,6 +211,9 @@ public void Initialize()
    outputLimiter.SetReleaseTime(15.f);
    
    StartGuiUpdateTimer(10);
+   
+   //volValues.setProperty("1.0", "volx");
+   //volValues.setProperty("1.0", "voly");
 
 
 }
@@ -220,6 +249,15 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    {
       case Knob_Changed:   // doubleValue is the new VoltageKnob value
       {
+         if(component == mKnobXCvScale)
+         {
+            modXScale = doubleValue;            
+         }
+         
+         if(component == mKnobYCvScale)
+         {
+            modYScale = doubleValue;            
+         }
       }
       break;
    
@@ -369,7 +407,8 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             if(nY >= padH) nY = padH;
             
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
-            cVol = mVolX.GetValue();
+            cVolX = mVolX.GetValue();
+            cVolY = mVolY.GetValue();
             //mVolX.SetValue(((double)nX / (double)padW) * 5.f);
             //mVolY.SetValue(((double)nY / (double)padH) * 5.f);
             
@@ -388,7 +427,8 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             if(nY >= padH) nY = padH;
          
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
-            cVol = mVolX.GetValue();
+            cVolX = mVolX.GetValue();
+            cVolY = mVolY.GetValue();
             //mVolX.SetValue(((double)nX / (double)padW) * 5.f);
             //mVolY.SetValue(((double)nY / (double)padH) * 5.f);
             
@@ -443,7 +483,8 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             if(nY >= padH) nY = padH;
             
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
-            cVol = mVolX.GetValue();
+            cVolX = mVolX.GetValue();
+            cVolY = mVolY.GetValue();
             //mVolX.SetValue(((double)nX / (double)padW) * 5.f);
             //mVolY.SetValue(((double)nY / (double)padH) * 5.f);
             
@@ -462,7 +503,8 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             if(nY >= padH) nY = padH;
       
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
-            cVol = mVolX.GetValue();
+            cVolX = mVolX.GetValue();
+            cVolY = mVolY.GetValue();
             //mVolX.SetValue(((double)nX / (double)padW) * 5.f);
             //mVolY.SetValue(((double)nY / (double)padH) * 5.f);
             
@@ -622,7 +664,7 @@ public void ProcessSample()
                  
       double modSignal = (inputXCV.GetValue() / 5.f);
                     
-      mVolX.SetValue(cVol + modXScale * modSignal);
+      mVolX.SetValue(cVolX + modXScale * modSignal); // add modulation scaler
    
       int pY = xyPointer.GetY();
       
@@ -645,16 +687,22 @@ public void ProcessSample()
    {
       modY = true;
             
-            
+      double modSignal = (inputYCV.GetValue() / 5.f);
+                    
+      mVolY.SetValue(cVolY + modYScale * modSignal); // add modulation scaler
+   
+      int pX = xyPointer.GetX();
       
-      nY = xyPointer.GetY() - padYStart + ballR + (int)(inputYCV.GetValue() * 10.f);
-            
+      nY = (int)((mVolY.GetValue() * padH) / 5.f);
+      
+      
+      
       if(nX <= 0) nX = 0;
       if(nY <= 0) nY = 0;
       if(nX >= padW) nX = padW;
       if(nY >= padH) nY = padH;
-            
-      xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
+         
+      xyPointer.SetPosition(pX, nY + padYStart - ballR);
             
             
    }
@@ -671,7 +719,8 @@ public void ProcessSample()
    
    }
    
-   
+   volValues.setProperty(String.valueOf(mVolX.GetValue()), "volx");
+   volValues.setProperty(String.valueOf(mVolY.GetValue()), "voly");
    
    
    
@@ -753,7 +802,12 @@ public void OnUndoRedo( String undoType, double newValue, Object optionalObject 
 public byte[] GetStateInformation()
 {
    // add your own code here
-
+   
+   double VolXState = mVolX.GetValue();
+   //double VolYState = mVolX.GetValue();
+   
+   //byte[] byteArrayVolX = VolXState.getBytes();
+   //byte[] byteArrayVolY = VolYState.getBytes();
 
 
    return null;
@@ -770,13 +824,16 @@ public byte[] GetStateInformation()
 public void SetStateInformation(byte[] stateInfo)
 {
    // add your own code here
-
+   
+   
 
 
 }
 
 
 // Auto-generated variables
+private VoltageKnob mKnobYCvScale;
+private VoltageKnob mKnobXCvScale;
 private VoltageAudioJack inputYCV;
 private VoltageAudioJack inputXCV;
 private VoltageLabel textLabel2;
@@ -796,13 +853,16 @@ boolean xyMousePressed = false;
 boolean inXYRect = false;
 boolean inPointer = false;
 
-double cVol = 0.f;
+double cVolX = 0.f;
+double cVolY = 0.f;
 
 int nX;
 int nY;
 
 int ballR;
 
+double modXScale = 1.f;
+double modYScale = 1.f;
 
 
 int padXStart;
@@ -821,7 +881,15 @@ boolean modX = false;
 boolean modY = false;
 boolean modCV = false;
 
+
+
 Limiter outputLimiter = new Limiter();
+
+Properties volValues = new Properties();
+
+
+
+//volValues.put("1.0", "voly");
 
 //double mVolX = 1.0f;
 //double mVolY = 1.0f;
