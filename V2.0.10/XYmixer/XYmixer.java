@@ -13,8 +13,12 @@ import java.awt.*;
 // Add your own imports here
 import java.io.ByteArrayOutputStream;
 import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.OutputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.Properties;
-import java.util.Hashtable;
 
 
 
@@ -168,9 +172,8 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    mKnobXCvScale.SetKnobAdjustsRing( true );
 
 
-
    canBeBypassed = false;
-   SetSkin( "a522094bc798446fbab139aacc5dbf30" );
+   SetSkin( "d561011ae091483fbcddebf1696fc1b4" );
 }
 
 //-------------------------------------------------------------------------------
@@ -210,7 +213,7 @@ public void Initialize()
    outputLimiter.SetAttackTime(3.f);
    outputLimiter.SetReleaseTime(15.f);
    
-   StartGuiUpdateTimer(10);
+   StartGuiUpdateTimer(30);
    
    //volValues.setProperty("1.0", "volx");
    //volValues.setProperty("1.0", "voly");
@@ -337,37 +340,16 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
       {
          /*
          if(modX == true)
-         {
-            
-            nX = xyPointer.GetX() - padXStart + ballR + (int)(inputXCV.GetValue() * 10.f);
-            nY = xyPointer.GetY() - padYStart + ballR;
-            
-            if(nX <= 0) nX = 0;
-            if(nY <= 0) nY = 0;
-            if(nX >= padW) nX = padW;
-            if(nY >= padH) nY = padH;
-            
-            xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
-            //mVolX.SetValue(((double)nX / (double)padW) * 5.f);
-            
+         {                                            
+            int pY = xyPointer.GetY();
+            xyPointer.SetPosition(nX + padXStart - ballR, pY);                       
          }
          
          if(modY == true)
-         {
-            
-            nX = xyPointer.GetX() - padXStart + ballR;
-            nY = xyPointer.GetY() - padYStart + ballR + (int)(inputYCV.GetValue() * 10.f);
-            
-            if(nX <= 0) nX = 0;
-            if(nY <= 0) nY = 0;
-            if(nX >= padW) nX = padW;
-            if(nY >= padH) nY = padH;
-            
-            xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
-            //mVolY.SetValue(((double)nY / (double)padH) * 5.f);
-         }*/
-         
-         
+         {               
+            int pX = xyPointer.GetX();
+            xyPointer.SetPosition(pX, nY + padYStart - ballR);           
+         } */                       
          
          
       }
@@ -719,8 +701,8 @@ public void ProcessSample()
    
    }
    
-   volValues.setProperty(String.valueOf(mVolX.GetValue()), "volx");
-   volValues.setProperty(String.valueOf(mVolY.GetValue()), "voly");
+   //volValues.setProperty(String.valueOf(mVolX.GetValue()), "volx");
+   //volValues.setProperty(String.valueOf(mVolY.GetValue()), "voly");
    
    
    
@@ -803,11 +785,11 @@ public byte[] GetStateInformation()
 {
    // add your own code here
    
-   double VolXState = mVolX.GetValue();
-   //double VolYState = mVolX.GetValue();
    
-   //byte[] byteArrayVolX = VolXState.getBytes();
-   //byte[] byteArrayVolY = VolYState.getBytes();
+   
+   //ByteArrayOutputStream out = new ByteArrayOutputStream();
+   //out.writeDouble(mVolX.GetValue());
+   //out.writeDouble(mVolY.GetValue());
 
 
    return null;
@@ -824,8 +806,7 @@ public byte[] GetStateInformation()
 public void SetStateInformation(byte[] stateInfo)
 {
    // add your own code here
-   
-   
+
 
 
 }
@@ -886,10 +867,6 @@ boolean modCV = false;
 Limiter outputLimiter = new Limiter();
 
 Properties volValues = new Properties();
-
-
-
-//volValues.put("1.0", "voly");
 
 //double mVolX = 1.0f;
 //double mVolY = 1.0f;
