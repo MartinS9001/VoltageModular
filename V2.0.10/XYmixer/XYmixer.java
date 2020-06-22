@@ -145,12 +145,12 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    mKnobYCvScale = new VoltageKnob( "mKnobYCvScale", "Y CV Depth", this, 0.1, 5, 1 );
    AddComponent( mKnobYCvScale );
    mKnobYCvScale.SetWantsMouseNotifications( false );
-   mKnobYCvScale.SetPosition( 340, 282 );
-   mKnobYCvScale.SetSize( 24, 24 );
-   mKnobYCvScale.SetSkin( "Pointer Knob Black" );
+   mKnobYCvScale.SetPosition( 339, 279 );
+   mKnobYCvScale.SetSize( 27, 27 );
+   mKnobYCvScale.SetSkin( "Plastic White" );
    mKnobYCvScale.SetRange( 0.1, 5, 1, false, 0 );
    mKnobYCvScale.SetKnobParams( 215, 145 );
-   mKnobYCvScale.DisplayValueInPercent( false );
+   mKnobYCvScale.DisplayValueInPercent( true );
    mKnobYCvScale.SetKnobAdjustsRing( true );
 
    inputYCV = new VoltageAudioJack( "inputYCV", "inputYCV", this, JackType.JackType_AudioInput );
@@ -164,16 +164,16 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    AddComponent( mKnobXCvScale );
    mKnobXCvScale.SetWantsMouseNotifications( false );
    mKnobXCvScale.SetPosition( 156, 69 );
-   mKnobXCvScale.SetSize( 24, 24 );
-   mKnobXCvScale.SetSkin( "Pointer Knob Black" );
+   mKnobXCvScale.SetSize( 27, 27 );
+   mKnobXCvScale.SetSkin( "Plastic White" );
    mKnobXCvScale.SetRange( 0.1, 5, 1, false, 0 );
    mKnobXCvScale.SetKnobParams( 215, 145 );
-   mKnobXCvScale.DisplayValueInPercent( false );
+   mKnobXCvScale.DisplayValueInPercent( true );
    mKnobXCvScale.SetKnobAdjustsRing( true );
 
 
    canBeBypassed = false;
-   SetSkin( "d561011ae091483fbcddebf1696fc1b4" );
+   SetSkin( "9b440f39b90f4fa6a22c43ab19c615fa" );
 }
 
 //-------------------------------------------------------------------------------
@@ -205,10 +205,7 @@ public void Initialize()
    
    mVolX.SetGlideTime(10);
    mVolY.SetGlideTime(10);
-   
-   //mVolX.SetValue(2.5f);
-   //mVolY.SetValue(2.5f);
-   
+      
    outputLimiter.SetThresholdDecibels(-3.f);
    outputLimiter.SetAttackTime(3.f);
    outputLimiter.SetReleaseTime(15.f);
@@ -398,6 +395,27 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             
          }
          
+         if(xyMousePressed == true && inXYRect == true && modCV == true)
+         {
+            nX = x;
+            nY = y;
+         
+            if(nX <= 0) nX = 0;
+            if(nY <= 0) nY = 0;
+            if(nX >= padW) nX = padW;
+            if(nY >= padH) nY = padH;
+            
+            //xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
+            cVolX = ((double)nX / (double)padW) * 5.f;
+            cVolY = ((double)nY / (double)padH) * 5.f;
+            //mVolX.SetValue(((double)nX / (double)padW) * 5.f);
+            //mVolY.SetValue(((double)nY / (double)padH) * 5.f);
+            
+            
+            
+         }
+         
+         
          if(xyMousePressed == true && inPointer == true && modCV == false)
          {
             nX = xyPointer.GetX() - padXStart + x;
@@ -487,6 +505,27 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
             xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
             cVolX = mVolX.GetValue();
             cVolY = mVolY.GetValue();
+            //mVolX.SetValue(((double)nX / (double)padW) * 5.f);
+            //mVolY.SetValue(((double)nY / (double)padH) * 5.f);
+            
+            xyMousePressed = true;
+            
+         }
+         
+         //while modulating
+         if(component == rectangle0 && modCV == true)
+         {
+            nX = x;
+            nY = y;
+         
+            if(nX <= 0) nX = 0;
+            if(nY <= 0) nY = 0;
+            if(nX >= padW) nX = padW;
+            if(nY >= padH) nY = padH;
+            
+            xyPointer.SetPosition(nX + padXStart - ballR, nY + padYStart - ballR);
+            cVolX = ((double)nX / (double)padW) * 5.f;
+            cVolY = ((double)nY / (double)padH) * 5.f;
             //mVolX.SetValue(((double)nX / (double)padW) * 5.f);
             //mVolY.SetValue(((double)nY / (double)padH) * 5.f);
             
@@ -701,8 +740,19 @@ public void ProcessSample()
    
    }
    
-   //volValues.setProperty(String.valueOf(mVolX.GetValue()), "volx");
-   //volValues.setProperty(String.valueOf(mVolY.GetValue()), "voly");
+   if(modX == true || modY == true)
+   {
+      modCV = true;
+   }
+         
+   if(modX == false && modY == false)
+   {
+      modCV = false;
+   }
+   
+   
+   volValues.setProperty(String.valueOf(mVolX.GetValue()), "volx");
+   volValues.setProperty(String.valueOf(mVolY.GetValue()), "voly");
    
    
    
@@ -787,7 +837,15 @@ public byte[] GetStateInformation()
    
    
    
-   //ByteArrayOutputStream out = new ByteArrayOutputStream();
+   ByteArrayOutputStream out = new ByteArrayOutputStream();
+   
+   try {
+        volValues.store(out, "");
+    } catch (IOException e) {
+        //log.error("An error occurred while storing properties to a byte array: " + e.getStackTrace());
+    }
+   
+   
    //out.writeDouble(mVolX.GetValue());
    //out.writeDouble(mVolY.GetValue());
 
@@ -861,6 +919,7 @@ SmoothValue mVolY = new SmoothValue();
 boolean modX = false;
 boolean modY = false;
 boolean modCV = false;
+
 
 
 
