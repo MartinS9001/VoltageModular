@@ -319,7 +319,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "c7f6c6b537434eb1aab1b6a4d13cff7e" );
+   SetSkin( "4522d01d5c4a48839ee4d47b19c33024" );
 }
 
 //-------------------------------------------------------------------------------
@@ -623,7 +623,8 @@ public void ProcessSample()
    
    if(mOutputNoise2.IsConnected())
    {
-      mOutputNoise2.SetValue(mNoise2.process(mT, 1.0, false) * 5.f);
+      if(mPerCV2.IsConnected()) mOutputNoise2.SetValue(mNoise2.process(mT, mPerCV2.GetValue(), true) * 5.f);
+      else mOutputNoise2.SetValue(mNoise2.process(mT, 1.0, false) * 5.f);
       
    }
    else
@@ -635,7 +636,8 @@ public void ProcessSample()
    
    if(mOutputNoise3.IsConnected())
    {
-      mOutputNoise3.SetValue(mNoise3.process(mT, 1.0, false) * 5.f);
+      if(mPerCV3.IsConnected()) mOutputNoise3.SetValue(mNoise3.process(mT, mPerCV3.GetValue(), true) * 5.f);
+      else mOutputNoise3.SetValue(mNoise3.process(mT, 1.0, false) * 5.f);
       
    }
    else
@@ -647,7 +649,8 @@ public void ProcessSample()
    
    if(mOutputNoise4.IsConnected()) 
    {
-      mOutputNoise4.SetValue(mNoise4.process(mT, 1.0, false) * 5.f);
+      if(mPerCV4.IsConnected()) mOutputNoise4.SetValue(mNoise4.process(mT, mPerCV4.GetValue(), true) * 5.f);
+      else mOutputNoise4.SetValue(mNoise4.process(mT, 1.0, false) * 5.f);
       
    }
    else
@@ -659,7 +662,8 @@ public void ProcessSample()
    
    if(mOutputNoise5.IsConnected()) 
    {
-      mOutputNoise5.SetValue(mNoise5.process(mT, 1.0, false) * 5.f);
+      if(mPerCV5.IsConnected()) mOutputNoise5.SetValue(mNoise5.process(mT, mPerCV5.GetValue(), true) * 5.f);
+      else mOutputNoise5.SetValue(mNoise5.process(mT, 1.0, false) * 5.f);
       
    }
    else

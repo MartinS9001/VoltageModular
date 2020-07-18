@@ -145,12 +145,12 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    mKnobYCvScale = new VoltageKnob( "mKnobYCvScale", "Y CV Depth", this, 0.1, 5, 1 );
    AddComponent( mKnobYCvScale );
    mKnobYCvScale.SetWantsMouseNotifications( false );
-   mKnobYCvScale.SetPosition( 340, 282 );
-   mKnobYCvScale.SetSize( 24, 24 );
-   mKnobYCvScale.SetSkin( "Pointer Knob Black" );
+   mKnobYCvScale.SetPosition( 339, 279 );
+   mKnobYCvScale.SetSize( 27, 27 );
+   mKnobYCvScale.SetSkin( "Plastic White" );
    mKnobYCvScale.SetRange( 0.1, 5, 1, false, 0 );
    mKnobYCvScale.SetKnobParams( 215, 145 );
-   mKnobYCvScale.DisplayValueInPercent( false );
+   mKnobYCvScale.DisplayValueInPercent( true );
    mKnobYCvScale.SetKnobAdjustsRing( true );
 
    inputYCV = new VoltageAudioJack( "inputYCV", "inputYCV", this, JackType.JackType_AudioInput );
@@ -164,16 +164,16 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    AddComponent( mKnobXCvScale );
    mKnobXCvScale.SetWantsMouseNotifications( false );
    mKnobXCvScale.SetPosition( 156, 69 );
-   mKnobXCvScale.SetSize( 24, 24 );
-   mKnobXCvScale.SetSkin( "Pointer Knob Black" );
+   mKnobXCvScale.SetSize( 27, 27 );
+   mKnobXCvScale.SetSkin( "Plastic White" );
    mKnobXCvScale.SetRange( 0.1, 5, 1, false, 0 );
    mKnobXCvScale.SetKnobParams( 215, 145 );
-   mKnobXCvScale.DisplayValueInPercent( false );
+   mKnobXCvScale.DisplayValueInPercent( true );
    mKnobXCvScale.SetKnobAdjustsRing( true );
 
 
    canBeBypassed = false;
-   SetSkin( "9b440f39b90f4fa6a22c43ab19c615fa" );
+   SetSkin( "1ffe45d02b28406a8fdc437cb9c2ee5d" );
 }
 
 //-------------------------------------------------------------------------------

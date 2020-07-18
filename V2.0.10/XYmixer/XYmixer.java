@@ -173,7 +173,7 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "9b440f39b90f4fa6a22c43ab19c615fa" );
+   SetSkin( "1ffe45d02b28406a8fdc437cb9c2ee5d" );
 }
 
 //-------------------------------------------------------------------------------
