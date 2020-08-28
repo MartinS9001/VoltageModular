@@ -10,14 +10,13 @@ import voltage.processors.*;
 import voltage.effects.*;
 import java.awt.*;
 
-// Add your own imports here
-
-
-
+//[user-imports]   Add your own imports here
+//[/user-imports]
 
 
 public class PerlinNoise extends VoltageModule
-
+//[user-inheritance]
+//[/user-inheritance]
 {
 
 public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
@@ -318,8 +317,9 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    mOptSwitch.SetSkin( "2-State Slide" );
 
 
+
    canBeBypassed = false;
-   SetSkin( "4522d01d5c4a48839ee4d47b19c33024" );
+   SetSkin( "a5d18bf1f70149e68a3e54903fb11dfd" );
 }
 
 //-------------------------------------------------------------------------------
@@ -331,7 +331,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 @Override
 public void Initialize()
 {
-   // add your own code here
+   //[user-Initialize]   Add your own initialization code here
    
    mNoise1.setOctaves((int)mKnobNoise1Octaves.GetValue());
    mNoise2.setOctaves((int)mKnobNoise2Octaves.GetValue());
@@ -352,6 +352,7 @@ public void Initialize()
    mNoise5.reset();
 
 
+   //[/user-Initialize]
 }
 
 
@@ -365,10 +366,11 @@ public void Initialize()
 public void Destroy()
 {
    super.Destroy();
-   // add your own code here
+   //[user-Destroy]   Add your own module-getting-deleted code here
 
 
 
+   //[/user-Destroy]
 }
 
 
@@ -380,7 +382,7 @@ public void Destroy()
 @Override
 public boolean Notify( VoltageComponent component, ModuleNotifications notification, double doubleValue, long longValue, int x, int y, Object object )
 {
-   // add your own code here
+   //[user-Notify]   Add your own notification handling code between this line and the notify-close comment
    switch( notification )
    {
       case Knob_Changed:   // doubleValue is the new VoltageKnob value
@@ -590,6 +592,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
 
 
    return false;
+   //[/user-Notify]
 }
 
 
@@ -604,7 +607,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
 @Override
 public void ProcessSample()
 {
-   // add your own code here
+   //[user-ProcessSample]   Add your own process-sampling code here
    
    if(mOutputNoise1.IsConnected())
    {
@@ -682,6 +685,7 @@ public void ProcessSample()
    
 
 
+   //[/user-ProcessSample]
 }
 
 
@@ -695,11 +699,12 @@ public void ProcessSample()
 @Override
 public String GetTooltipText( VoltageComponent component )
 {
-   // add your own code here
+   //[user-GetTooltipText]   Add your own code here
 
 
 
    return super.GetTooltipText( component );
+   //[/user-GetTooltipText]
 }
 
 
@@ -713,10 +718,11 @@ public String GetTooltipText( VoltageComponent component )
 @Override
 public void EditComponentValue( VoltageComponent component, double newValue, String newText )
 {
-   // add your own code here
+   //[user-EditComponentValue]   Add your own code here
 
 
 
+   //[/user-EditComponentValue]
    super.EditComponentValue( component, newValue, newText );
 }
 
@@ -730,10 +736,11 @@ public void EditComponentValue( VoltageComponent component, double newValue, Str
 @Override
 public void OnUndoRedo( String undoType, double newValue, Object optionalObject )
 {
-   // add your own code here
+   //[user-OnUndoRedo]   Add your own code here
 
 
 
+   //[/user-OnUndoRedo]
 }
 
 
@@ -747,11 +754,12 @@ public void OnUndoRedo( String undoType, double newValue, Object optionalObject 
 @Override
 public byte[] GetStateInformation()
 {
-   // add your own code here
+   //[user-GetStateInformation]   Add your own code here
 
 
 
    return null;
+   //[/user-GetStateInformation]
 }
 
 
@@ -764,24 +772,62 @@ public byte[] GetStateInformation()
 @Override
 public void SetStateInformation(byte[] stateInfo)
 {
-   // add your own code here
+   //[user-SetStateInformation]   Add your own code here
 
 
 
+   //[/user-SetStateInformation]
+}
+
+
+//-------------------------------------------------------------------------------
+//  public byte[] GetStateInformationForVariations()
+
+//  Gets called when a user saves a variation with this module in it.
+//  Voltage Modular will automatically save the states of knobs, sliders, etc.,
+//  but if you have any custom state information you need to save, return it from this function.
+//-------------------------------------------------------------------------------
+@Override
+public byte[] GetStateInformationForVariations()
+{
+   //[user-GetStateInformationForVariations]   Add your own code here
+
+
+
+   return GetStateInformation();
+   //[/user-GetStateInformationForVariations]
+}
+
+
+//-------------------------------------------------------------------------------
+//  public void SetStateInformationForVariations(byte[] stateInfo)
+
+//  Gets called when a user loads a variation with this module in it.
+//  The stateInfo parameter will contain whatever custom data you stored in GetStateInformationForVariations().
+//-------------------------------------------------------------------------------
+@Override
+public void SetStateInformationForVariations(byte[] stateInfo)
+{
+   //[user-SetStateInformationForVariations]   Add your own code here
+   SetStateInformation(stateInfo);
+
+
+
+   //[/user-SetStateInformationForVariations]
 }
 
 
 // Auto-generated variables
-private VoltageLabel textLabel6;
 private VoltageSwitch mOptSwitch;
 private VoltageAudioJack mPerCV5;
 private VoltageAudioJack mPerCV4;
 private VoltageAudioJack mPerCV3;
 private VoltageAudioJack mPerCV2;
 private VoltageAudioJack mPerCV1;
-private VoltageLabel textLabel4;
+private VoltageLabel textLabel6;
 private VoltageLabel textLabel3;
 private VoltageLabel textLabel2;
+private VoltageLabel textLabel4;
 private VoltageLabel textLabel1;
 private VoltageKnob mKnobNoise5Octaves;
 private VoltageKnob mKnobNoise5Frequency;
@@ -800,7 +846,7 @@ private VoltageAudioJack mOutputNoise2;
 private VoltageAudioJack mOutputNoise1;
 
 
-// Add your own variables and functions here
+//[user-code-and-variables]    Add your own variables and functions here
 Perlin mNoise1 = new Perlin(0.5, 4, 0);
 Perlin mNoise2 = new Perlin(0.5, 4, 1);
 Perlin mNoise3 = new Perlin(0.5, 4, 2);
@@ -998,6 +1044,7 @@ public class Perlin
 
 
 
+//[/user-code-and-variables]
 }
 
  

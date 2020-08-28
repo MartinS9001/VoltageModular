@@ -10,7 +10,7 @@ import voltage.processors.*;
 import voltage.effects.*;
 import java.awt.*;
 
-// Add your own imports here
+//[user-imports]   Add your own imports here
 import java.io.ByteArrayOutputStream;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -21,10 +21,12 @@ import java.io.IOException;
 import java.util.Properties;
 
 
+//[/user-imports]
 
 
 public class XYRing extends VoltageModule
-
+//[user-inheritance]
+//[/user-inheritance]
 {
 
 public XYRing( long moduleID, VoltageObjects voltageObjects )
@@ -135,7 +137,7 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    textLabel2.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel2.SetFont( "Arial", 14, false, false );
 
-   inputXCV = new VoltageAudioJack( "inputXCV", "inputXCV", this, JackType.JackType_AudioInput );
+   inputXCV = new VoltageAudioJack( "inputXCV", "CV Input for X", this, JackType.JackType_AudioInput );
    AddComponent( inputXCV );
    inputXCV.SetWantsMouseNotifications( false );
    inputXCV.SetPosition( 131, 80 );
@@ -145,15 +147,15 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    mKnobYCvScale = new VoltageKnob( "mKnobYCvScale", "Y CV Depth", this, 0.1, 5, 1 );
    AddComponent( mKnobYCvScale );
    mKnobYCvScale.SetWantsMouseNotifications( false );
-   mKnobYCvScale.SetPosition( 339, 279 );
+   mKnobYCvScale.SetPosition( 340, 259 );
    mKnobYCvScale.SetSize( 27, 27 );
-   mKnobYCvScale.SetSkin( "Plastic White" );
+   mKnobYCvScale.SetSkin( "Plastic Black" );
    mKnobYCvScale.SetRange( 0.1, 5, 1, false, 0 );
    mKnobYCvScale.SetKnobParams( 215, 145 );
    mKnobYCvScale.DisplayValueInPercent( true );
    mKnobYCvScale.SetKnobAdjustsRing( true );
 
-   inputYCV = new VoltageAudioJack( "inputYCV", "inputYCV", this, JackType.JackType_AudioInput );
+   inputYCV = new VoltageAudioJack( "inputYCV", "CV Input for Y", this, JackType.JackType_AudioInput );
    AddComponent( inputYCV );
    inputYCV.SetWantsMouseNotifications( false );
    inputYCV.SetPosition( 312, 281 );
@@ -163,9 +165,9 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    mKnobXCvScale = new VoltageKnob( "mKnobXCvScale", "X CV Depth", this, 0.1, 5, 1 );
    AddComponent( mKnobXCvScale );
    mKnobXCvScale.SetWantsMouseNotifications( false );
-   mKnobXCvScale.SetPosition( 156, 69 );
+   mKnobXCvScale.SetPosition( 158, 66 );
    mKnobXCvScale.SetSize( 27, 27 );
-   mKnobXCvScale.SetSkin( "Plastic White" );
+   mKnobXCvScale.SetSkin( "Plastic Black" );
    mKnobXCvScale.SetRange( 0.1, 5, 1, false, 0 );
    mKnobXCvScale.SetKnobParams( 215, 145 );
    mKnobXCvScale.DisplayValueInPercent( true );
@@ -194,8 +196,9 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    mSaveY.SetKnobAdjustsRing( true );
 
 
+
    canBeBypassed = false;
-   SetSkin( "b209667fd5d04a94947b0e2d5d58d488" );
+   SetSkin( "7060c7df797544048b7a0cd014a7060e" );
 }
 
 //-------------------------------------------------------------------------------
@@ -207,7 +210,7 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
 @Override
 public void Initialize()
 {
-   // add your own code here
+   //[user-Initialize]   Add your own initialization code here
    //nX = xyPointer.GetX();
    //nY = xyPointer.GetY();
    
@@ -249,6 +252,7 @@ public void Initialize()
    //volValues.setProperty("1.0", "voly");
 
 
+   //[/user-Initialize]
 }
 
 
@@ -262,10 +266,11 @@ public void Initialize()
 public void Destroy()
 {
    super.Destroy();
-   // add your own code here
+   //[user-Destroy]   Add your own module-getting-deleted code here
 
 
 
+   //[/user-Destroy]
 }
 
 
@@ -277,7 +282,7 @@ public void Destroy()
 @Override
 public boolean Notify( VoltageComponent component, ModuleNotifications notification, double doubleValue, long longValue, int x, int y, Object object )
 {
-   // add your own code here
+   //[user-Notify]   Add your own notification handling code between this line and the notify-close comment
    switch( notification )
    {
       case Knob_Changed:   // doubleValue is the new VoltageKnob value
@@ -735,6 +740,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
 
 
    return false;
+   //[/user-Notify]
 }
 
 
@@ -749,7 +755,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
 @Override
 public void ProcessSample()
 {
-   // add your own code here
+   //[user-ProcessSample]   Add your own process-sampling code here
    double input = inputSignal.GetValue();
    
    
@@ -860,6 +866,7 @@ public void ProcessSample()
    outputSignal.SetValue(outputLimiter.ProcessSample(output / 5.f));
 
 
+   //[/user-ProcessSample]
 }
 
 
@@ -873,11 +880,12 @@ public void ProcessSample()
 @Override
 public String GetTooltipText( VoltageComponent component )
 {
-   // add your own code here
+   //[user-GetTooltipText]   Add your own code here
 
 
 
    return super.GetTooltipText( component );
+   //[/user-GetTooltipText]
 }
 
 
@@ -891,10 +899,11 @@ public String GetTooltipText( VoltageComponent component )
 @Override
 public void EditComponentValue( VoltageComponent component, double newValue, String newText )
 {
-   // add your own code here
+   //[user-EditComponentValue]   Add your own code here
 
 
 
+   //[/user-EditComponentValue]
    super.EditComponentValue( component, newValue, newText );
 }
 
@@ -908,10 +917,11 @@ public void EditComponentValue( VoltageComponent component, double newValue, Str
 @Override
 public void OnUndoRedo( String undoType, double newValue, Object optionalObject )
 {
-   // add your own code here
+   //[user-OnUndoRedo]   Add your own code here
 
 
 
+   //[/user-OnUndoRedo]
 }
 
 
@@ -925,7 +935,7 @@ public void OnUndoRedo( String undoType, double newValue, Object optionalObject 
 @Override
 public byte[] GetStateInformation()
 {
-   // add your own code here
+   //[user-GetStateInformation]   Add your own code here
    
    
    
@@ -933,6 +943,7 @@ public byte[] GetStateInformation()
 
 
    return null;
+   //[/user-GetStateInformation]
 }
 
 
@@ -945,28 +956,60 @@ public byte[] GetStateInformation()
 @Override
 public void SetStateInformation(byte[] stateInfo)
 {
-   // add your own code here
-   
-   
-   
-   
-   
-   
+   //[user-SetStateInformation]   Add your own code here
 
 
+
+   //[/user-SetStateInformation]
+}
+
+
+//-------------------------------------------------------------------------------
+//  public byte[] GetStateInformationForVariations()
+
+//  Gets called when a user saves a variation with this module in it.
+//  Voltage Modular will automatically save the states of knobs, sliders, etc.,
+//  but if you have any custom state information you need to save, return it from this function.
+//-------------------------------------------------------------------------------
+@Override
+public byte[] GetStateInformationForVariations()
+{
+   //[user-GetStateInformationForVariations]   Add your own code here
+
+
+
+   return GetStateInformation();
+   //[/user-GetStateInformationForVariations]
+}
+
+
+//-------------------------------------------------------------------------------
+//  public void SetStateInformationForVariations(byte[] stateInfo)
+
+//  Gets called when a user loads a variation with this module in it.
+//  The stateInfo parameter will contain whatever custom data you stored in GetStateInformationForVariations().
+//-------------------------------------------------------------------------------
+@Override
+public void SetStateInformationForVariations(byte[] stateInfo)
+{
+   //[user-SetStateInformationForVariations]   Add your own code here
+   SetStateInformation(stateInfo);
+
+
+
+   //[/user-SetStateInformationForVariations]
 }
 
 
 // Auto-generated variables
 private VoltageKnob mSaveY;
 private VoltageKnob mSaveX;
-private VoltageKnob mKnobYCvScale;
 private VoltageKnob mKnobXCvScale;
 private VoltageAudioJack inputYCV;
+private VoltageKnob mKnobYCvScale;
 private VoltageAudioJack inputXCV;
 private VoltageLabel textLabel2;
 private VoltageLabel textLabel1;
-private VoltageRectangle rectangle0;
 private VoltageEllipse xyPointer;
 private VoltageAudioJack inputSignal;
 private VoltageAudioJack inputMultiD;
@@ -974,9 +1017,10 @@ private VoltageAudioJack inputMultiC;
 private VoltageAudioJack inputMultiB;
 private VoltageAudioJack outputSignal;
 private VoltageAudioJack inputMultiA;
+private VoltageRectangle rectangle0;
 
 
-// Add your own variables and functions here
+//[user-code-and-variables]    Add your own variables and functions here
 boolean xyMousePressed = false;
 boolean inXYRect = false;
 boolean inPointer = false;
@@ -1017,6 +1061,7 @@ Limiter outputLimiter = new Limiter();
 Properties volValues = new Properties();
 
 
+//[/user-code-and-variables]
 }
 
  
