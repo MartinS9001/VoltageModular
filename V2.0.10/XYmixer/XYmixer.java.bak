@@ -47,7 +47,7 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    inputMultiA = new VoltageAudioJack( "inputMultiA", "inputMultiA", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiA );
    inputMultiA.SetWantsMouseNotifications( false );
-   inputMultiA.SetPosition( 119, 181 );
+   inputMultiA.SetPosition( 143, 108 );
    inputMultiA.SetSize( 25, 25 );
    inputMultiA.SetSkin( "Jack Round 25px" );
 
@@ -61,21 +61,21 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    inputMultiB = new VoltageAudioJack( "inputMultiB", "inputMultiB", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiB );
    inputMultiB.SetWantsMouseNotifications( false );
-   inputMultiB.SetPosition( 315, 181 );
+   inputMultiB.SetPosition( 291, 109 );
    inputMultiB.SetSize( 25, 25 );
    inputMultiB.SetSkin( "Jack Round 25px" );
 
    inputMultiC = new VoltageAudioJack( "inputMultiC", "inputMultiC", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiC );
    inputMultiC.SetWantsMouseNotifications( false );
-   inputMultiC.SetPosition( 218, 86 );
+   inputMultiC.SetPosition( 145, 255 );
    inputMultiC.SetSize( 25, 25 );
    inputMultiC.SetSkin( "Jack Round 25px" );
 
    inputMultiD = new VoltageAudioJack( "inputMultiD", "inputMultiD", this, JackType.JackType_AudioInput );
    AddComponent( inputMultiD );
    inputMultiD.SetWantsMouseNotifications( false );
-   inputMultiD.SetPosition( 218, 279 );
+   inputMultiD.SetPosition( 290, 255 );
    inputMultiD.SetSize( 25, 25 );
    inputMultiD.SetSkin( "Jack Round 25px" );
 
@@ -95,7 +95,7 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    xyPointer.SetBorderColor( new Color( 0, 0, 0, 255 ) );
    xyPointer.SetBorderSize( 0 );
 
-   textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "hype audio" );
+   textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "WIERD SH*T" );
    AddComponent( textLabel1 );
    textLabel1.SetWantsMouseNotifications( false );
    textLabel1.SetPosition( 40, 20 );
@@ -140,14 +140,14 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    inputXCV = new VoltageAudioJack( "inputXCV", "CV Input for X", this, JackType.JackType_AudioInput );
    AddComponent( inputXCV );
    inputXCV.SetWantsMouseNotifications( false );
-   inputXCV.SetPosition( 131, 80 );
+   inputXCV.SetPosition( 73, 96 );
    inputXCV.SetSize( 25, 25 );
    inputXCV.SetSkin( "Jack Round 25px" );
 
    mKnobYCvScale = new VoltageKnob( "mKnobYCvScale", "Y CV Depth", this, 0.1, 5, 1 );
    AddComponent( mKnobYCvScale );
    mKnobYCvScale.SetWantsMouseNotifications( false );
-   mKnobYCvScale.SetPosition( 340, 259 );
+   mKnobYCvScale.SetPosition( 366, 274 );
    mKnobYCvScale.SetSize( 27, 27 );
    mKnobYCvScale.SetSkin( "Plastic Black" );
    mKnobYCvScale.SetRange( 0.1, 5, 1, false, 0 );
@@ -158,14 +158,14 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    inputYCV = new VoltageAudioJack( "inputYCV", "CV Input for Y", this, JackType.JackType_AudioInput );
    AddComponent( inputYCV );
    inputYCV.SetWantsMouseNotifications( false );
-   inputYCV.SetPosition( 312, 281 );
+   inputYCV.SetPosition( 338, 296 );
    inputYCV.SetSize( 25, 25 );
    inputYCV.SetSkin( "Jack Round 25px" );
 
    mKnobXCvScale = new VoltageKnob( "mKnobXCvScale", "X CV Depth", this, 0.1, 5, 1 );
    AddComponent( mKnobXCvScale );
    mKnobXCvScale.SetWantsMouseNotifications( false );
-   mKnobXCvScale.SetPosition( 158, 66 );
+   mKnobXCvScale.SetPosition( 100, 82 );
    mKnobXCvScale.SetSize( 27, 27 );
    mKnobXCvScale.SetSkin( "Plastic Black" );
    mKnobXCvScale.SetRange( 0.1, 5, 1, false, 0 );
@@ -198,7 +198,7 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "7060c7df797544048b7a0cd014a7060e" );
+   SetSkin( "173c916745134fb393be045da6839449" );
 }
 
 //-------------------------------------------------------------------------------
@@ -856,10 +856,10 @@ public void ProcessSample()
    
    //outputSignal.SetValue(input * signalB / 5.f);
    
-   double output = ((input * signalA) / 5.f) * (5.f - mVolX.GetValue()) 
-                 + ((input * signalB) / 5.f) * mVolX.GetValue()
-                 + ((input * signalC) / 5.f) * (5.f - mVolY.GetValue())
-                 + ((input * signalD) / 5.f) * mVolY.GetValue();
+   double output = ((input * signalC) / 5.f) * (5.f - mVolX.GetValue()) * mVolY.GetValue() / 5.f 
+                 + ((input * signalD) / 5.f) * mVolX.GetValue() * mVolY.GetValue() / 5.f
+                 + ((input * signalA) / 5.f) * (5.f - mVolX.GetValue()) * (5.f - mVolY.GetValue()) / 5.f
+                 + ((input * signalB) / 5.f) * mVolX.GetValue() * (5.f - mVolY.GetValue()) / 5.f;
    
    
    

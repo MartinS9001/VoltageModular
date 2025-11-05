@@ -10,23 +10,23 @@ import voltage.processors.*;
 import voltage.effects.*;
 import java.awt.*;
 
-// Add your own imports here
-
-
-
+//[user-imports]   Add your own imports here
+//[/user-imports]
 
 
 public class Grinder extends VoltageModule
-
+//[user-inheritance]
+//[/user-inheritance]
 {
 
 public Grinder( long moduleID, VoltageObjects voltageObjects )
 {
-   super( moduleID, voltageObjects, "My Company", "Grinder", ModuleType.ModuleType_Processor, 3.0 );
+   super( moduleID, voltageObjects, "Grinder", ModuleType.ModuleType_Processor, 3.0 );
 
 
    saturationAmnt = new VoltageKnob( "saturationAmnt", "Saturation Amount", this, 1.0, 4.0, 2.50 );
    AddComponent( saturationAmnt );
+   saturationAmnt.SetWantsMouseNotifications( false );
    saturationAmnt.SetPosition( 69, 86 );
    saturationAmnt.SetSize( 80, 80 );
    saturationAmnt.SetSkin( "7 edge blue" );
@@ -37,24 +37,28 @@ public Grinder( long moduleID, VoltageObjects voltageObjects )
 
    inputJack = new VoltageAudioJack( "inputJack", "Input Jack", this, JackType.JackType_AudioInput );
    AddComponent( inputJack );
+   inputJack.SetWantsMouseNotifications( false );
    inputJack.SetPosition( 23, 316 );
    inputJack.SetSize( 37, 37 );
    inputJack.SetSkin( "Jack Straight" );
 
    outputJack = new VoltageAudioJack( "outputJack", "Output Jack", this, JackType.JackType_AudioOutput );
    AddComponent( outputJack );
+   outputJack.SetWantsMouseNotifications( false );
    outputJack.SetPosition( 160, 316 );
    outputJack.SetSize( 37, 37 );
    outputJack.SetSkin( "Jack Straight" );
 
    mSatModIn = new VoltageAudioJack( "SatModIn", "Saturation Modulation", this, JackType.JackType_AudioInput );
    AddComponent( mSatModIn );
+   mSatModIn.SetWantsMouseNotifications( false );
    mSatModIn.SetPosition( 69, 215 );
    mSatModIn.SetSize( 37, 37 );
    mSatModIn.SetSkin( "Jack Straight" );
 
    saturationModKnob = new VoltageKnob( "saturationModKnob", "Saturation Modulation Depth", this, 1.0, 2.0, 1.0 );
    AddComponent( saturationModKnob );
+   saturationModKnob.SetWantsMouseNotifications( false );
    saturationModKnob.SetPosition( 114, 210 );
    saturationModKnob.SetSize( 47, 47 );
    saturationModKnob.SetSkin( "7 edge blue" );
@@ -63,14 +67,9 @@ public Grinder( long moduleID, VoltageObjects voltageObjects )
    saturationModKnob.DisplayValueInPercent( false );
    saturationModKnob.SetKnobAdjustsRing( true );
 
-   image1 = new VoltageImage( "image1", "image1", this, false );
-   AddComponent( image1 );
-   image1.SetPosition( 64, 2 );
-   image1.SetSize( 89, 24 );
-   image1.SetCurrentImage( "image image(3).png" );
-
    textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "G R I N D E R" );
    AddComponent( textLabel1 );
+   textLabel1.SetWantsMouseNotifications( false );
    textLabel1.SetPosition( 43, 40 );
    textLabel1.SetSize( 137, 41 );
    textLabel1.SetEditable( false, false );
@@ -81,10 +80,17 @@ public Grinder( long moduleID, VoltageObjects voltageObjects )
    textLabel1.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel1.SetBorderSize( 1 );
    textLabel1.SetMultiLineEdit( false );
+   textLabel1.SetIsNumberEditor( false );
+   textLabel1.SetNumberEditorRange( 0, 100 );
+   textLabel1.SetNumberEditorInterval( 1 );
+   textLabel1.SetNumberEditorUsesMouseWheel( false );
+   textLabel1.SetHasCustomTextHoverColor( false );
+   textLabel1.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel1.SetFont( "Arial", 18, false, false );
 
    textLabel2 = new VoltageLabel( "textLabel2", "textLabel2", this, "SATURATE" );
    AddComponent( textLabel2 );
+   textLabel2.SetWantsMouseNotifications( false );
    textLabel2.SetPosition( 48, 164 );
    textLabel2.SetSize( 127, 30 );
    textLabel2.SetEditable( false, false );
@@ -95,10 +101,17 @@ public Grinder( long moduleID, VoltageObjects voltageObjects )
    textLabel2.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel2.SetBorderSize( 1 );
    textLabel2.SetMultiLineEdit( false );
+   textLabel2.SetIsNumberEditor( false );
+   textLabel2.SetNumberEditorRange( 0, 100 );
+   textLabel2.SetNumberEditorInterval( 1 );
+   textLabel2.SetNumberEditorUsesMouseWheel( false );
+   textLabel2.SetHasCustomTextHoverColor( false );
+   textLabel2.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel2.SetFont( "Arial", 14, false, false );
 
    textLabel3 = new VoltageLabel( "textLabel3", "textLabel3", this, "MOD AMNT" );
    AddComponent( textLabel3 );
+   textLabel3.SetWantsMouseNotifications( false );
    textLabel3.SetPosition( 161, 204 );
    textLabel3.SetSize( 34, 61 );
    textLabel3.SetEditable( false, false );
@@ -109,10 +122,17 @@ public Grinder( long moduleID, VoltageObjects voltageObjects )
    textLabel3.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel3.SetBorderSize( 1 );
    textLabel3.SetMultiLineEdit( false );
+   textLabel3.SetIsNumberEditor( false );
+   textLabel3.SetNumberEditorRange( 0, 100 );
+   textLabel3.SetNumberEditorInterval( 1 );
+   textLabel3.SetNumberEditorUsesMouseWheel( false );
+   textLabel3.SetHasCustomTextHoverColor( false );
+   textLabel3.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel3.SetFont( "Arial", 10, false, false );
 
    textLabel4 = new VoltageLabel( "textLabel4", "textLabel4", this, "AUDIO IN" );
    AddComponent( textLabel4 );
+   textLabel4.SetWantsMouseNotifications( false );
    textLabel4.SetPosition( 3, 290 );
    textLabel4.SetSize( 80, 30 );
    textLabel4.SetEditable( false, false );
@@ -123,10 +143,17 @@ public Grinder( long moduleID, VoltageObjects voltageObjects )
    textLabel4.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel4.SetBorderSize( 1 );
    textLabel4.SetMultiLineEdit( false );
+   textLabel4.SetIsNumberEditor( false );
+   textLabel4.SetNumberEditorRange( 0, 100 );
+   textLabel4.SetNumberEditorInterval( 1 );
+   textLabel4.SetNumberEditorUsesMouseWheel( false );
+   textLabel4.SetHasCustomTextHoverColor( false );
+   textLabel4.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel4.SetFont( "Arial", 14, false, false );
 
    textLabel5 = new VoltageLabel( "textLabel5", "textLabel5", this, "AUDIO OUT" );
    AddComponent( textLabel5 );
+   textLabel5.SetWantsMouseNotifications( false );
    textLabel5.SetPosition( 134, 290 );
    textLabel5.SetSize( 77, 30 );
    textLabel5.SetEditable( false, false );
@@ -137,16 +164,24 @@ public Grinder( long moduleID, VoltageObjects voltageObjects )
    textLabel5.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel5.SetBorderSize( 1 );
    textLabel5.SetMultiLineEdit( false );
+   textLabel5.SetIsNumberEditor( false );
+   textLabel5.SetNumberEditorRange( 0, 100 );
+   textLabel5.SetNumberEditorInterval( 1 );
+   textLabel5.SetNumberEditorUsesMouseWheel( false );
+   textLabel5.SetHasCustomTextHoverColor( false );
+   textLabel5.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel5.SetFont( "Arial", 14, false, false );
 
    mSwitchFlav = new VoltageSwitch( "switchFlav", "Saturation Flavour", this, 0 );
    AddComponent( mSwitchFlav );
+   mSwitchFlav.SetWantsMouseNotifications( false );
    mSwitchFlav.SetPosition( 34, 117 );
    mSwitchFlav.SetSize( 35, 35 );
    mSwitchFlav.SetSkin( "3-State Silver" );
 
    textLabel6 = new VoltageLabel( "textLabel6", "textLabel6", this, "FLAVOUR" );
    AddComponent( textLabel6 );
+   textLabel6.SetWantsMouseNotifications( false );
    textLabel6.SetPosition( 16, 143 );
    textLabel6.SetSize( 74, 30 );
    textLabel6.SetEditable( false, false );
@@ -157,16 +192,24 @@ public Grinder( long moduleID, VoltageObjects voltageObjects )
    textLabel6.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel6.SetBorderSize( 1 );
    textLabel6.SetMultiLineEdit( false );
+   textLabel6.SetIsNumberEditor( false );
+   textLabel6.SetNumberEditorRange( 0, 100 );
+   textLabel6.SetNumberEditorInterval( 1 );
+   textLabel6.SetNumberEditorUsesMouseWheel( false );
+   textLabel6.SetHasCustomTextHoverColor( false );
+   textLabel6.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel6.SetFont( "Arial", 10, false, false );
 
    mSwitchScale = new VoltageSwitch( "mSwitchScale", "Scale Switch", this, 0 );
    AddComponent( mSwitchScale );
+   mSwitchScale.SetWantsMouseNotifications( false );
    mSwitchScale.SetPosition( 150, 117 );
    mSwitchScale.SetSize( 35, 35 );
    mSwitchScale.SetSkin( "3-State Silver" );
 
    textLabel7 = new VoltageLabel( "textLabel7", "textLabel7", this, "SAT SCALE" );
    AddComponent( textLabel7 );
+   textLabel7.SetWantsMouseNotifications( false );
    textLabel7.SetPosition( 146, 143 );
    textLabel7.SetSize( 52, 30 );
    textLabel7.SetEditable( false, false );
@@ -177,10 +220,17 @@ public Grinder( long moduleID, VoltageObjects voltageObjects )
    textLabel7.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel7.SetBorderSize( 1 );
    textLabel7.SetMultiLineEdit( false );
+   textLabel7.SetIsNumberEditor( false );
+   textLabel7.SetNumberEditorRange( 0, 100 );
+   textLabel7.SetNumberEditorInterval( 1 );
+   textLabel7.SetNumberEditorUsesMouseWheel( false );
+   textLabel7.SetHasCustomTextHoverColor( false );
+   textLabel7.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel7.SetFont( "Arial", 10, false, false );
 
    textLabel8 = new VoltageLabel( "textLabel8", "textLabel8", this, "MOD CV IN" );
    AddComponent( textLabel8 );
+   textLabel8.SetWantsMouseNotifications( false );
    textLabel8.SetPosition( 11, 219 );
    textLabel8.SetSize( 61, 30 );
    textLabel8.SetEditable( false, false );
@@ -191,10 +241,39 @@ public Grinder( long moduleID, VoltageObjects voltageObjects )
    textLabel8.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel8.SetBorderSize( 1 );
    textLabel8.SetMultiLineEdit( false );
+   textLabel8.SetIsNumberEditor( false );
+   textLabel8.SetNumberEditorRange( 0, 100 );
+   textLabel8.SetNumberEditorInterval( 1 );
+   textLabel8.SetNumberEditorUsesMouseWheel( false );
+   textLabel8.SetHasCustomTextHoverColor( false );
+   textLabel8.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel8.SetFont( "Arial", 10, false, false );
 
+   textLabel9 = new VoltageLabel( "textLabel9", "textLabel9", this, "WIERD SH*T" );
+   AddComponent( textLabel9 );
+   textLabel9.SetWantsMouseNotifications( false );
+   textLabel9.SetPosition( 71, 6 );
+   textLabel9.SetSize( 80, 30 );
+   textLabel9.SetEditable( false, false );
+   textLabel9.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel9.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel9.SetColor( new Color( 255, 255, 255, 255 ) );
+   textLabel9.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel9.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel9.SetBorderSize( 1 );
+   textLabel9.SetMultiLineEdit( false );
+   textLabel9.SetIsNumberEditor( false );
+   textLabel9.SetNumberEditorRange( 0, 100 );
+   textLabel9.SetNumberEditorInterval( 1 );
+   textLabel9.SetNumberEditorUsesMouseWheel( false );
+   textLabel9.SetHasCustomTextHoverColor( false );
+   textLabel9.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
+   textLabel9.SetFont( "Arial", 14, false, false );
 
-   SetSkin( "29979b361fe64d59b763098fea151e05" );
+
+
+   canBeBypassed = false;
+   SetSkin( "85b3fcd6b31e40c08040e3240e4e13f0" );
 }
 
 //-------------------------------------------------------------------------------
@@ -206,7 +285,7 @@ public Grinder( long moduleID, VoltageObjects voltageObjects )
 @Override
 public void Initialize()
 {
-   // add your own code here
+   //[user-Initialize]   Add your own initialization code here
    if(mSatModIn.IsConnected()) mSaturationMod.SetValue(mSatModIn.GetValue());
    else mSaturationMod.SetValue(1.0);
    
@@ -239,6 +318,7 @@ public void Initialize()
         
 
 
+   //[/user-Initialize]
 }
 
 
@@ -252,10 +332,11 @@ public void Initialize()
 public void Destroy()
 {
    super.Destroy();
-   // add your own code here
+   //[user-Destroy]   Add your own module-getting-deleted code here
 
 
 
+   //[/user-Destroy]
 }
 
 
@@ -267,7 +348,7 @@ public void Destroy()
 @Override
 public boolean Notify( VoltageComponent component, ModuleNotifications notification, double doubleValue, long longValue, int x, int y, Object object )
 {
-   // add your own code here
+   //[user-Notify]   Add your own notification handling code between this line and the notify-close comment
    switch( notification )
    {
       case Knob_Changed:   // doubleValue is the new VoltageKnob value
@@ -439,6 +520,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
 
 
    return false;
+   //[/user-Notify]
 }
 
 
@@ -453,7 +535,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
 @Override
 public void ProcessSample()
 {
-   // add your own code here
+   //[user-ProcessSample]   Add your own process-sampling code here
 
    if(outputJack.IsConnected())
    {
@@ -501,6 +583,7 @@ public void ProcessSample()
    }
 
 
+   //[/user-ProcessSample]
 }
 
 
@@ -514,11 +597,12 @@ public void ProcessSample()
 @Override
 public String GetTooltipText( VoltageComponent component )
 {
-   // add your own code here
+   //[user-GetTooltipText]   Add your own code here
 
 
 
    return super.GetTooltipText( component );
+   //[/user-GetTooltipText]
 }
 
 
@@ -532,10 +616,11 @@ public String GetTooltipText( VoltageComponent component )
 @Override
 public void EditComponentValue( VoltageComponent component, double newValue, String newText )
 {
-   // add your own code here
+   //[user-EditComponentValue]   Add your own code here
 
 
 
+   //[/user-EditComponentValue]
    super.EditComponentValue( component, newValue, newText );
 }
 
@@ -549,10 +634,11 @@ public void EditComponentValue( VoltageComponent component, double newValue, Str
 @Override
 public void OnUndoRedo( String undoType, double newValue, Object optionalObject )
 {
-   // add your own code here
+   //[user-OnUndoRedo]   Add your own code here
 
 
 
+   //[/user-OnUndoRedo]
 }
 
 
@@ -566,11 +652,12 @@ public void OnUndoRedo( String undoType, double newValue, Object optionalObject 
 @Override
 public byte[] GetStateInformation()
 {
-   // add your own code here
+   //[user-GetStateInformation]   Add your own code here
 
 
 
    return null;
+   //[/user-GetStateInformation]
 }
 
 
@@ -583,14 +670,53 @@ public byte[] GetStateInformation()
 @Override
 public void SetStateInformation(byte[] stateInfo)
 {
-   // add your own code here
+   //[user-SetStateInformation]   Add your own code here
 
 
 
+   //[/user-SetStateInformation]
+}
+
+
+//-------------------------------------------------------------------------------
+//  public byte[] GetStateInformationForVariations()
+
+//  Gets called when a user saves a variation with this module in it.
+//  Voltage Modular will automatically save the states of knobs, sliders, etc.,
+//  but if you have any custom state information you need to save, return it from this function.
+//-------------------------------------------------------------------------------
+@Override
+public byte[] GetStateInformationForVariations()
+{
+   //[user-GetStateInformationForVariations]   Add your own code here
+
+
+
+   return GetStateInformation();
+   //[/user-GetStateInformationForVariations]
+}
+
+
+//-------------------------------------------------------------------------------
+//  public void SetStateInformationForVariations(byte[] stateInfo)
+
+//  Gets called when a user loads a variation with this module in it.
+//  The stateInfo parameter will contain whatever custom data you stored in GetStateInformationForVariations().
+//-------------------------------------------------------------------------------
+@Override
+public void SetStateInformationForVariations(byte[] stateInfo)
+{
+   //[user-SetStateInformationForVariations]   Add your own code here
+   SetStateInformation(stateInfo);
+
+
+
+   //[/user-SetStateInformationForVariations]
 }
 
 
 // Auto-generated variables
+private VoltageLabel textLabel9;
 private VoltageLabel textLabel8;
 private VoltageLabel textLabel7;
 private VoltageSwitch mSwitchScale;
@@ -601,7 +727,6 @@ private VoltageLabel textLabel4;
 private VoltageLabel textLabel3;
 private VoltageLabel textLabel2;
 private VoltageLabel textLabel1;
-private VoltageImage image1;
 private VoltageKnob saturationModKnob;
 private VoltageAudioJack mSatModIn;
 private VoltageAudioJack outputJack;
@@ -609,7 +734,7 @@ private VoltageAudioJack inputJack;
 private VoltageKnob saturationAmnt;
 
 
-// Add your own variables and functions here
+//[user-code-and-variables]    Add your own variables and functions here
 // double mSaturation;
 SmoothValue mSaturation = new SmoothValue();
 SmoothValue mSaturationMod = new SmoothValue();
@@ -670,6 +795,7 @@ public double sin(double x)
 }
 
 
+//[/user-code-and-variables]
 }
 
  

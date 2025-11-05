@@ -10,35 +10,37 @@ import voltage.processors.*;
 import voltage.effects.*;
 import java.awt.*;
 
-// Add your own imports here
-
-
-
+//[user-imports]   Add your own imports here
+//[/user-imports]
 
 
 public class REZON extends VoltageModule
-
+//[user-inheritance]
+//[/user-inheritance]
 {
 
 public REZON( long moduleID, VoltageObjects voltageObjects )
 {
-   super( moduleID, voltageObjects, "My Company", "REZON", ModuleType.ModuleType_Processor, 2.0 );
+   super( moduleID, voltageObjects, "REZON", ModuleType.ModuleType_Processor, 2.0 );
 
 
    mInputJack = new VoltageAudioJack( "mInputJack", "INPUT", this, JackType.JackType_AudioInput );
    AddComponent( mInputJack );
+   mInputJack.SetWantsMouseNotifications( false );
    mInputJack.SetPosition( 48, 82 );
    mInputJack.SetSize( 37, 37 );
    mInputJack.SetSkin( "Jack Straight" );
 
    mOutputJack = new VoltageAudioJack( "mOutputJack", "OUTPUT", this, JackType.JackType_AudioOutput );
    AddComponent( mOutputJack );
+   mOutputJack.SetWantsMouseNotifications( false );
    mOutputJack.SetPosition( 48, 313 );
    mOutputJack.SetSize( 37, 37 );
    mOutputJack.SetSkin( "Jack Straight" );
 
    mKnobFreq1 = new VoltageKnob( "knob1", "knob1", this, 1, 2000, 1 );
    AddComponent( mKnobFreq1 );
+   mKnobFreq1.SetWantsMouseNotifications( false );
    mKnobFreq1.SetPosition( 35, 131 );
    mKnobFreq1.SetSize( 65, 65 );
    mKnobFreq1.SetSkin( "Cosmo Large Black" );
@@ -49,18 +51,21 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
 
    mSwitchConfig = new VoltageSwitch( "mSwitchConfig", "Configuration", this, 0 );
    AddComponent( mSwitchConfig );
+   mSwitchConfig.SetWantsMouseNotifications( false );
    mSwitchConfig.SetPosition( 28, 261 );
    mSwitchConfig.SetSize( 35, 35 );
    mSwitchConfig.SetSkin( "2-State Silver" );
 
    mModFreq = new VoltageAudioJack( "mModFreq", "CV IN FILTER FREQ", this, JackType.JackType_AudioInput );
    AddComponent( mModFreq );
+   mModFreq.SetWantsMouseNotifications( false );
    mModFreq.SetPosition( 48, 205 );
    mModFreq.SetSize( 37, 37 );
    mModFreq.SetSkin( "Jack Straight" );
 
    textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "R E Z O N" );
    AddComponent( textLabel1 );
+   textLabel1.SetWantsMouseNotifications( false );
    textLabel1.SetPosition( 31, 37 );
    textLabel1.SetSize( 80, 30 );
    textLabel1.SetEditable( false, false );
@@ -71,10 +76,17 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel1.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel1.SetBorderSize( 1 );
    textLabel1.SetMultiLineEdit( false );
+   textLabel1.SetIsNumberEditor( false );
+   textLabel1.SetNumberEditorRange( 0, 100 );
+   textLabel1.SetNumberEditorInterval( 1 );
+   textLabel1.SetNumberEditorUsesMouseWheel( false );
+   textLabel1.SetHasCustomTextHoverColor( false );
+   textLabel1.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel1.SetFont( "Arial", 20, false, false );
 
    textLabel2 = new VoltageLabel( "textLabel2", "textLabel2", this, "INPUT" );
    AddComponent( textLabel2 );
+   textLabel2.SetWantsMouseNotifications( false );
    textLabel2.SetPosition( 69, 86 );
    textLabel2.SetSize( 73, 30 );
    textLabel2.SetEditable( false, false );
@@ -85,10 +97,17 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel2.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel2.SetBorderSize( 1 );
    textLabel2.SetMultiLineEdit( false );
+   textLabel2.SetIsNumberEditor( false );
+   textLabel2.SetNumberEditorRange( 0, 100 );
+   textLabel2.SetNumberEditorInterval( 1 );
+   textLabel2.SetNumberEditorUsesMouseWheel( false );
+   textLabel2.SetHasCustomTextHoverColor( false );
+   textLabel2.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel2.SetFont( "Arial", 12, false, false );
 
    textLabel3 = new VoltageLabel( "textLabel3", "textLabel3", this, "MOD" );
    AddComponent( textLabel3 );
+   textLabel3.SetWantsMouseNotifications( false );
    textLabel3.SetPosition( 66, 208 );
    textLabel3.SetSize( 63, 30 );
    textLabel3.SetEditable( false, false );
@@ -99,10 +118,17 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel3.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel3.SetBorderSize( 1 );
    textLabel3.SetMultiLineEdit( false );
+   textLabel3.SetIsNumberEditor( false );
+   textLabel3.SetNumberEditorRange( 0, 100 );
+   textLabel3.SetNumberEditorInterval( 1 );
+   textLabel3.SetNumberEditorUsesMouseWheel( false );
+   textLabel3.SetHasCustomTextHoverColor( false );
+   textLabel3.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel3.SetFont( "Arial", 12, false, false );
 
    textLabel4 = new VoltageLabel( "textLabel4", "textLabel4", this, "OUTPUT" );
    AddComponent( textLabel4 );
+   textLabel4.SetWantsMouseNotifications( false );
    textLabel4.SetPosition( 78, 317 );
    textLabel4.SetSize( 63, 30 );
    textLabel4.SetEditable( false, false );
@@ -113,10 +139,17 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel4.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel4.SetBorderSize( 1 );
    textLabel4.SetMultiLineEdit( false );
+   textLabel4.SetIsNumberEditor( false );
+   textLabel4.SetNumberEditorRange( 0, 100 );
+   textLabel4.SetNumberEditorInterval( 1 );
+   textLabel4.SetNumberEditorUsesMouseWheel( false );
+   textLabel4.SetHasCustomTextHoverColor( false );
+   textLabel4.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel4.SetFont( "Arial", 12, false, false );
 
    textLabel5 = new VoltageLabel( "textLabel5", "textLabel5", this, "FREQ" );
    AddComponent( textLabel5 );
+   textLabel5.SetWantsMouseNotifications( false );
    textLabel5.SetPosition( 60, 198 );
    textLabel5.SetSize( 80, 30 );
    textLabel5.SetEditable( false, false );
@@ -127,10 +160,17 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel5.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel5.SetBorderSize( 1 );
    textLabel5.SetMultiLineEdit( false );
+   textLabel5.SetIsNumberEditor( false );
+   textLabel5.SetNumberEditorRange( 0, 100 );
+   textLabel5.SetNumberEditorInterval( 1 );
+   textLabel5.SetNumberEditorUsesMouseWheel( false );
+   textLabel5.SetHasCustomTextHoverColor( false );
+   textLabel5.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel5.SetFont( "Arial", 12, false, false );
 
    textLabel6 = new VoltageLabel( "textLabel6", "textLabel6", this, "INPUT" );
    AddComponent( textLabel6 );
+   textLabel6.SetWantsMouseNotifications( false );
    textLabel6.SetPosition( 63, 219 );
    textLabel6.SetSize( 76, 30 );
    textLabel6.SetEditable( false, false );
@@ -141,10 +181,17 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel6.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel6.SetBorderSize( 1 );
    textLabel6.SetMultiLineEdit( false );
+   textLabel6.SetIsNumberEditor( false );
+   textLabel6.SetNumberEditorRange( 0, 100 );
+   textLabel6.SetNumberEditorInterval( 1 );
+   textLabel6.SetNumberEditorUsesMouseWheel( false );
+   textLabel6.SetHasCustomTextHoverColor( false );
+   textLabel6.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel6.SetFont( "Arial", 12, false, false );
 
    textLabel7 = new VoltageLabel( "textLabel7", "textLabel7", this, "IN SERIES" );
    AddComponent( textLabel7 );
+   textLabel7.SetWantsMouseNotifications( false );
    textLabel7.SetPosition( 40, 253 );
    textLabel7.SetSize( 80, 30 );
    textLabel7.SetEditable( false, false );
@@ -155,10 +202,17 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel7.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel7.SetBorderSize( 1 );
    textLabel7.SetMultiLineEdit( false );
+   textLabel7.SetIsNumberEditor( false );
+   textLabel7.SetNumberEditorRange( 0, 100 );
+   textLabel7.SetNumberEditorInterval( 1 );
+   textLabel7.SetNumberEditorUsesMouseWheel( false );
+   textLabel7.SetHasCustomTextHoverColor( false );
+   textLabel7.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel7.SetFont( "Arial", 10, false, false );
 
    textLabel8 = new VoltageLabel( "textLabel8", "textLabel8", this, "PARALLEL" );
    AddComponent( textLabel8 );
+   textLabel8.SetWantsMouseNotifications( false );
    textLabel8.SetPosition( 41, 273 );
    textLabel8.SetSize( 80, 30 );
    textLabel8.SetEditable( false, false );
@@ -169,10 +223,17 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel8.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel8.SetBorderSize( 1 );
    textLabel8.SetMultiLineEdit( false );
+   textLabel8.SetIsNumberEditor( false );
+   textLabel8.SetNumberEditorRange( 0, 100 );
+   textLabel8.SetNumberEditorInterval( 1 );
+   textLabel8.SetNumberEditorUsesMouseWheel( false );
+   textLabel8.SetHasCustomTextHoverColor( false );
+   textLabel8.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel8.SetFont( "Arial", 10, false, false );
 
    textLabel9 = new VoltageLabel( "textLabel9", "textLabel9", this, "FILTER" );
    AddComponent( textLabel9 );
+   textLabel9.SetWantsMouseNotifications( false );
    textLabel9.SetPosition( 94, 145 );
    textLabel9.SetSize( 50, 30 );
    textLabel9.SetEditable( false, false );
@@ -183,10 +244,17 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel9.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel9.SetBorderSize( 1 );
    textLabel9.SetMultiLineEdit( false );
+   textLabel9.SetIsNumberEditor( false );
+   textLabel9.SetNumberEditorRange( 0, 100 );
+   textLabel9.SetNumberEditorInterval( 1 );
+   textLabel9.SetNumberEditorUsesMouseWheel( false );
+   textLabel9.SetHasCustomTextHoverColor( false );
+   textLabel9.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel9.SetFont( "Arial", 12, false, false );
 
    textLabel10 = new VoltageLabel( "textLabel10", "textLabel10", this, "DELAY" );
    AddComponent( textLabel10 );
+   textLabel10.SetWantsMouseNotifications( false );
    textLabel10.SetPosition( 93, 155 );
    textLabel10.SetSize( 50, 30 );
    textLabel10.SetEditable( false, false );
@@ -197,16 +265,39 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel10.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel10.SetBorderSize( 1 );
    textLabel10.SetMultiLineEdit( false );
+   textLabel10.SetIsNumberEditor( false );
+   textLabel10.SetNumberEditorRange( 0, 100 );
+   textLabel10.SetNumberEditorInterval( 1 );
+   textLabel10.SetNumberEditorUsesMouseWheel( false );
+   textLabel10.SetHasCustomTextHoverColor( false );
+   textLabel10.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel10.SetFont( "Arial", 12, false, false );
 
-   image1 = new VoltageImage( "image1", "image1", this, false );
-   AddComponent( image1 );
-   image1.SetPosition( 23, 6 );
-   image1.SetSize( 93, 25 );
-   image1.SetCurrentImage( "image image.png" );
+   textLabel11 = new VoltageLabel( "textLabel11", "textLabel11", this, "WIERD SH*T" );
+   AddComponent( textLabel11 );
+   textLabel11.SetWantsMouseNotifications( false );
+   textLabel11.SetPosition( 32, 0 );
+   textLabel11.SetSize( 80, 30 );
+   textLabel11.SetEditable( false, false );
+   textLabel11.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel11.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel11.SetColor( new Color( 255, 255, 255, 255 ) );
+   textLabel11.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel11.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel11.SetBorderSize( 1 );
+   textLabel11.SetMultiLineEdit( false );
+   textLabel11.SetIsNumberEditor( false );
+   textLabel11.SetNumberEditorRange( 0, 100 );
+   textLabel11.SetNumberEditorInterval( 1 );
+   textLabel11.SetNumberEditorUsesMouseWheel( false );
+   textLabel11.SetHasCustomTextHoverColor( false );
+   textLabel11.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
+   textLabel11.SetFont( "Arial", 14, false, false );
 
 
-   SetSkin( "4ddedb68de1148d58b1c88de6db55d09" );
+
+   canBeBypassed = false;
+   SetSkin( "c014fd673f2f41429bfc26bb5050b59a" );
 }
 
 //-------------------------------------------------------------------------------
@@ -218,11 +309,12 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
 @Override
 public void Initialize()
 {
-   // add your own code here
+   //[user-Initialize]   Add your own initialization code here
    mConfig = (int)mSwitchConfig.GetValue();
    //mDelayMod.SetGlideTime(0.00005f);
 
 
+   //[/user-Initialize]
 }
 
 
@@ -236,10 +328,11 @@ public void Initialize()
 public void Destroy()
 {
    super.Destroy();
-   // add your own code here
+   //[user-Destroy]   Add your own module-getting-deleted code here
 
 
 
+   //[/user-Destroy]
 }
 
 
@@ -251,7 +344,7 @@ public void Destroy()
 @Override
 public boolean Notify( VoltageComponent component, ModuleNotifications notification, double doubleValue, long longValue, int x, int y, Object object )
 {
-   // add your own code here
+   //[user-Notify]   Add your own notification handling code between this line and the notify-close comment
    switch( notification )
    {
       case Knob_Changed:   // doubleValue is the new VoltageKnob value
@@ -410,6 +503,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
 
 
    return false;
+   //[/user-Notify]
 }
 
 
@@ -424,7 +518,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
 @Override
 public void ProcessSample()
 {
-   // add your own code here
+   //[user-ProcessSample]   Add your own process-sampling code here
 
 
    double inputSignal = mInputJack.GetValue();
@@ -436,6 +530,7 @@ public void ProcessSample()
       modAmount = (mModFreq.GetValue() / 5.f) * 500.f;
       mDelayMod.SetValue(abs(mCenterFreq + modAmount));
       mDelay = mDelayMod.GetSmoothValue();
+      //mDelaySmooth.SetValue(mDelayMod.GetSmoothValue());
       
    }
    
@@ -443,9 +538,27 @@ public void ProcessSample()
    {
       modAmount = 0.0f;
       mDelay = mCenterFreq;
+      //mDelaySmooth.SetValue(mCenterFreq);
    }   
    
    
+   
+   
+   //mDelaySmooth.GetValue();
+   
+   /*
+   if(mConfig == 1) // in series
+   {
+      outputSignal = mComb3.process(mComb2.process(mComb1.process(inputSignal, (int)mDelaySmooth.GetValue()), (int)mDelaySmooth.GetValue() * 2), (int)mDelaySmooth.GetValue() * 4) * 2.3f;
+      
+   }
+   if(mConfig == 0) // parallel
+   {
+      outputSignal = (mComb1.process(inputSignal, (int)mDelaySmooth.GetValue()) + 
+      mComb2.process(inputSignal, (int)mDelaySmooth.GetValue() * 2) + 
+      mComb3.process(inputSignal,(int) mDelaySmooth.GetValue() * 4)) * 0.5;
+   
+   }*/
    
    
    
@@ -471,6 +584,7 @@ public void ProcessSample()
 
 
 
+   //[/user-ProcessSample]
 }
 
 
@@ -484,11 +598,12 @@ public void ProcessSample()
 @Override
 public String GetTooltipText( VoltageComponent component )
 {
-   // add your own code here
+   //[user-GetTooltipText]   Add your own code here
 
 
 
    return super.GetTooltipText( component );
+   //[/user-GetTooltipText]
 }
 
 
@@ -502,10 +617,11 @@ public String GetTooltipText( VoltageComponent component )
 @Override
 public void EditComponentValue( VoltageComponent component, double newValue, String newText )
 {
-   // add your own code here
+   //[user-EditComponentValue]   Add your own code here
 
 
 
+   //[/user-EditComponentValue]
    super.EditComponentValue( component, newValue, newText );
 }
 
@@ -519,10 +635,11 @@ public void EditComponentValue( VoltageComponent component, double newValue, Str
 @Override
 public void OnUndoRedo( String undoType, double newValue, Object optionalObject )
 {
-   // add your own code here
+   //[user-OnUndoRedo]   Add your own code here
 
 
 
+   //[/user-OnUndoRedo]
 }
 
 
@@ -536,11 +653,12 @@ public void OnUndoRedo( String undoType, double newValue, Object optionalObject 
 @Override
 public byte[] GetStateInformation()
 {
-   // add your own code here
+   //[user-GetStateInformation]   Add your own code here
 
 
 
    return null;
+   //[/user-GetStateInformation]
 }
 
 
@@ -553,15 +671,53 @@ public byte[] GetStateInformation()
 @Override
 public void SetStateInformation(byte[] stateInfo)
 {
-   // add your own code here
+   //[user-SetStateInformation]   Add your own code here
 
 
 
+   //[/user-SetStateInformation]
+}
+
+
+//-------------------------------------------------------------------------------
+//  public byte[] GetStateInformationForVariations()
+
+//  Gets called when a user saves a variation with this module in it.
+//  Voltage Modular will automatically save the states of knobs, sliders, etc.,
+//  but if you have any custom state information you need to save, return it from this function.
+//-------------------------------------------------------------------------------
+@Override
+public byte[] GetStateInformationForVariations()
+{
+   //[user-GetStateInformationForVariations]   Add your own code here
+
+
+
+   return GetStateInformation();
+   //[/user-GetStateInformationForVariations]
+}
+
+
+//-------------------------------------------------------------------------------
+//  public void SetStateInformationForVariations(byte[] stateInfo)
+
+//  Gets called when a user loads a variation with this module in it.
+//  The stateInfo parameter will contain whatever custom data you stored in GetStateInformationForVariations().
+//-------------------------------------------------------------------------------
+@Override
+public void SetStateInformationForVariations(byte[] stateInfo)
+{
+   //[user-SetStateInformationForVariations]   Add your own code here
+   SetStateInformation(stateInfo);
+
+
+
+   //[/user-SetStateInformationForVariations]
 }
 
 
 // Auto-generated variables
-private VoltageImage image1;
+private VoltageLabel textLabel11;
 private VoltageLabel textLabel10;
 private VoltageLabel textLabel9;
 private VoltageLabel textLabel8;
@@ -579,7 +735,7 @@ private VoltageAudioJack mOutputJack;
 private VoltageAudioJack mInputJack;
 
 
-// Add your own variables and functions here
+//[user-code-and-variables]    Add your own variables and functions here
 final int mDelayMax = 10000;
 
 Combfilter mComb1 = new Combfilter(mDelayMax);
@@ -590,6 +746,8 @@ double modAmount = 1.f;
 
 double mDelay = 1.f;
 double mCenterFreq = 1.f;
+
+SmoothValue mDelaySmooth = new SmoothValue();
 
 SmoothValue mDelayMod = new SmoothValue();
 
@@ -660,6 +818,7 @@ public double abs(double x)
 }
 
 
+//[/user-code-and-variables]
 }
 
  

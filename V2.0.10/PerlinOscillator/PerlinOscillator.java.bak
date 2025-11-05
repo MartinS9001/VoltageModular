@@ -319,7 +319,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "a5d18bf1f70149e68a3e54903fb11dfd" );
+   SetSkin( "15874f6fbf57413cbbdfe3bab3a8f557" );
 }
 
 //-------------------------------------------------------------------------------

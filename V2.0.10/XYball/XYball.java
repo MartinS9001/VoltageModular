@@ -10,20 +10,29 @@ import voltage.processors.*;
 import voltage.effects.*;
 import java.awt.*;
 
-// Add your own imports here
+//[user-imports]   Add your own imports here
+//[/user-imports]
 
 
-
-
-
-public class MyModule extends VoltageModule
-
+public class TheBall extends VoltageModule
+//[user-inheritance]
+//[/user-inheritance]
 {
 
-public MyModule( long moduleID, VoltageObjects voltageObjects )
+public TheBall( long moduleID, VoltageObjects voltageObjects )
 {
-   super( moduleID, voltageObjects, "My Module", ModuleType.ModuleType_Processor, 3.4 );
+   super( moduleID, voltageObjects, "The Ball", ModuleType.ModuleType_Sequencers, 4.6 );
 
+
+   rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
+   AddComponent( rectangle0 );
+   rectangle0.SetWantsMouseNotifications( true );
+   rectangle0.SetPosition( 56, 109 );
+   rectangle0.SetSize( 144, 144 );
+   rectangle0.SetRectangleColor( new Color( 16, 16, 16, 0 ) );
+   rectangle0.SetBorderColor( new Color( 3, 53, 85, 255 ) );
+   rectangle0.SetBorderSize( 3 );
+   rectangle0.SetCornerSize( 0 );
 
    outputCvX = new VoltageAudioJack( "outputJack1", "outputJack1", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvX );
@@ -41,24 +50,14 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
    xyPointer.SetBorderColor( new Color( 0, 0, 0, 255 ) );
    xyPointer.SetBorderSize( 0 );
 
-   rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
-   AddComponent( rectangle0 );
-   rectangle0.SetWantsMouseNotifications( true );
-   rectangle0.SetPosition( 56, 109 );
-   rectangle0.SetSize( 144, 144 );
-   rectangle0.SetRectangleColor( new Color( 16, 16, 16, 0 ) );
-   rectangle0.SetBorderColor( new Color( 3, 53, 85, 255 ) );
-   rectangle0.SetBorderSize( 3 );
-   rectangle0.SetCornerSize( 0 );
-
    outputCvY = new VoltageAudioJack( "outputJack3", "outputJack3", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvY );
    outputCvY.SetWantsMouseNotifications( false );
-   outputCvY.SetPosition( 179, 283 );
+   outputCvY.SetPosition( 180, 283 );
    outputCvY.SetSize( 37, 37 );
    outputCvY.SetSkin( "Jack Straight" );
 
-   textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "hype audio" );
+   textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "WIERD SH*T" );
    AddComponent( textLabel1 );
    textLabel1.SetWantsMouseNotifications( false );
    textLabel1.SetPosition( 83, 12 );
@@ -100,7 +99,7 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
    textLabel2.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel2.SetFont( "Arial", 20, false, false );
 
-   mKnobSpeedY = new VoltageSlider( "slider1", "slider1", this, false, 1, 10, 1, 10 );
+   mKnobSpeedY = new VoltageSlider( "slider1", "slider1", this, false, 0, 10, 1, 10 );
    AddComponent( mKnobSpeedY );
    mKnobSpeedY.SetWantsMouseNotifications( false );
    mKnobSpeedY.SetPosition( 57, 91 );
@@ -110,7 +109,7 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
    mKnobSpeedY.SetTrackSize( 17 );
    mKnobSpeedY.SetSliderSize( 5, 5 );
 
-   mKnobSpeedX = new VoltageSlider( "slider2", "slider2", this, true, 1, 10, 1, 10 );
+   mKnobSpeedX = new VoltageSlider( "slider2", "slider2", this, true, 0, 10, 1, 10 );
    AddComponent( mKnobSpeedX );
    mKnobSpeedX.SetWantsMouseNotifications( false );
    mKnobSpeedX.SetPosition( 34, 110 );
@@ -120,9 +119,21 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
    mKnobSpeedX.SetTrackSize( 17 );
    mKnobSpeedX.SetSliderSize( 5, 5 );
 
+   mKnobGravity = new VoltageKnob( "gravityK", "gravity", this, 0.0, 20, 0 );
+   AddComponent( mKnobGravity );
+   mKnobGravity.SetWantsMouseNotifications( false );
+   mKnobGravity.SetPosition( 261, 134 );
+   mKnobGravity.SetSize( 27, 27 );
+   mKnobGravity.SetSkin( "Plastic White" );
+   mKnobGravity.SetRange( 0.0, 20, 0, false, 0 );
+   mKnobGravity.SetKnobParams( 215, 145 );
+   mKnobGravity.DisplayValueInPercent( false );
+   mKnobGravity.SetKnobAdjustsRing( true );
+
+
 
    canBeBypassed = false;
-   SetSkin( "a92d3948afae436587598dffcbaf087f" );
+   SetSkin( "570de838df8c4f40a20a91d84e3e414a" );
 }
 
 //-------------------------------------------------------------------------------
@@ -134,7 +145,7 @@ public MyModule( long moduleID, VoltageObjects voltageObjects )
 @Override
 public void Initialize()
 {
-   // add your own code here
+   //[user-Initialize]   Add your own initialization code here
    
    StartGuiUpdateTimer(25);
    
@@ -145,6 +156,8 @@ public void Initialize()
 
    speedX = (int)mKnobSpeedX.GetValue();
    speedY = (int)mKnobSpeedY.GetValue();
+   
+   gravity = (int)mKnobGravity.GetValue();
 
    padXStart = rectangle0.GetX();
    padYStart = rectangle0.GetY();
@@ -152,6 +165,7 @@ public void Initialize()
    padXEnd = padXStart + rectangle0.GetWidth();
    padYEnd = padYStart + rectangle0.GetHeight();
 
+   //[/user-Initialize]
 }
 
 
@@ -165,10 +179,11 @@ public void Initialize()
 public void Destroy()
 {
    super.Destroy();
-   // add your own code here
+   //[user-Destroy]   Add your own module-getting-deleted code here
 
 
 
+   //[/user-Destroy]
 }
 
 
@@ -180,11 +195,15 @@ public void Destroy()
 @Override
 public boolean Notify( VoltageComponent component, ModuleNotifications notification, double doubleValue, long longValue, int x, int y, Object object )
 {
-   // add your own code here
+   //[user-Notify]   Add your own notification handling code between this line and the notify-close comment
    switch( notification )
    {
       case Knob_Changed:   // doubleValue is the new VoltageKnob value
       {
+         if(component == mKnobGravity)
+         {
+            gravity = (int)doubleValue;
+         }
          
       }
       break;
@@ -216,6 +235,8 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
                speedY = (int)doubleValue;
             }
          }
+         
+         
       }
       break;
    
@@ -243,7 +264,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
       {
          xyPointer.SetPosition(nX, nY);
          nX = nX + speedX;
-         nY = nY + speedY;
+         nY = nY + speedY + gravity;
          
          if(nX <= padXStart) 
          {
@@ -517,6 +538,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
 
 
    return false;
+   //[/user-Notify]
 }
 
 
@@ -531,7 +553,7 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
 @Override
 public void ProcessSample()
 {
-   // add your own code here
+   //[user-ProcessSample]   Add your own process-sampling code here
    //outputCvX.SetValue(((nX - padXStart) / (padXEnd - padXStart)) * 5.f);
    //outputCvY.SetValue(((nY - padYStart) / (padYEnd - padYStart)) * 5.f);
    
@@ -549,6 +571,7 @@ public void ProcessSample()
    
    
 
+   //[/user-ProcessSample]
 }
 
 
@@ -562,11 +585,12 @@ public void ProcessSample()
 @Override
 public String GetTooltipText( VoltageComponent component )
 {
-   // add your own code here
+   //[user-GetTooltipText]   Add your own code here
 
 
 
    return super.GetTooltipText( component );
+   //[/user-GetTooltipText]
 }
 
 
@@ -580,10 +604,11 @@ public String GetTooltipText( VoltageComponent component )
 @Override
 public void EditComponentValue( VoltageComponent component, double newValue, String newText )
 {
-   // add your own code here
+   //[user-EditComponentValue]   Add your own code here
 
 
 
+   //[/user-EditComponentValue]
    super.EditComponentValue( component, newValue, newText );
 }
 
@@ -597,10 +622,11 @@ public void EditComponentValue( VoltageComponent component, double newValue, Str
 @Override
 public void OnUndoRedo( String undoType, double newValue, Object optionalObject )
 {
-   // add your own code here
+   //[user-OnUndoRedo]   Add your own code here
 
 
 
+   //[/user-OnUndoRedo]
 }
 
 
@@ -614,11 +640,12 @@ public void OnUndoRedo( String undoType, double newValue, Object optionalObject 
 @Override
 public byte[] GetStateInformation()
 {
-   // add your own code here
+   //[user-GetStateInformation]   Add your own code here
 
 
 
    return null;
+   //[/user-GetStateInformation]
 }
 
 
@@ -631,25 +658,64 @@ public byte[] GetStateInformation()
 @Override
 public void SetStateInformation(byte[] stateInfo)
 {
-   // add your own code here
+   //[user-SetStateInformation]   Add your own code here
 
 
 
+   //[/user-SetStateInformation]
+}
+
+
+//-------------------------------------------------------------------------------
+//  public byte[] GetStateInformationForVariations()
+
+//  Gets called when a user saves a variation with this module in it.
+//  Voltage Modular will automatically save the states of knobs, sliders, etc.,
+//  but if you have any custom state information you need to save, return it from this function.
+//-------------------------------------------------------------------------------
+@Override
+public byte[] GetStateInformationForVariations()
+{
+   //[user-GetStateInformationForVariations]   Add your own code here
+
+
+
+   return GetStateInformation();
+   //[/user-GetStateInformationForVariations]
+}
+
+
+//-------------------------------------------------------------------------------
+//  public void SetStateInformationForVariations(byte[] stateInfo)
+
+//  Gets called when a user loads a variation with this module in it.
+//  The stateInfo parameter will contain whatever custom data you stored in GetStateInformationForVariations().
+//-------------------------------------------------------------------------------
+@Override
+public void SetStateInformationForVariations(byte[] stateInfo)
+{
+   //[user-SetStateInformationForVariations]   Add your own code here
+   SetStateInformation(stateInfo);
+
+
+
+   //[/user-SetStateInformationForVariations]
 }
 
 
 // Auto-generated variables
+private VoltageKnob mKnobGravity;
 private VoltageSlider mKnobSpeedX;
 private VoltageSlider mKnobSpeedY;
 private VoltageLabel textLabel2;
 private VoltageLabel textLabel1;
 private VoltageAudioJack outputCvY;
-private VoltageRectangle rectangle0;
 private VoltageEllipse xyPointer;
 private VoltageAudioJack outputCvX;
+private VoltageRectangle rectangle0;
 
 
-// Add your own variables and functions here
+//[user-code-and-variables]    Add your own variables and functions here
 boolean xyMousePressed = false;
 boolean inXYRect = false;
 boolean inPointer = false;
@@ -662,6 +728,8 @@ int ballS;
 int speedX;
 int speedY;
 
+int gravity;
+
 int padXStart;
 int padYStart;
 
@@ -672,6 +740,7 @@ SmoothValue cvX = new SmoothValue();
 SmoothValue cvY = new SmoothValue();
 
 
+//[/user-code-and-variables]
 }
 
  
