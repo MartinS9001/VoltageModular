@@ -273,7 +273,7 @@ public Grinder( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "85b3fcd6b31e40c08040e3240e4e13f0" );
+   SetSkin( "541e6243a1d34a7b844e5b8de5048022" );
 }
 
 //-------------------------------------------------------------------------------
