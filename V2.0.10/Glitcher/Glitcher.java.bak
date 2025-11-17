@@ -61,7 +61,7 @@ public Glitcher( long moduleID, VoltageObjects voltageObjects )
    inputSignalR = new VoltageAudioJack( "inputSignalR", "Right Input Signal", this, JackType.JackType_AudioInput );
    AddComponent( inputSignalR );
    inputSignalR.SetWantsMouseNotifications( false );
-   inputSignalR.SetPosition( 21, 184 );
+   inputSignalR.SetPosition( 21, 185 );
    inputSignalR.SetSize( 25, 25 );
    inputSignalR.SetSkin( "Jack Round 25px" );
 
