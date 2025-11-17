@@ -1,4 +1,4 @@
-package com.hypeaudio.rezon;
+package com.hypeaudio.grinder;
 
 
 import voltage.controllers.*;
@@ -14,60 +14,64 @@ import java.awt.*;
 //[/user-imports]
 
 
-public class REZON extends VoltageModule
+public class Grinder extends VoltageModule
 //[user-inheritance]
 //[/user-inheritance]
 {
 
-public REZON( long moduleID, VoltageObjects voltageObjects )
+public Grinder( long moduleID, VoltageObjects voltageObjects )
 {
-   super( moduleID, voltageObjects, "REZON", ModuleType.ModuleType_Processor, 2.0 );
+   super( moduleID, voltageObjects, "Grinder", ModuleType.ModuleType_Processor, 3.0 );
 
 
-   mInputJack = new VoltageAudioJack( "mInputJack", "INPUT", this, JackType.JackType_AudioInput );
-   AddComponent( mInputJack );
-   mInputJack.SetWantsMouseNotifications( false );
-   mInputJack.SetPosition( 48, 82 );
-   mInputJack.SetSize( 37, 37 );
-   mInputJack.SetSkin( "Jack Straight" );
+   saturationAmnt = new VoltageKnob( "saturationAmnt", "Saturation Amount", this, 1.0, 4.0, 2.50 );
+   AddComponent( saturationAmnt );
+   saturationAmnt.SetWantsMouseNotifications( false );
+   saturationAmnt.SetPosition( 69, 86 );
+   saturationAmnt.SetSize( 80, 80 );
+   saturationAmnt.SetSkin( "7 edge blue" );
+   saturationAmnt.SetRange( 1.0, 4.0, 2.50, false, 0 );
+   saturationAmnt.SetKnobParams( 215, 145 );
+   saturationAmnt.DisplayValueInPercent( true );
+   saturationAmnt.SetKnobAdjustsRing( true );
 
-   mOutputJack = new VoltageAudioJack( "mOutputJack", "OUTPUT", this, JackType.JackType_AudioOutput );
-   AddComponent( mOutputJack );
-   mOutputJack.SetWantsMouseNotifications( false );
-   mOutputJack.SetPosition( 48, 313 );
-   mOutputJack.SetSize( 37, 37 );
-   mOutputJack.SetSkin( "Jack Straight" );
+   inputJack = new VoltageAudioJack( "inputJack", "Input Jack", this, JackType.JackType_AudioInput );
+   AddComponent( inputJack );
+   inputJack.SetWantsMouseNotifications( false );
+   inputJack.SetPosition( 23, 316 );
+   inputJack.SetSize( 37, 37 );
+   inputJack.SetSkin( "Jack Straight" );
 
-   mKnobFreq1 = new VoltageKnob( "knob1", "knob1", this, 1, 2000, 1 );
-   AddComponent( mKnobFreq1 );
-   mKnobFreq1.SetWantsMouseNotifications( false );
-   mKnobFreq1.SetPosition( 35, 131 );
-   mKnobFreq1.SetSize( 65, 65 );
-   mKnobFreq1.SetSkin( "Cosmo Large Black" );
-   mKnobFreq1.SetRange( 1, 2000, 1, false, 0 );
-   mKnobFreq1.SetKnobParams( 215, 145 );
-   mKnobFreq1.DisplayValueInPercent( false );
-   mKnobFreq1.SetKnobAdjustsRing( true );
+   outputJack = new VoltageAudioJack( "outputJack", "Output Jack", this, JackType.JackType_AudioOutput );
+   AddComponent( outputJack );
+   outputJack.SetWantsMouseNotifications( false );
+   outputJack.SetPosition( 160, 316 );
+   outputJack.SetSize( 37, 37 );
+   outputJack.SetSkin( "Jack Straight" );
 
-   mSwitchConfig = new VoltageSwitch( "mSwitchConfig", "Configuration", this, 0 );
-   AddComponent( mSwitchConfig );
-   mSwitchConfig.SetWantsMouseNotifications( false );
-   mSwitchConfig.SetPosition( 28, 261 );
-   mSwitchConfig.SetSize( 35, 35 );
-   mSwitchConfig.SetSkin( "2-State Silver" );
+   mSatModIn = new VoltageAudioJack( "SatModIn", "Saturation Modulation", this, JackType.JackType_AudioInput );
+   AddComponent( mSatModIn );
+   mSatModIn.SetWantsMouseNotifications( false );
+   mSatModIn.SetPosition( 69, 215 );
+   mSatModIn.SetSize( 37, 37 );
+   mSatModIn.SetSkin( "Jack Straight" );
 
-   mModFreq = new VoltageAudioJack( "mModFreq", "CV IN FILTER FREQ", this, JackType.JackType_AudioInput );
-   AddComponent( mModFreq );
-   mModFreq.SetWantsMouseNotifications( false );
-   mModFreq.SetPosition( 48, 205 );
-   mModFreq.SetSize( 37, 37 );
-   mModFreq.SetSkin( "Jack Straight" );
+   saturationModKnob = new VoltageKnob( "saturationModKnob", "Saturation Modulation Depth", this, 1.0, 2.0, 1.0 );
+   AddComponent( saturationModKnob );
+   saturationModKnob.SetWantsMouseNotifications( false );
+   saturationModKnob.SetPosition( 114, 210 );
+   saturationModKnob.SetSize( 47, 47 );
+   saturationModKnob.SetSkin( "7 edge blue" );
+   saturationModKnob.SetRange( 1.0, 2.0, 1.0, false, 0 );
+   saturationModKnob.SetKnobParams( 215, 145 );
+   saturationModKnob.DisplayValueInPercent( false );
+   saturationModKnob.SetKnobAdjustsRing( true );
 
-   textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "R E Z O N" );
+   textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "G R I N D E R" );
    AddComponent( textLabel1 );
    textLabel1.SetWantsMouseNotifications( false );
-   textLabel1.SetPosition( 31, 37 );
-   textLabel1.SetSize( 80, 30 );
+   textLabel1.SetPosition( 43, 40 );
+   textLabel1.SetSize( 137, 41 );
    textLabel1.SetEditable( false, false );
    textLabel1.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
    textLabel1.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
@@ -82,13 +86,13 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel1.SetNumberEditorUsesMouseWheel( false );
    textLabel1.SetHasCustomTextHoverColor( false );
    textLabel1.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
-   textLabel1.SetFont( "Arial", 20, false, false );
+   textLabel1.SetFont( "Arial", 18, false, false );
 
-   textLabel2 = new VoltageLabel( "textLabel2", "textLabel2", this, "INPUT" );
+   textLabel2 = new VoltageLabel( "textLabel2", "textLabel2", this, "SATURATE" );
    AddComponent( textLabel2 );
    textLabel2.SetWantsMouseNotifications( false );
-   textLabel2.SetPosition( 69, 86 );
-   textLabel2.SetSize( 73, 30 );
+   textLabel2.SetPosition( 48, 164 );
+   textLabel2.SetSize( 127, 30 );
    textLabel2.SetEditable( false, false );
    textLabel2.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
    textLabel2.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
@@ -103,17 +107,17 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel2.SetNumberEditorUsesMouseWheel( false );
    textLabel2.SetHasCustomTextHoverColor( false );
    textLabel2.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
-   textLabel2.SetFont( "Arial", 12, false, false );
+   textLabel2.SetFont( "Arial", 14, false, false );
 
-   textLabel3 = new VoltageLabel( "textLabel3", "textLabel3", this, "MOD" );
+   textLabel3 = new VoltageLabel( "textLabel3", "textLabel3", this, "MOD AMNT" );
    AddComponent( textLabel3 );
    textLabel3.SetWantsMouseNotifications( false );
-   textLabel3.SetPosition( 66, 208 );
-   textLabel3.SetSize( 63, 30 );
+   textLabel3.SetPosition( 161, 204 );
+   textLabel3.SetSize( 34, 61 );
    textLabel3.SetEditable( false, false );
    textLabel3.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
    textLabel3.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
-   textLabel3.SetColor( new Color( 255, 254, 254, 255 ) );
+   textLabel3.SetColor( new Color( 255, 255, 255, 255 ) );
    textLabel3.SetBkColor( new Color( 65, 65, 65, 0 ) );
    textLabel3.SetBorderColor( new Color( 0, 0, 0, 0 ) );
    textLabel3.SetBorderSize( 1 );
@@ -124,13 +128,13 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel3.SetNumberEditorUsesMouseWheel( false );
    textLabel3.SetHasCustomTextHoverColor( false );
    textLabel3.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
-   textLabel3.SetFont( "Arial", 12, false, false );
+   textLabel3.SetFont( "Arial", 10, false, false );
 
-   textLabel4 = new VoltageLabel( "textLabel4", "textLabel4", this, "OUTPUT" );
+   textLabel4 = new VoltageLabel( "textLabel4", "textLabel4", this, "AUDIO IN" );
    AddComponent( textLabel4 );
    textLabel4.SetWantsMouseNotifications( false );
-   textLabel4.SetPosition( 78, 317 );
-   textLabel4.SetSize( 63, 30 );
+   textLabel4.SetPosition( 3, 290 );
+   textLabel4.SetSize( 80, 30 );
    textLabel4.SetEditable( false, false );
    textLabel4.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
    textLabel4.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
@@ -145,13 +149,13 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel4.SetNumberEditorUsesMouseWheel( false );
    textLabel4.SetHasCustomTextHoverColor( false );
    textLabel4.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
-   textLabel4.SetFont( "Arial", 12, false, false );
+   textLabel4.SetFont( "Arial", 14, false, false );
 
-   textLabel5 = new VoltageLabel( "textLabel5", "textLabel5", this, "FREQ" );
+   textLabel5 = new VoltageLabel( "textLabel5", "textLabel5", this, "AUDIO OUT" );
    AddComponent( textLabel5 );
    textLabel5.SetWantsMouseNotifications( false );
-   textLabel5.SetPosition( 60, 198 );
-   textLabel5.SetSize( 80, 30 );
+   textLabel5.SetPosition( 134, 290 );
+   textLabel5.SetSize( 77, 30 );
    textLabel5.SetEditable( false, false );
    textLabel5.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
    textLabel5.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
@@ -166,13 +170,20 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel5.SetNumberEditorUsesMouseWheel( false );
    textLabel5.SetHasCustomTextHoverColor( false );
    textLabel5.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
-   textLabel5.SetFont( "Arial", 12, false, false );
+   textLabel5.SetFont( "Arial", 14, false, false );
 
-   textLabel6 = new VoltageLabel( "textLabel6", "textLabel6", this, "INPUT" );
+   mSwitchFlav = new VoltageSwitch( "switchFlav", "Saturation Flavour", this, 0 );
+   AddComponent( mSwitchFlav );
+   mSwitchFlav.SetWantsMouseNotifications( false );
+   mSwitchFlav.SetPosition( 34, 117 );
+   mSwitchFlav.SetSize( 35, 35 );
+   mSwitchFlav.SetSkin( "3-State Silver" );
+
+   textLabel6 = new VoltageLabel( "textLabel6", "textLabel6", this, "FLAVOUR" );
    AddComponent( textLabel6 );
    textLabel6.SetWantsMouseNotifications( false );
-   textLabel6.SetPosition( 63, 219 );
-   textLabel6.SetSize( 76, 30 );
+   textLabel6.SetPosition( 16, 143 );
+   textLabel6.SetSize( 74, 30 );
    textLabel6.SetEditable( false, false );
    textLabel6.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
    textLabel6.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
@@ -187,13 +198,20 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel6.SetNumberEditorUsesMouseWheel( false );
    textLabel6.SetHasCustomTextHoverColor( false );
    textLabel6.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
-   textLabel6.SetFont( "Arial", 12, false, false );
+   textLabel6.SetFont( "Arial", 10, false, false );
 
-   textLabel7 = new VoltageLabel( "textLabel7", "textLabel7", this, "IN SERIES" );
+   mSwitchScale = new VoltageSwitch( "mSwitchScale", "Scale Switch", this, 0 );
+   AddComponent( mSwitchScale );
+   mSwitchScale.SetWantsMouseNotifications( false );
+   mSwitchScale.SetPosition( 150, 117 );
+   mSwitchScale.SetSize( 35, 35 );
+   mSwitchScale.SetSkin( "3-State Silver" );
+
+   textLabel7 = new VoltageLabel( "textLabel7", "textLabel7", this, "SAT SCALE" );
    AddComponent( textLabel7 );
    textLabel7.SetWantsMouseNotifications( false );
-   textLabel7.SetPosition( 40, 253 );
-   textLabel7.SetSize( 80, 30 );
+   textLabel7.SetPosition( 146, 143 );
+   textLabel7.SetSize( 52, 30 );
    textLabel7.SetEditable( false, false );
    textLabel7.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
    textLabel7.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
@@ -210,11 +228,11 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel7.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel7.SetFont( "Arial", 10, false, false );
 
-   textLabel8 = new VoltageLabel( "textLabel8", "textLabel8", this, "PARALLEL" );
+   textLabel8 = new VoltageLabel( "textLabel8", "textLabel8", this, "MOD CV IN" );
    AddComponent( textLabel8 );
    textLabel8.SetWantsMouseNotifications( false );
-   textLabel8.SetPosition( 41, 273 );
-   textLabel8.SetSize( 80, 30 );
+   textLabel8.SetPosition( 11, 219 );
+   textLabel8.SetSize( 61, 30 );
    textLabel8.SetEditable( false, false );
    textLabel8.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
    textLabel8.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
@@ -231,11 +249,11 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel8.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel8.SetFont( "Arial", 10, false, false );
 
-   textLabel9 = new VoltageLabel( "textLabel9", "textLabel9", this, "FILTER" );
+   textLabel9 = new VoltageLabel( "textLabel9", "textLabel9", this, "WIERD SH*T" );
    AddComponent( textLabel9 );
    textLabel9.SetWantsMouseNotifications( false );
-   textLabel9.SetPosition( 94, 145 );
-   textLabel9.SetSize( 50, 30 );
+   textLabel9.SetPosition( 71, 6 );
+   textLabel9.SetSize( 80, 30 );
    textLabel9.SetEditable( false, false );
    textLabel9.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
    textLabel9.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
@@ -250,54 +268,12 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel9.SetNumberEditorUsesMouseWheel( false );
    textLabel9.SetHasCustomTextHoverColor( false );
    textLabel9.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
-   textLabel9.SetFont( "Arial", 12, false, false );
-
-   textLabel10 = new VoltageLabel( "textLabel10", "textLabel10", this, "DELAY" );
-   AddComponent( textLabel10 );
-   textLabel10.SetWantsMouseNotifications( false );
-   textLabel10.SetPosition( 93, 155 );
-   textLabel10.SetSize( 50, 30 );
-   textLabel10.SetEditable( false, false );
-   textLabel10.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
-   textLabel10.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
-   textLabel10.SetColor( new Color( 255, 255, 255, 255 ) );
-   textLabel10.SetBkColor( new Color( 65, 65, 65, 0 ) );
-   textLabel10.SetBorderColor( new Color( 0, 0, 0, 0 ) );
-   textLabel10.SetBorderSize( 1 );
-   textLabel10.SetMultiLineEdit( false );
-   textLabel10.SetIsNumberEditor( false );
-   textLabel10.SetNumberEditorRange( 0, 100 );
-   textLabel10.SetNumberEditorInterval( 1 );
-   textLabel10.SetNumberEditorUsesMouseWheel( false );
-   textLabel10.SetHasCustomTextHoverColor( false );
-   textLabel10.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
-   textLabel10.SetFont( "Arial", 12, false, false );
-
-   textLabel11 = new VoltageLabel( "textLabel11", "textLabel11", this, "WIERD SH*T" );
-   AddComponent( textLabel11 );
-   textLabel11.SetWantsMouseNotifications( false );
-   textLabel11.SetPosition( 32, 0 );
-   textLabel11.SetSize( 80, 30 );
-   textLabel11.SetEditable( false, false );
-   textLabel11.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
-   textLabel11.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
-   textLabel11.SetColor( new Color( 255, 255, 255, 255 ) );
-   textLabel11.SetBkColor( new Color( 65, 65, 65, 0 ) );
-   textLabel11.SetBorderColor( new Color( 0, 0, 0, 0 ) );
-   textLabel11.SetBorderSize( 1 );
-   textLabel11.SetMultiLineEdit( false );
-   textLabel11.SetIsNumberEditor( false );
-   textLabel11.SetNumberEditorRange( 0, 100 );
-   textLabel11.SetNumberEditorInterval( 1 );
-   textLabel11.SetNumberEditorUsesMouseWheel( false );
-   textLabel11.SetHasCustomTextHoverColor( false );
-   textLabel11.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
-   textLabel11.SetFont( "Arial", 14, false, false );
+   textLabel9.SetFont( "Arial", 14, false, false );
 
 
 
    canBeBypassed = false;
-   SetSkin( "c014fd673f2f41429bfc26bb5050b59a" );
+   SetSkin( "49cb2d58d98549b4b38cbaa39d37571a" );
 }
 
 //-------------------------------------------------------------------------------
@@ -310,8 +286,36 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
 public void Initialize()
 {
    //[user-Initialize]   Add your own initialization code here
-   mConfig = (int)mSwitchConfig.GetValue();
-   //mDelayMod.SetGlideTime(0.00005f);
+   if(mSatModIn.IsConnected()) mSaturationMod.SetValue(mSatModIn.GetValue());
+   else mSaturationMod.SetValue(1.0);
+   
+   mSaturation.SetValue(mSaturationMod.GetValue() * saturationAmnt.GetValue());
+   mSaturationScale = 1 + mSwitchScale.GetValue();
+   
+   mFlavour.SetValue(mSwitchFlav.GetValue());
+   
+   if(mFlavour.GetValue() == 0.0)
+   {
+      mS1Gain.SetValue(1.0);
+      mS2Gain.SetValue(0.0);
+      mS3Gain.SetValue(0.0);
+   }
+            
+   if(mFlavour.GetValue() == 1.0)
+   {
+      mS1Gain.SetValue(0.0);
+      mS2Gain.SetValue(1.0);
+      mS3Gain.SetValue(0.0);
+   }
+            
+   if(mFlavour.GetValue() == 2.0)
+   {
+      mS1Gain.SetValue(0.0);
+      mS2Gain.SetValue(0.0);
+      mS3Gain.SetValue(1.0);
+   }
+   
+        
 
 
    //[/user-Initialize]
@@ -349,14 +353,9 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    {
       case Knob_Changed:   // doubleValue is the new VoltageKnob value
       {
-         if(component == mKnobFreq1) 
+         if(component == saturationAmnt)
          {
-            mDelay = doubleValue;
-            mCenterFreq = doubleValue;
-            
-            //double mValueInFreq// mDelay = exp(-2*HALF_PI*freq/SampleRate);
-            
-           // mFreqDisplay.SetValue(mDelay);
+            mSaturation.SetValue(doubleValue);
          }
       }
       break;
@@ -373,17 +372,35 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Switch_Changed:   // doubleValue is the new switch value
       {
-         if(component == mSwitchConfig) mConfig = (int)doubleValue;
+         if(component == mSwitchScale)
+         {
+            mSaturationScale = 1 + doubleValue;
+         }
+         
+         
+         
+         if(component == mSwitchFlav)
+         {
+            mFlavour.SetValue(doubleValue);
+            
+            
+            
+         }
+         
+         
+         
       }
       break;
    
       case Jack_Connected:   // longValue is the new cable ID
       {
+         
       }
       break;
    
       case Jack_Disconnected:   // All cables have been disconnected from this jack
       {
+         
       }
       break;
    
@@ -520,68 +537,50 @@ public void ProcessSample()
 {
    //[user-ProcessSample]   Add your own process-sampling code here
 
-
-   double inputSignal = mInputJack.GetValue();
-   double outputSignal = 0.f;
+   if(outputJack.IsConnected())
+   {
+      if (mSatModIn.IsConnected())
+      {
+         mSaturationMod.SetValue((1+mSatModIn.GetValue()) * saturationModKnob.GetValue());
+      }
+      else mSaturationMod.SetValue( 1.0);
    
-   
-   if (mModFreq.IsConnected())
-   {  
-      modAmount = (mModFreq.GetValue() / 5.f) * 500.f;
-      mDelayMod.SetValue(abs(mCenterFreq + modAmount));
-      mDelay = mDelayMod.GetSmoothValue();
-      //mDelaySmooth.SetValue(mDelayMod.GetSmoothValue());
+      double signal = inputJack.GetValue();
       
-   }
-   
-   if (!mModFreq.IsConnected())
-   {
-      modAmount = 0.0f;
-      mDelay = mCenterFreq;
-      //mDelaySmooth.SetValue(mCenterFreq);
-   }   
-   
-   
-   
-   
-   //mDelaySmooth.GetValue();
-   
-   /*
-   if(mConfig == 1) // in series
-   {
-      outputSignal = mComb3.process(mComb2.process(mComb1.process(inputSignal, (int)mDelaySmooth.GetValue()), (int)mDelaySmooth.GetValue() * 2), (int)mDelaySmooth.GetValue() * 4) * 2.3f;
+      double signal4 = signal * signal * signal;// * signal;
+      double signal1 = tanh((signal4*mSaturation.GetValue())*mSaturationMod.GetValue()*mSaturationScale)*1.2;
+      double signal2 = hyper((signal*mSaturation.GetValue())*mSaturationMod.GetValue()*mSaturationScale);
+      double signal3 = tanh((signal*mSaturation.GetValue())*mSaturationMod.GetValue()*mSaturationScale);
       
-   }
-   if(mConfig == 0) // parallel
-   {
-      outputSignal = (mComb1.process(inputSignal, (int)mDelaySmooth.GetValue()) + 
-      mComb2.process(inputSignal, (int)mDelaySmooth.GetValue() * 2) + 
-      mComb3.process(inputSignal,(int) mDelaySmooth.GetValue() * 4)) * 0.5;
-   
-   }*/
-   
-   
-   
-   
-   
-   if(mConfig == 1) // in series
-   {
-      outputSignal = mComb3.process(mComb2.process(mComb1.process(inputSignal, (int)mDelay), (int)mDelay * 2), (int)mDelay * 4) * 2.3f;
       
+      if(mFlavour.GetValue() == 0.0)
+      {
+         mS1Gain.SetValue(1.0);
+         mS2Gain.SetValue(0.0);
+         mS3Gain.SetValue(0.0);
+      }
+            
+      if(mFlavour.GetValue() == 1.0)
+      {
+         mS1Gain.SetValue(0.0);
+         mS2Gain.SetValue(1.0);
+         mS3Gain.SetValue(0.0);
+      }
+            
+      if(mFlavour.GetValue() == 2.0)
+      {
+         mS1Gain.SetValue(0.0);
+         mS2Gain.SetValue(0.0);
+         mS3Gain.SetValue(1.2);
+      }
+      
+      
+      signal = signal1 * mS1Gain.GetValue() + signal2 * mS2Gain.GetValue() + signal3 * mS3Gain.GetValue();
+      
+      
+      
+      outputJack.SetValue(signal*5.f);
    }
-   if(mConfig == 0) // parallel
-   {
-      outputSignal = (mComb1.process(inputSignal, (int)mDelay) + 
-      mComb2.process(inputSignal, (int)mDelay * 2) + 
-      mComb3.process(inputSignal,(int) mDelay * 4)) * 0.5;
-   
-   }
-   
-   
-   
-   
-   mOutputJack.SetValue(outputSignal);
-
 
 
    //[/user-ProcessSample]
@@ -717,104 +716,82 @@ public void SetStateInformationForVariations(byte[] stateInfo)
 
 
 // Auto-generated variables
-private VoltageLabel textLabel11;
-private VoltageLabel textLabel10;
 private VoltageLabel textLabel9;
 private VoltageLabel textLabel8;
 private VoltageLabel textLabel7;
+private VoltageSwitch mSwitchScale;
 private VoltageLabel textLabel6;
+private VoltageSwitch mSwitchFlav;
 private VoltageLabel textLabel5;
 private VoltageLabel textLabel4;
 private VoltageLabel textLabel3;
 private VoltageLabel textLabel2;
 private VoltageLabel textLabel1;
-private VoltageAudioJack mModFreq;
-private VoltageSwitch mSwitchConfig;
-private VoltageKnob mKnobFreq1;
-private VoltageAudioJack mOutputJack;
-private VoltageAudioJack mInputJack;
+private VoltageKnob saturationModKnob;
+private VoltageAudioJack mSatModIn;
+private VoltageAudioJack outputJack;
+private VoltageAudioJack inputJack;
+private VoltageKnob saturationAmnt;
 
 
 //[user-code-and-variables]    Add your own variables and functions here
-final int mDelayMax = 10000;
+// double mSaturation;
+SmoothValue mSaturation = new SmoothValue();
+SmoothValue mSaturationMod = new SmoothValue();
+SmoothValue mFlavour = new SmoothValue();
 
-Combfilter mComb1 = new Combfilter(mDelayMax);
-Combfilter mComb2 = new Combfilter(mDelayMax);
-Combfilter mComb3 = new Combfilter(mDelayMax);
+SmoothValue mS1Gain = new SmoothValue();
+SmoothValue mS2Gain = new SmoothValue();
+SmoothValue mS3Gain = new SmoothValue();
 
-double modAmount = 1.f;
 
-double mDelay = 1.f;
-double mCenterFreq = 1.f;
+double mSaturationScale;
+static int s3 = 6;
+static int s5 = 120;
+static int s7 = 5040;
 
-SmoothValue mDelaySmooth = new SmoothValue();
 
-SmoothValue mDelayMod = new SmoothValue();
-
-int mConfig = 0;
-
-public class Combfilter
+public double hyper(double x)
 {
-   float a = 0.4f;
-   float b = 0.4f;
-   float c = 0.4f;
-   
-   int rIndex = 0;   
-   int maxDelay;
-
-   double bX0[];
-   double bY0[];
-   
-   SmoothValue output = new SmoothValue();
-
-   
-   public Combfilter(int maxD)
-   {
-      maxDelay = maxD;
-      
-      bX0 = new double[maxDelay];
-      bY0 = new double[maxDelay];
-      
-      for (int i = 0; i < maxDelay; i++)
-      {
-         bX0[i] = 0.0;
-         bY0[i] = 0.0;
-      }
-   }
-   
-   public void reset()
-   {
-      for (int i = 0; i < maxDelay; i++)
-      {
-         bX0[i] = 0.0;
-         bY0[i] = 0.0;
-      }
-      
-   }
-   
-   public double process(double signal, int delay)
-   {
-      if (rIndex >= (delay -1)) rIndex = 0;
-
-      double y0 = a*signal + b*bX0[rIndex] + c*bY0[rIndex];
-      output.SetValue(y0);
-
-      bX0[rIndex] = signal;
-      bY0[rIndex] = y0;
-      
-      rIndex = rIndex+1;
-      
-      //return output.GetValue();
-      return y0;
-   
-   }
-   
+   x = x / (1 + abs(x));
+   return x;
 }
 
 public double abs(double x)
 {
-   if(x < 0) return x*(-1);
+   if(x >= 0) return x;
+   else return (-1)*x;
+}
+
+public double min(double x, double y)
+{
+   if(x > y) return y;
    else return x;
+}
+
+public double max(double x, double y)
+{
+   if(x > y) return x;
+   else return y;
+}
+
+public double tanh(double x)
+  
+{
+  x = min(max(x,-1.13894395),1.13894395);
+  double x2 = x * x;
+  x = x*(1 - x2*(0.3333333333 - x2*(0.1333333333 - x2*0.053968254)));
+  
+  return x;
+}
+
+public double sin(double x)
+{
+   double x3 = x*x*x;
+   double x5 = x3*x*x;
+   double x7 = x5*x*x;
+   x = x - (x3/s3) + (x5/s5) - (x7/s7);
+   return x;
 }
 
 

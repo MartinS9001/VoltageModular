@@ -147,7 +147,7 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    mKnobYCvScale = new VoltageKnob( "mKnobYCvScale", "Y CV Depth", this, 0.1, 5, 1 );
    AddComponent( mKnobYCvScale );
    mKnobYCvScale.SetWantsMouseNotifications( false );
-   mKnobYCvScale.SetPosition( 366, 274 );
+   mKnobYCvScale.SetPosition( 363, 277 );
    mKnobYCvScale.SetSize( 27, 27 );
    mKnobYCvScale.SetSkin( "Plastic Black" );
    mKnobYCvScale.SetRange( 0.1, 5, 1, false, 0 );
@@ -198,7 +198,7 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "173c916745134fb393be045da6839449" );
+   SetSkin( "9db8d0e4aaba4d178534a22f468866b7" );
 }
 
 //-------------------------------------------------------------------------------

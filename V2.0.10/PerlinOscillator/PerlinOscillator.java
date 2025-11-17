@@ -190,7 +190,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    textLabel1.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel1.SetFont( "Arial", 14, false, false );
 
-   textLabel4 = new VoltageLabel( "textLabel4", "textLabel4", this, "hype audio" );
+   textLabel4 = new VoltageLabel( "textLabel4", "textLabel4", this, "WIERD SH*T" );
    AddComponent( textLabel4 );
    textLabel4.SetWantsMouseNotifications( false );
    textLabel4.SetPosition( 48, 0 );
@@ -319,7 +319,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "15874f6fbf57413cbbdfe3bab3a8f557" );
+   SetSkin( "5e22817233ac475c9e6f765eaf917273" );
 }
 
 //-------------------------------------------------------------------------------

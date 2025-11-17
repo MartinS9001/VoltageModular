@@ -1,4 +1,4 @@
-package wierd.shit.theball;
+package ws.theball;
 
 
 import voltage.controllers.*;
@@ -21,46 +21,46 @@ public class TheBall extends VoltageModule
 
 public TheBall( long moduleID, VoltageObjects voltageObjects )
 {
-   super( moduleID, voltageObjects, "The Ball", ModuleType.ModuleType_Sequencers, 5.2 );
+   super( moduleID, voltageObjects, "The Ball", ModuleType.ModuleType_CVProcessors, 5.6 );
 
 
    rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
    AddComponent( rectangle0 );
    rectangle0.SetWantsMouseNotifications( true );
-   rectangle0.SetPosition( 99, 126 );
+   rectangle0.SetPosition( 116, 107 );
    rectangle0.SetSize( 160, 160 );
    rectangle0.SetRectangleColor( new Color( 16, 16, 16, 0 ) );
    rectangle0.SetBorderColor( new Color( 3, 53, 85, 255 ) );
    rectangle0.SetBorderSize( 3 );
    rectangle0.SetCornerSize( 0 );
 
-   outputCvX = new VoltageAudioJack( "outputJack1", "outputJack1", this, JackType.JackType_AudioOutput );
+   outputCvX = new VoltageAudioJack( "OutputCvX", "OutputCvX", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvX );
    outputCvX.SetWantsMouseNotifications( false );
-   outputCvX.SetPosition( 70, 302 );
+   outputCvX.SetPosition( 87, 283 );
    outputCvX.SetSize( 37, 37 );
    outputCvX.SetSkin( "Jack Straight" );
 
    xyPointer = new VoltageEllipse( "ellipse2", "ellipse2", this );
    AddComponent( xyPointer );
    xyPointer.SetWantsMouseNotifications( true );
-   xyPointer.SetPosition( 149, 187 );
+   xyPointer.SetPosition( 166, 168 );
    xyPointer.SetSize( 15, 15 );
    xyPointer.SetEllipseColor( new Color( 3, 53, 85, 255 ) );
    xyPointer.SetBorderColor( new Color( 0, 0, 0, 255 ) );
    xyPointer.SetBorderSize( 0 );
 
-   outputCvY = new VoltageAudioJack( "outputJack3", "outputJack3", this, JackType.JackType_AudioOutput );
+   outputCvY = new VoltageAudioJack( "OutputCvY", "OutputCvY", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvY );
    outputCvY.SetWantsMouseNotifications( false );
-   outputCvY.SetPosition( 245, 300 );
+   outputCvY.SetPosition( 262, 281 );
    outputCvY.SetSize( 37, 37 );
    outputCvY.SetSkin( "Jack Straight" );
 
    textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "WIERD SH*T" );
    AddComponent( textLabel1 );
    textLabel1.SetWantsMouseNotifications( false );
-   textLabel1.SetPosition( 139, 12 );
+   textLabel1.SetPosition( 156, 0 );
    textLabel1.SetSize( 80, 30 );
    textLabel1.SetEditable( false, false );
    textLabel1.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
@@ -81,7 +81,7 @@ public TheBall( long moduleID, VoltageObjects voltageObjects )
    textLabel2 = new VoltageLabel( "textLabel2", "textLabel2", this, "T H E  B A L L" );
    AddComponent( textLabel2 );
    textLabel2.SetWantsMouseNotifications( false );
-   textLabel2.SetPosition( 100, 44 );
+   textLabel2.SetPosition( 117, 32 );
    textLabel2.SetSize( 164, 30 );
    textLabel2.SetEditable( false, false );
    textLabel2.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
@@ -99,30 +99,10 @@ public TheBall( long moduleID, VoltageObjects voltageObjects )
    textLabel2.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel2.SetFont( "Arial", 20, false, false );
 
-   mKnobSpeedY = new VoltageSlider( "slider1", "slider1", this, false, 0, 10, 1, 10 );
-   AddComponent( mKnobSpeedY );
-   mKnobSpeedY.SetWantsMouseNotifications( false );
-   mKnobSpeedY.SetPosition( 100, 108 );
-   mKnobSpeedY.SetSize( 159, 18 );
-   mKnobSpeedY.SetSkin( "Straight Black Plain Horizontal" );
-   mKnobSpeedY.DisplayValueInPercent( true );
-   mKnobSpeedY.SetTrackSize( 17 );
-   mKnobSpeedY.SetSliderSize( 5, 5 );
-
-   mKnobSpeedX = new VoltageSlider( "slider2", "slider2", this, true, 0, 10, 1, 10 );
-   AddComponent( mKnobSpeedX );
-   mKnobSpeedX.SetWantsMouseNotifications( false );
-   mKnobSpeedX.SetPosition( 77, 127 );
-   mKnobSpeedX.SetSize( 18, 159 );
-   mKnobSpeedX.SetSkin( "Straight Black Plain" );
-   mKnobSpeedX.DisplayValueInPercent( true );
-   mKnobSpeedX.SetTrackSize( 17 );
-   mKnobSpeedX.SetSliderSize( 5, 5 );
-
    mKnobGravity = new VoltageKnob( "gravityK", "gravity", this, 0.0, 20, 0 );
    AddComponent( mKnobGravity );
    mKnobGravity.SetWantsMouseNotifications( false );
-   mKnobGravity.SetPosition( 311, 186 );
+   mKnobGravity.SetPosition( 326, 216 );
    mKnobGravity.SetSize( 34, 34 );
    mKnobGravity.SetSkin( "JP-106 Gray" );
    mKnobGravity.SetRange( 0.0, 20, 0, false, 0 );
@@ -130,38 +110,60 @@ public TheBall( long moduleID, VoltageObjects voltageObjects )
    mKnobGravity.DisplayValueInPercent( false );
    mKnobGravity.SetKnobAdjustsRing( true );
 
-   outputCvLeft = new VoltageAudioJack( "outputJack18", "LeftTrigger", this, JackType.JackType_AudioOutput );
+   outputCvLeft = new VoltageAudioJack( "LeftTrigger", "LeftTrigger", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvLeft );
    outputCvLeft.SetWantsMouseNotifications( false );
-   outputCvLeft.SetPosition( 45, 189 );
+   outputCvLeft.SetPosition( 90, 176 );
    outputCvLeft.SetSize( 25, 25 );
    outputCvLeft.SetSkin( "Jack Round Sky Ring" );
 
-   outputCvRight = new VoltageAudioJack( "outputJack19", "RightTrigger", this, JackType.JackType_AudioOutput );
+   outputCvRight = new VoltageAudioJack( "RightTrigger", "RightTrigger", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvRight );
    outputCvRight.SetWantsMouseNotifications( false );
-   outputCvRight.SetPosition( 266, 190 );
+   outputCvRight.SetPosition( 277, 177 );
    outputCvRight.SetSize( 25, 25 );
    outputCvRight.SetSkin( "Jack Round Sky Ring" );
 
-   outputCvTop = new VoltageAudioJack( "outputJack20", "TopTrigger", this, JackType.JackType_AudioOutput );
+   outputCvTop = new VoltageAudioJack( "TopTrigger", "TopTrigger", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvTop );
    outputCvTop.SetWantsMouseNotifications( false );
-   outputCvTop.SetPosition( 164, 87 );
+   outputCvTop.SetPosition( 181, 80 );
    outputCvTop.SetSize( 25, 25 );
    outputCvTop.SetSkin( "Jack Round Sky Ring" );
 
    outputCvBottom = new VoltageAudioJack( "outputJack21", "BottomTrigger", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvBottom );
    outputCvBottom.SetWantsMouseNotifications( false );
-   outputCvBottom.SetPosition( 160, 292 );
+   outputCvBottom.SetPosition( 182, 268 );
    outputCvBottom.SetSize( 25, 25 );
    outputCvBottom.SetSkin( "Jack Round Sky Ring" );
+
+   mKnobSpeedX = new VoltageKnob( "SpeedX", "Speed X", this, 0.0, 20, 0 );
+   AddComponent( mKnobSpeedX );
+   mKnobSpeedX.SetWantsMouseNotifications( false );
+   mKnobSpeedX.SetPosition( 327, 127 );
+   mKnobSpeedX.SetSize( 34, 34 );
+   mKnobSpeedX.SetSkin( "JP-106 Gray" );
+   mKnobSpeedX.SetRange( 0.0, 20, 0, false, 0 );
+   mKnobSpeedX.SetKnobParams( 215, 145 );
+   mKnobSpeedX.DisplayValueInPercent( false );
+   mKnobSpeedX.SetKnobAdjustsRing( true );
+
+   mKnobSpeedY = new VoltageKnob( "SpeedY", "gravity_2", this, 0.0, 20, 0 );
+   AddComponent( mKnobSpeedY );
+   mKnobSpeedY.SetWantsMouseNotifications( false );
+   mKnobSpeedY.SetPosition( 326, 172 );
+   mKnobSpeedY.SetSize( 34, 34 );
+   mKnobSpeedY.SetSkin( "JP-106 Gray" );
+   mKnobSpeedY.SetRange( 0.0, 20, 0, false, 0 );
+   mKnobSpeedY.SetKnobParams( 215, 145 );
+   mKnobSpeedY.DisplayValueInPercent( false );
+   mKnobSpeedY.SetKnobAdjustsRing( true );
 
 
 
    canBeBypassed = false;
-   SetSkin( "3382a84d83194896be60a571b3ad97c8" );
+   SetSkin( "757fa0220ed745ac8d00f1f3e05d5ad3" );
 }
 
 //-------------------------------------------------------------------------------
@@ -228,16 +230,6 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    {
       case Knob_Changed:   // doubleValue is the new VoltageKnob value
       {
-         if(component == mKnobGravity)
-         {
-            gravity = (int)doubleValue;
-         }
-         
-      }
-      break;
-   
-      case Slider_Changed:   // doubleValue is the new slider value
-      {
          if(component == mKnobSpeedX)
          {
             if(speedX <= 0)
@@ -263,6 +255,21 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
                speedY = (int)doubleValue;
             }
          }
+      
+      
+      
+      
+         if(component == mKnobGravity)
+         {
+            gravity = (int)doubleValue;
+         }
+         
+      }
+      break;
+   
+      case Slider_Changed:   // doubleValue is the new slider value
+      {
+         
          
          
       }
@@ -786,13 +793,13 @@ public void SetStateInformationForVariations(byte[] stateInfo)
 
 
 // Auto-generated variables
+private VoltageKnob mKnobSpeedY;
+private VoltageKnob mKnobSpeedX;
 private VoltageAudioJack outputCvBottom;
 private VoltageAudioJack outputCvTop;
 private VoltageAudioJack outputCvRight;
 private VoltageAudioJack outputCvLeft;
 private VoltageKnob mKnobGravity;
-private VoltageSlider mKnobSpeedX;
-private VoltageSlider mKnobSpeedY;
 private VoltageLabel textLabel2;
 private VoltageLabel textLabel1;
 private VoltageAudioJack outputCvY;
