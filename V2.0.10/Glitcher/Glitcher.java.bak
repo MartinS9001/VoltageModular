@@ -1,4 +1,4 @@
-package com.hypeaudio.glitcher;
+package ws.glitcher;
 
 
 import voltage.controllers.*;
@@ -47,21 +47,28 @@ public Glitcher( long moduleID, VoltageObjects voltageObjects )
    outputSignalL = new VoltageAudioJack( "outputSignalL", "Left Output Signal", this, JackType.JackType_AudioOutput );
    AddComponent( outputSignalL );
    outputSignalL.SetWantsMouseNotifications( false );
-   outputSignalL.SetPosition( 415, 165 );
+   outputSignalL.SetPosition( 412, 160 );
    outputSignalL.SetSize( 25, 25 );
    outputSignalL.SetSkin( "Jack Round 25px" );
+
+   outputSignalR = new VoltageAudioJack( "outputSignalR", "Right Output Signal", this, JackType.JackType_AudioOutput );
+   AddComponent( outputSignalR );
+   outputSignalR.SetWantsMouseNotifications( false );
+   outputSignalR.SetPosition( 412, 188 );
+   outputSignalR.SetSize( 25, 25 );
+   outputSignalR.SetSkin( "Jack Round 25px" );
 
    inputSignalR = new VoltageAudioJack( "inputSignalR", "Right Input Signal", this, JackType.JackType_AudioInput );
    AddComponent( inputSignalR );
    inputSignalR.SetWantsMouseNotifications( false );
-   inputSignalR.SetPosition( 9, 187 );
+   inputSignalR.SetPosition( 21, 184 );
    inputSignalR.SetSize( 25, 25 );
    inputSignalR.SetSkin( "Jack Round 25px" );
 
    inputSignalL = new VoltageAudioJack( "inputSignalL", "Left Input Signal", this, JackType.JackType_AudioInput );
    AddComponent( inputSignalL );
    inputSignalL.SetWantsMouseNotifications( false );
-   inputSignalL.SetPosition( 10, 157 );
+   inputSignalL.SetPosition( 21, 157 );
    inputSignalL.SetSize( 25, 25 );
    inputSignalL.SetSkin( "Jack Round 25px" );
 
@@ -78,7 +85,7 @@ public Glitcher( long moduleID, VoltageObjects voltageObjects )
    AddComponent( textLabel1 );
    textLabel1.SetWantsMouseNotifications( false );
    textLabel1.SetPosition( 40, 20 );
-   textLabel1.SetSize( 80, 30 );
+   textLabel1.SetSize( 98, 30 );
    textLabel1.SetEditable( false, false );
    textLabel1.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
    textLabel1.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
@@ -95,17 +102,38 @@ public Glitcher( long moduleID, VoltageObjects voltageObjects )
    textLabel1.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel1.SetFont( "Arial", 16, false, false );
 
+   textLabel2 = new VoltageLabel( "textLabel2", "textLabel2", this, "GLITCHER" );
+   AddComponent( textLabel2 );
+   textLabel2.SetWantsMouseNotifications( false );
+   textLabel2.SetPosition( 157, 20 );
+   textLabel2.SetSize( 141, 30 );
+   textLabel2.SetEditable( false, false );
+   textLabel2.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel2.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel2.SetColor( new Color( 167, 164, 164, 255 ) );
+   textLabel2.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel2.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel2.SetBorderSize( 1 );
+   textLabel2.SetMultiLineEdit( false );
+   textLabel2.SetIsNumberEditor( false );
+   textLabel2.SetNumberEditorRange( 0, 100 );
+   textLabel2.SetNumberEditorInterval( 1 );
+   textLabel2.SetNumberEditorUsesMouseWheel( false );
+   textLabel2.SetHasCustomTextHoverColor( false );
+   textLabel2.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
+   textLabel2.SetFont( "Arial", 20, false, false );
+
    inputXCV = new VoltageAudioJack( "inputXCV", "CV Input for X", this, JackType.JackType_AudioInput );
    AddComponent( inputXCV );
    inputXCV.SetWantsMouseNotifications( false );
-   inputXCV.SetPosition( 48, 75 );
+   inputXCV.SetPosition( 87, 184 );
    inputXCV.SetSize( 25, 25 );
    inputXCV.SetSkin( "Jack Round 25px" );
 
    mKnobYCvScale = new VoltageKnob( "mKnobYCvScale", "Y CV Depth", this, 0.1, 5, 1 );
    AddComponent( mKnobYCvScale );
    mKnobYCvScale.SetWantsMouseNotifications( false );
-   mKnobYCvScale.SetPosition( 363, 277 );
+   mKnobYCvScale.SetPosition( 214, 294 );
    mKnobYCvScale.SetSize( 27, 27 );
    mKnobYCvScale.SetSkin( "Plastic Black" );
    mKnobYCvScale.SetRange( 0.1, 5, 1, false, 0 );
@@ -116,14 +144,14 @@ public Glitcher( long moduleID, VoltageObjects voltageObjects )
    inputYCV = new VoltageAudioJack( "inputYCV", "CV Input for Y", this, JackType.JackType_AudioInput );
    AddComponent( inputYCV );
    inputYCV.SetWantsMouseNotifications( false );
-   inputYCV.SetPosition( 338, 296 );
+   inputYCV.SetPosition( 214, 320 );
    inputYCV.SetSize( 25, 25 );
    inputYCV.SetSkin( "Jack Round 25px" );
 
    mKnobXCvScale = new VoltageKnob( "mKnobXCvScale", "X CV Depth", this, 0.1, 5, 1 );
    AddComponent( mKnobXCvScale );
    mKnobXCvScale.SetWantsMouseNotifications( false );
-   mKnobXCvScale.SetPosition( 75, 61 );
+   mKnobXCvScale.SetPosition( 87, 156 );
    mKnobXCvScale.SetSize( 27, 27 );
    mKnobXCvScale.SetSkin( "Plastic Black" );
    mKnobXCvScale.SetRange( 0.1, 5, 1, false, 0 );
@@ -153,17 +181,10 @@ public Glitcher( long moduleID, VoltageObjects voltageObjects )
    mSaveY.DisplayValueInPercent( false );
    mSaveY.SetKnobAdjustsRing( true );
 
-   outputSignalR = new VoltageAudioJack( "outputSignalR", "Right Output Signal", this, JackType.JackType_AudioOutput );
-   AddComponent( outputSignalR );
-   outputSignalR.SetWantsMouseNotifications( false );
-   outputSignalR.SetPosition( 414, 196 );
-   outputSignalR.SetSize( 25, 25 );
-   outputSignalR.SetSkin( "Jack Round 25px" );
-
 
 
    canBeBypassed = false;
-   SetSkin( "9a1d6db54d864b63b167c65595c4206f" );
+   SetSkin( "03c37b56b62748bf8cc10d10854bcb7c" );
 }
 
 //-------------------------------------------------------------------------------
@@ -989,17 +1010,18 @@ public void SetStateInformationForVariations(byte[] stateInfo)
 
 
 // Auto-generated variables
-private VoltageAudioJack outputSignalR;
 private VoltageKnob mSaveY;
 private VoltageKnob mSaveX;
 private VoltageKnob mKnobXCvScale;
 private VoltageAudioJack inputYCV;
 private VoltageKnob mKnobYCvScale;
 private VoltageAudioJack inputXCV;
+private VoltageLabel textLabel2;
 private VoltageLabel textLabel1;
 private VoltageEllipse xyPointer;
 private VoltageAudioJack inputSignalL;
 private VoltageAudioJack inputSignalR;
+private VoltageAudioJack outputSignalR;
 private VoltageAudioJack outputSignalL;
 private VoltageRectangle rectangle0;
 

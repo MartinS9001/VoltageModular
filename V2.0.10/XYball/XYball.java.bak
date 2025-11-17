@@ -21,14 +21,14 @@ public class TheBall extends VoltageModule
 
 public TheBall( long moduleID, VoltageObjects voltageObjects )
 {
-   super( moduleID, voltageObjects, "The Ball", ModuleType.ModuleType_CVProcessors, 5.6 );
+   super( moduleID, voltageObjects, "The Ball", ModuleType.ModuleType_CVProcessors, 6.4 );
 
 
    rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
    AddComponent( rectangle0 );
    rectangle0.SetWantsMouseNotifications( true );
-   rectangle0.SetPosition( 116, 107 );
-   rectangle0.SetSize( 160, 160 );
+   rectangle0.SetPosition( 38, 89 );
+   rectangle0.SetSize( 212, 212 );
    rectangle0.SetRectangleColor( new Color( 16, 16, 16, 0 ) );
    rectangle0.SetBorderColor( new Color( 3, 53, 85, 255 ) );
    rectangle0.SetBorderSize( 3 );
@@ -37,14 +37,14 @@ public TheBall( long moduleID, VoltageObjects voltageObjects )
    outputCvX = new VoltageAudioJack( "OutputCvX", "OutputCvX", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvX );
    outputCvX.SetWantsMouseNotifications( false );
-   outputCvX.SetPosition( 87, 283 );
+   outputCvX.SetPosition( 327, 271 );
    outputCvX.SetSize( 37, 37 );
    outputCvX.SetSkin( "Jack Straight" );
 
    xyPointer = new VoltageEllipse( "ellipse2", "ellipse2", this );
    AddComponent( xyPointer );
    xyPointer.SetWantsMouseNotifications( true );
-   xyPointer.SetPosition( 166, 168 );
+   xyPointer.SetPosition( 136, 181 );
    xyPointer.SetSize( 15, 15 );
    xyPointer.SetEllipseColor( new Color( 3, 53, 85, 255 ) );
    xyPointer.SetBorderColor( new Color( 0, 0, 0, 255 ) );
@@ -53,15 +53,15 @@ public TheBall( long moduleID, VoltageObjects voltageObjects )
    outputCvY = new VoltageAudioJack( "OutputCvY", "OutputCvY", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvY );
    outputCvY.SetWantsMouseNotifications( false );
-   outputCvY.SetPosition( 262, 281 );
+   outputCvY.SetPosition( 384, 271 );
    outputCvY.SetSize( 37, 37 );
    outputCvY.SetSkin( "Jack Straight" );
 
    textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "WIERD SH*T" );
    AddComponent( textLabel1 );
    textLabel1.SetWantsMouseNotifications( false );
-   textLabel1.SetPosition( 156, 0 );
-   textLabel1.SetSize( 80, 30 );
+   textLabel1.SetPosition( 19, 12 );
+   textLabel1.SetSize( 95, 30 );
    textLabel1.SetEditable( false, false );
    textLabel1.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
    textLabel1.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
@@ -81,7 +81,7 @@ public TheBall( long moduleID, VoltageObjects voltageObjects )
    textLabel2 = new VoltageLabel( "textLabel2", "textLabel2", this, "T H E  B A L L" );
    AddComponent( textLabel2 );
    textLabel2.SetWantsMouseNotifications( false );
-   textLabel2.SetPosition( 117, 32 );
+   textLabel2.SetPosition( 157, 12 );
    textLabel2.SetSize( 164, 30 );
    textLabel2.SetEditable( false, false );
    textLabel2.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
@@ -102,7 +102,7 @@ public TheBall( long moduleID, VoltageObjects voltageObjects )
    mKnobGravity = new VoltageKnob( "gravityK", "gravity", this, 0.0, 20, 0 );
    AddComponent( mKnobGravity );
    mKnobGravity.SetWantsMouseNotifications( false );
-   mKnobGravity.SetPosition( 326, 216 );
+   mKnobGravity.SetPosition( 300, 217 );
    mKnobGravity.SetSize( 34, 34 );
    mKnobGravity.SetSkin( "JP-106 Gray" );
    mKnobGravity.SetRange( 0.0, 20, 0, false, 0 );
@@ -113,35 +113,35 @@ public TheBall( long moduleID, VoltageObjects voltageObjects )
    outputCvLeft = new VoltageAudioJack( "LeftTrigger", "LeftTrigger", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvLeft );
    outputCvLeft.SetWantsMouseNotifications( false );
-   outputCvLeft.SetPosition( 90, 176 );
+   outputCvLeft.SetPosition( 14, 182 );
    outputCvLeft.SetSize( 25, 25 );
    outputCvLeft.SetSkin( "Jack Round Sky Ring" );
 
    outputCvRight = new VoltageAudioJack( "RightTrigger", "RightTrigger", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvRight );
    outputCvRight.SetWantsMouseNotifications( false );
-   outputCvRight.SetPosition( 277, 177 );
+   outputCvRight.SetPosition( 249, 184 );
    outputCvRight.SetSize( 25, 25 );
    outputCvRight.SetSkin( "Jack Round Sky Ring" );
 
    outputCvTop = new VoltageAudioJack( "TopTrigger", "TopTrigger", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvTop );
    outputCvTop.SetWantsMouseNotifications( false );
-   outputCvTop.SetPosition( 181, 80 );
+   outputCvTop.SetPosition( 127, 67 );
    outputCvTop.SetSize( 25, 25 );
    outputCvTop.SetSkin( "Jack Round Sky Ring" );
 
    outputCvBottom = new VoltageAudioJack( "outputJack21", "BottomTrigger", this, JackType.JackType_AudioOutput );
    AddComponent( outputCvBottom );
    outputCvBottom.SetWantsMouseNotifications( false );
-   outputCvBottom.SetPosition( 182, 268 );
+   outputCvBottom.SetPosition( 127, 301 );
    outputCvBottom.SetSize( 25, 25 );
    outputCvBottom.SetSkin( "Jack Round Sky Ring" );
 
    mKnobSpeedX = new VoltageKnob( "SpeedX", "Speed X", this, 0.0, 20, 0 );
    AddComponent( mKnobSpeedX );
    mKnobSpeedX.SetWantsMouseNotifications( false );
-   mKnobSpeedX.SetPosition( 327, 127 );
+   mKnobSpeedX.SetPosition( 301, 128 );
    mKnobSpeedX.SetSize( 34, 34 );
    mKnobSpeedX.SetSkin( "JP-106 Gray" );
    mKnobSpeedX.SetRange( 0.0, 20, 0, false, 0 );
@@ -152,7 +152,7 @@ public TheBall( long moduleID, VoltageObjects voltageObjects )
    mKnobSpeedY = new VoltageKnob( "SpeedY", "gravity_2", this, 0.0, 20, 0 );
    AddComponent( mKnobSpeedY );
    mKnobSpeedY.SetWantsMouseNotifications( false );
-   mKnobSpeedY.SetPosition( 326, 172 );
+   mKnobSpeedY.SetPosition( 300, 173 );
    mKnobSpeedY.SetSize( 34, 34 );
    mKnobSpeedY.SetSkin( "JP-106 Gray" );
    mKnobSpeedY.SetRange( 0.0, 20, 0, false, 0 );
@@ -160,10 +160,94 @@ public TheBall( long moduleID, VoltageObjects voltageObjects )
    mKnobSpeedY.DisplayValueInPercent( false );
    mKnobSpeedY.SetKnobAdjustsRing( true );
 
+   textLabel3 = new VoltageLabel( "textLabel3", "textLabel3", this, "Horizontal Speed" );
+   AddComponent( textLabel3 );
+   textLabel3.SetWantsMouseNotifications( false );
+   textLabel3.SetPosition( 343, 128 );
+   textLabel3.SetSize( 100, 30 );
+   textLabel3.SetEditable( false, false );
+   textLabel3.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel3.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel3.SetColor( new Color( 183, 183, 183, 255 ) );
+   textLabel3.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel3.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel3.SetBorderSize( 1 );
+   textLabel3.SetMultiLineEdit( false );
+   textLabel3.SetIsNumberEditor( false );
+   textLabel3.SetNumberEditorRange( 0, 100 );
+   textLabel3.SetNumberEditorInterval( 1 );
+   textLabel3.SetNumberEditorUsesMouseWheel( false );
+   textLabel3.SetHasCustomTextHoverColor( false );
+   textLabel3.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
+   textLabel3.SetFont( "Arial", 14, false, false );
+
+   textLabel4 = new VoltageLabel( "textLabel4", "textLabel4", this, "Vertical Speed" );
+   AddComponent( textLabel4 );
+   textLabel4.SetWantsMouseNotifications( false );
+   textLabel4.SetPosition( 343, 175 );
+   textLabel4.SetSize( 97, 30 );
+   textLabel4.SetEditable( false, false );
+   textLabel4.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel4.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel4.SetColor( new Color( 183, 183, 183, 255 ) );
+   textLabel4.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel4.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel4.SetBorderSize( 1 );
+   textLabel4.SetMultiLineEdit( false );
+   textLabel4.SetIsNumberEditor( false );
+   textLabel4.SetNumberEditorRange( 0, 100 );
+   textLabel4.SetNumberEditorInterval( 1 );
+   textLabel4.SetNumberEditorUsesMouseWheel( false );
+   textLabel4.SetHasCustomTextHoverColor( false );
+   textLabel4.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
+   textLabel4.SetFont( "Arial", 14, false, false );
+
+   textLabel5 = new VoltageLabel( "textLabel5", "textLabel5", this, "Gravity" );
+   AddComponent( textLabel5 );
+   textLabel5.SetWantsMouseNotifications( false );
+   textLabel5.SetPosition( 340, 218 );
+   textLabel5.SetSize( 97, 30 );
+   textLabel5.SetEditable( false, false );
+   textLabel5.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel5.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel5.SetColor( new Color( 183, 183, 183, 255 ) );
+   textLabel5.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel5.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel5.SetBorderSize( 1 );
+   textLabel5.SetMultiLineEdit( false );
+   textLabel5.SetIsNumberEditor( false );
+   textLabel5.SetNumberEditorRange( 0, 100 );
+   textLabel5.SetNumberEditorInterval( 1 );
+   textLabel5.SetNumberEditorUsesMouseWheel( false );
+   textLabel5.SetHasCustomTextHoverColor( false );
+   textLabel5.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
+   textLabel5.SetFont( "Arial", 14, false, false );
+
+   textLabel6 = new VoltageLabel( "textLabel6", "textLabel6", this, "Control Voltage Signals Corresponding To Ball Position" );
+   AddComponent( textLabel6 );
+   textLabel6.SetWantsMouseNotifications( false );
+   textLabel6.SetPosition( 289, 299 );
+   textLabel6.SetSize( 170, 54 );
+   textLabel6.SetEditable( false, false );
+   textLabel6.SetJustificationFlags( VoltageLabel.Justification.HorizCentered );
+   textLabel6.SetJustificationFlags( VoltageLabel.Justification.VertCentered );
+   textLabel6.SetColor( new Color( 183, 183, 183, 255 ) );
+   textLabel6.SetBkColor( new Color( 65, 65, 65, 0 ) );
+   textLabel6.SetBorderColor( new Color( 0, 0, 0, 0 ) );
+   textLabel6.SetBorderSize( 1 );
+   textLabel6.SetMultiLineEdit( true );
+   textLabel6.SetIsNumberEditor( false );
+   textLabel6.SetNumberEditorRange( 0, 100 );
+   textLabel6.SetNumberEditorInterval( 1 );
+   textLabel6.SetNumberEditorUsesMouseWheel( false );
+   textLabel6.SetHasCustomTextHoverColor( false );
+   textLabel6.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
+   textLabel6.SetFont( "Arial", 14, false, false );
+
 
 
    canBeBypassed = false;
-   SetSkin( "757fa0220ed745ac8d00f1f3e05d5ad3" );
+   SetSkin( "68010fe443f74de8af7a2d5b96a5c58b" );
 }
 
 //-------------------------------------------------------------------------------
@@ -793,6 +877,10 @@ public void SetStateInformationForVariations(byte[] stateInfo)
 
 
 // Auto-generated variables
+private VoltageLabel textLabel6;
+private VoltageLabel textLabel5;
+private VoltageLabel textLabel4;
+private VoltageLabel textLabel3;
 private VoltageKnob mKnobSpeedY;
 private VoltageKnob mKnobSpeedX;
 private VoltageAudioJack outputCvBottom;
