@@ -19,7 +19,7 @@ import java.io.OutputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Properties;
-
+import java.util.Random;
 
 //[/user-imports]
 
@@ -37,8 +37,8 @@ public Glitcher( long moduleID, VoltageObjects voltageObjects )
    rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
    AddComponent( rectangle0 );
    rectangle0.SetWantsMouseNotifications( true );
-   rectangle0.SetPosition( 123, 76 );
-   rectangle0.SetSize( 215, 215 );
+   rectangle0.SetPosition( 115, 71 );
+   rectangle0.SetSize( 231, 231 );
    rectangle0.SetRectangleColor( new Color( 165, 165, 165, 0 ) );
    rectangle0.SetBorderColor( new Color( 3, 53, 85, 255 ) );
    rectangle0.SetBorderSize( 3 );
@@ -47,35 +47,35 @@ public Glitcher( long moduleID, VoltageObjects voltageObjects )
    outputSignalL = new VoltageAudioJack( "outputSignalL", "Left Output Signal", this, JackType.JackType_AudioOutput );
    AddComponent( outputSignalL );
    outputSignalL.SetWantsMouseNotifications( false );
-   outputSignalL.SetPosition( 412, 160 );
+   outputSignalL.SetPosition( 411, 156 );
    outputSignalL.SetSize( 25, 25 );
    outputSignalL.SetSkin( "Jack Round 25px" );
 
    outputSignalR = new VoltageAudioJack( "outputSignalR", "Right Output Signal", this, JackType.JackType_AudioOutput );
    AddComponent( outputSignalR );
    outputSignalR.SetWantsMouseNotifications( false );
-   outputSignalR.SetPosition( 412, 188 );
+   outputSignalR.SetPosition( 411, 184 );
    outputSignalR.SetSize( 25, 25 );
    outputSignalR.SetSkin( "Jack Round 25px" );
 
    inputSignalR = new VoltageAudioJack( "inputSignalR", "Right Input Signal", this, JackType.JackType_AudioInput );
    AddComponent( inputSignalR );
    inputSignalR.SetWantsMouseNotifications( false );
-   inputSignalR.SetPosition( 21, 185 );
+   inputSignalR.SetPosition( 23, 184 );
    inputSignalR.SetSize( 25, 25 );
    inputSignalR.SetSkin( "Jack Round 25px" );
 
    inputSignalL = new VoltageAudioJack( "inputSignalL", "Left Input Signal", this, JackType.JackType_AudioInput );
    AddComponent( inputSignalL );
    inputSignalL.SetWantsMouseNotifications( false );
-   inputSignalL.SetPosition( 21, 157 );
+   inputSignalL.SetPosition( 23, 156 );
    inputSignalL.SetSize( 25, 25 );
    inputSignalL.SetSkin( "Jack Round 25px" );
 
    xyPointer = new VoltageEllipse( "ellipse2", "ellipse2", this );
    AddComponent( xyPointer );
    xyPointer.SetWantsMouseNotifications( true );
-   xyPointer.SetPosition( 219, 172 );
+   xyPointer.SetPosition( 225, 167 );
    xyPointer.SetSize( 15, 15 );
    xyPointer.SetEllipseColor( new Color( 3, 53, 85, 255 ) );
    xyPointer.SetBorderColor( new Color( 0, 0, 0, 255 ) );
@@ -102,7 +102,7 @@ public Glitcher( long moduleID, VoltageObjects voltageObjects )
    textLabel1.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel1.SetFont( "Arial", 16, false, false );
 
-   textLabel2 = new VoltageLabel( "textLabel2", "textLabel2", this, "GLITCHER" );
+   textLabel2 = new VoltageLabel( "textLabel2", "textLabel2", this, "JoltPad" );
    AddComponent( textLabel2 );
    textLabel2.SetWantsMouseNotifications( false );
    textLabel2.SetPosition( 157, 20 );
@@ -133,7 +133,7 @@ public Glitcher( long moduleID, VoltageObjects voltageObjects )
    mKnobYCvScale = new VoltageKnob( "mKnobYCvScale", "Y CV Depth", this, 0.1, 5, 1 );
    AddComponent( mKnobYCvScale );
    mKnobYCvScale.SetWantsMouseNotifications( false );
-   mKnobYCvScale.SetPosition( 214, 294 );
+   mKnobYCvScale.SetPosition( 217, 307 );
    mKnobYCvScale.SetSize( 27, 27 );
    mKnobYCvScale.SetSkin( "Plastic Black" );
    mKnobYCvScale.SetRange( 0.1, 5, 1, false, 0 );
@@ -144,7 +144,7 @@ public Glitcher( long moduleID, VoltageObjects voltageObjects )
    inputYCV = new VoltageAudioJack( "inputYCV", "CV Input for Y", this, JackType.JackType_AudioInput );
    AddComponent( inputYCV );
    inputYCV.SetWantsMouseNotifications( false );
-   inputYCV.SetPosition( 214, 320 );
+   inputYCV.SetPosition( 217, 333 );
    inputYCV.SetSize( 25, 25 );
    inputYCV.SetSkin( "Jack Round 25px" );
 
@@ -184,7 +184,7 @@ public Glitcher( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "03c37b56b62748bf8cc10d10854bcb7c" );
+   SetSkin( "2bed916933ae4d38a97d7b03677b53a6" );
 }
 
 //-------------------------------------------------------------------------------
@@ -227,7 +227,8 @@ public void Initialize()
    //cVolY = mSaveY.GetValue();
    
    
-   
+   mSDrive.setSampleRate(Values.SampleRate);
+   mStutter.setSampleRate(Values.SampleRate);
        
       
    outputLimiter.SetThresholdDecibels(-3.f);
@@ -845,6 +846,9 @@ public void ProcessSample()
    
    if(xyMousePressed == true || modX == true || modY == true)
    {
+      
+      
+      //series combfilter pass
       double mHowM = mDelaySingleMax / 5;
       
       mDelay = (int)(mVolX.GetValue() * mHowM);
@@ -852,6 +856,25 @@ public void ProcessSample()
       int mY3 = (int)(mVolY.GetValue() - 1);
       outputL = mLComb3.process(mLComb2.process(mLComb1.process(inputL, (int)mDelay), (int)mDelay * mY2), (int)mDelay * mY3);
       outputR = mRComb3.process(mRComb2.process(mRComb1.process(inputR, (int)mDelay), (int)mDelay * mY2), (int)mDelay * mY3);
+      
+      
+      //bitcrusher pass
+      
+      outputL = mLCrush.process(outputL, 20000.0 * (mVolX.GetValue() / 5.0), 10.0 * (mVolY.GetValue() / 5.0));
+      outputR = mRCrush.process(outputR, 20000.0 * (mVolX.GetValue() / 5.0), 12.0 * (mVolX.GetValue() / 5.0));
+      
+      
+      //germanium saturation pass
+      
+      double[] mGerOut = mSDrive.processStereo(outputL, outputR, 1.0 * (mVolX.GetValue() / 5.0), 1.0 * (mVolY.GetValue() / 5.0));
+      outputL = mGerOut[0];
+      outputR = mGerOut[1];
+      
+      //statter pass
+      
+      double[] mStutOut = mStutter.processAuto(outputL, outputR, 500.0 * (mVolX.GetValue() / 5.0), true);
+      outputL = mStutOut[0];
+      outputR = mStutOut[1];
       
       /*
       outputL = outputL * Math.sin(i);
@@ -1038,6 +1061,13 @@ Combfilter mRComb1 = new Combfilter(mDelayMax);
 Combfilter mRComb2 = new Combfilter(mDelayMax);
 Combfilter mRComb3 = new Combfilter(mDelayMax);
 
+BitCrusher mLCrush = new BitCrusher();
+BitCrusher mRCrush = new BitCrusher();
+
+GermaniumSaturation mSDrive = new GermaniumSaturation();
+
+Stutter mStutter = new Stutter(5000.0);
+
 double mDelay = 1.f;
 
 
@@ -1212,6 +1242,543 @@ public class Combfilter {
         return y;
     }
 }
+
+
+
+
+
+public class BitCrusher {
+    private SmoothValue smoothDownsample = new SmoothValue();
+    private SmoothValue smoothBitDepth = new SmoothValue();
+    
+    private double heldSample = 0.0;
+    private double sampleAccumulator = 0.0;
+    
+    public BitCrusher() {
+        smoothDownsample.ResetValue(1.0);
+        smoothBitDepth.ResetValue(16.0);
+    }
+    
+    public void reset() {
+        heldSample = 0.0;
+        sampleAccumulator = 0.0;
+        smoothDownsample.ResetValue(1.0);
+        smoothBitDepth.ResetValue(16.0);
+    }
+    
+    /**
+     * Process audio with bitcrushing effect
+     * @param input Audio sample (expected range: -1.0 to 1.0)
+     * @param downsampleFactor How much to reduce sample rate (1.0 = normal, higher = more reduction)
+     * @param bitDepth Target bit depth (1 to 16 recommended)
+     * @return Processed audio sample
+     */
+    public double process(double input, double downsampleFactor, double bitDepth) {
+        // Update smooth values
+        smoothDownsample.SetValue(downsampleFactor);
+        smoothBitDepth.SetValue(bitDepth);
+        
+        double ds = smoothDownsample.GetValue();
+        double bits = smoothBitDepth.GetValue();
+        
+        // Clamp parameters to safe ranges
+        ds = Math.max(1.0, Math.min(ds, 100.0));
+        bits = Math.max(1.0, Math.min(bits, 24.0));
+        
+        // ==================
+        // SAMPLE RATE REDUCTION
+        // ==================
+        sampleAccumulator += 1.0;
+        
+        if (sampleAccumulator >= ds) {
+            sampleAccumulator -= ds;
+            heldSample = input;
+        }
+        
+        double output = heldSample;
+        
+        // ==================
+        // BIT DEPTH REDUCTION
+        // ==================
+        // Calculate quantization steps
+        double levels = Math.pow(2.0, bits);
+        
+        // Normalize input from [-1, 1] to [0, 1] for easier quantization
+        double normalized = (output + 1.0) * 0.5;
+        
+        // Quantize
+        double quantized = Math.floor(normalized * levels) / levels;
+        
+        // Convert back to [-1, 1]
+        output = (quantized * 2.0) - 1.0;
+        
+        // Safety clamp
+        output = Math.max(-1.0, Math.min(1.0, output));
+        
+        return output;
+    }
+    
+    /**
+     * Overload with dithering support
+     */
+    public double process(double input, double downsampleFactor, double bitDepth, double ditherAmount) {
+        // Update smooth values
+        smoothDownsample.SetValue(downsampleFactor);
+        smoothBitDepth.SetValue(bitDepth);
+        
+        double ds = smoothDownsample.GetValue();
+        double bits = smoothBitDepth.GetValue();
+        
+        // Clamp parameters
+        ds = Math.max(1.0, Math.min(ds, 100.0));
+        bits = Math.max(1.0, Math.min(bits, 24.0));
+        ditherAmount = Math.max(0.0, Math.min(1.0, ditherAmount));
+        
+        // Sample rate reduction
+        sampleAccumulator += 1.0;
+        
+        if (sampleAccumulator >= ds) {
+            sampleAccumulator -= ds;
+            heldSample = input;
+        }
+        
+        double output = heldSample;
+        
+        // Bit depth reduction with dithering
+        double levels = Math.pow(2.0, bits);
+        double stepSize = 1.0 / levels;
+        
+        // Add triangular dither (TPDF)
+        if (ditherAmount > 0.0) {
+            double dither = (Math.random() - Math.random()) * stepSize * ditherAmount;
+            output += dither;
+        }
+        
+        // Normalize to [0, 1]
+        double normalized = (output + 1.0) * 0.5;
+        
+        // Quantize
+        double quantized = Math.floor(normalized * levels) / levels;
+        
+        // Back to [-1, 1]
+        output = (quantized * 2.0) - 1.0;
+        
+        // Clamp
+        output = Math.max(-1.0, Math.min(1.0, output));
+        
+        return output;
+    }
+}
+
+public class GermaniumSaturation {
+    private SmoothValue smoothDrive = new SmoothValue();
+    private SmoothValue smoothBias = new SmoothValue();
+    
+    // DC blocking filter states
+    private double dcBlockX1L = 0.0;
+    private double dcBlockY1L = 0.0;
+    private double dcBlockX1R = 0.0;
+    private double dcBlockY1R = 0.0;
+    
+    // Highpass for transformer coupling
+    private double hpStateL = 0.0;
+    private double hpStateR = 0.0;
+    
+    // Output lowpass for smoothing
+    private double lpStateL = 0.0;
+    private double lpStateR = 0.0;
+    
+    private double sampleRate = 44100.0;
+    
+    public GermaniumSaturation() {
+        smoothDrive.ResetValue(0.5);
+        smoothBias.ResetValue(0.5);
+    }
+    
+    public void setSampleRate(double sr) {
+        this.sampleRate = sr;
+    }
+    
+    public void reset() {
+        dcBlockX1L = dcBlockY1L = 0.0;
+        dcBlockX1R = dcBlockY1R = 0.0;
+        hpStateL = hpStateR = 0.0;
+        lpStateL = lpStateR = 0.0;
+        smoothDrive.ResetValue(0.5);
+        smoothBias.ResetValue(0.5);
+    }
+    
+    /**
+     * Germanium transistor saturation curve
+     * Asymmetric clipping with even-order harmonics
+     */
+    private double germaniumCurve(double x, double drive, double bias) {
+        // Apply bias (shifts the signal up/down for asymmetry)
+        x = x + bias * 0.3;
+        
+        // Scale by drive
+        double scaled = x * (1.0 + drive * 3.0);
+        
+        // Asymmetric soft clipping (germanium compresses negative more)
+        double output;
+        if (scaled > 0.0) {
+            // Positive side - softer clipping
+            output = scaled / (1.0 + Math.abs(scaled) * drive * 0.8);
+        } else {
+            // Negative side - harder clipping (germanium characteristic)
+            output = scaled / (1.0 + Math.abs(scaled) * drive * 1.3);
+        }
+        
+        // Add even-order harmonics (germanium warmth)
+        double harmonic2 = 0.15 * drive * x * Math.abs(x);
+        output += harmonic2;
+        
+        // Soft clipping at output stage
+        output = Math.tanh(output * 0.9);
+        
+        return output;
+    }
+    
+    /**
+     * Process single channel
+     * @param input Audio sample (-1.0 to 1.0)
+     * @param drive Saturation amount (0.0 to 1.0)
+     * @param bias Asymmetry/bias control (0.0 to 1.0, 0.5 = centered)
+     * @return Processed sample
+     */
+    public double process(double input, double drive, double bias) {
+        // Update smooth parameters
+        smoothDrive.SetValue(drive);
+        smoothBias.SetValue(bias);
+        
+        double drv = smoothDrive.GetValue();
+        double bias_val = smoothBias.GetValue();
+        
+        // Clamp to safe ranges
+        drv = Math.max(0.0, Math.min(1.0, drv));
+        bias_val = Math.max(0.0, Math.min(1.0, bias_val));
+        
+        // Center bias around 0
+        bias_val = (bias_val - 0.5) * 2.0; // Map 0-1 to -1 to 1
+        
+        // Input highpass (AC coupling / transformer)
+        double hpCoef = Math.exp(-2.0 * Math.PI * 20.0 / sampleRate);
+        hpStateL = input * (1.0 - hpCoef) + hpStateL * hpCoef;
+        double hpOut = input - hpStateL;
+        
+        // Apply germanium saturation
+        double saturated = germaniumCurve(hpOut, drv, bias_val);
+        
+        // Output lowpass (smooths out harsh edges)
+        double lpCoef = Math.exp(-2.0 * Math.PI * 8000.0 / sampleRate);
+        lpStateL = saturated * (1.0 - lpCoef) + lpStateL * lpCoef;
+        
+        // DC blocker (removes any DC offset from asymmetry)
+        double dcCoef = 0.995;
+        double dcOut = lpStateL - dcBlockX1L + dcCoef * dcBlockY1L;
+        dcBlockX1L = lpStateL;
+        dcBlockY1L = dcOut;
+        
+        // Makeup gain (compensate for saturation loss)
+        double makeup = 1.0 + drv * 0.5;
+        dcOut *= makeup;
+        
+        // Final safety clamp
+        dcOut = Math.max(-1.0, Math.min(1.0, dcOut));
+        
+        return dcOut;
+    }
+    
+    /**
+     * Process stereo
+     * @param inputL Left channel
+     * @param inputR Right channel  
+     * @param drive Saturation amount (0.0 to 1.0)
+     * @param bias Asymmetry control (0.0 to 1.0)
+     * @return double[2] array with [left, right] processed samples
+     */
+    public double[] processStereo(double inputL, double inputR, double drive, double bias) {
+        // Update smooth parameters
+        smoothDrive.SetValue(drive);
+        smoothBias.SetValue(bias);
+        
+        double drv = smoothDrive.GetValue();
+        double bias_val = smoothBias.GetValue();
+        
+        // Clamp
+        drv = Math.max(0.0, Math.min(1.0, drv));
+        bias_val = Math.max(0.0, Math.min(1.0, bias_val));
+        bias_val = (bias_val - 0.5) * 2.0;
+        
+        // LEFT CHANNEL
+        double hpCoef = Math.exp(-2.0 * Math.PI * 20.0 / sampleRate);
+        hpStateL = inputL * (1.0 - hpCoef) + hpStateL * hpCoef;
+        double hpOutL = inputL - hpStateL;
+        
+        double satL = germaniumCurve(hpOutL, drv, bias_val);
+        
+        double lpCoef = Math.exp(-2.0 * Math.PI * 8000.0 / sampleRate);
+        lpStateL = satL * (1.0 - lpCoef) + lpStateL * lpCoef;
+        
+        double dcCoef = 0.995;
+        double outL = lpStateL - dcBlockX1L + dcCoef * dcBlockY1L;
+        dcBlockX1L = lpStateL;
+        dcBlockY1L = outL;
+        
+        double makeup = 1.0 + drv * 0.5;
+        outL *= makeup;
+        outL = Math.max(-1.0, Math.min(1.0, outL));
+        
+        // RIGHT CHANNEL
+        hpStateR = inputR * (1.0 - hpCoef) + hpStateR * hpCoef;
+        double hpOutR = inputR - hpStateR;
+        
+        double satR = germaniumCurve(hpOutR, drv, bias_val);
+        
+        lpStateR = satR * (1.0 - lpCoef) + lpStateR * lpCoef;
+        
+        double outR = lpStateR - dcBlockX1R + dcCoef * dcBlockY1R;
+        dcBlockX1R = lpStateR;
+        dcBlockY1R = outR;
+        
+        outR *= makeup;
+        outR = Math.max(-1.0, Math.min(1.0, outR));
+        
+        return new double[]{outL, outR};
+    }
+}
+
+public class Stutter {
+    private SmoothValue smoothStutterLength = new SmoothValue();
+    
+    private double[] bufferL;
+    private double[] bufferR;
+    private int bufferSize;
+    private int writePos = 0;
+    private int readPos = 0;
+    
+    private boolean isRecording = false;
+    private boolean isStuttering = false;
+    private int stutterSamples = 0;
+    private int stutterCounter = 0;
+    
+    private double sampleRate = 44100.0;
+    
+    /**
+     * @param maxStutterMs Maximum stutter length in milliseconds
+     */
+    public Stutter(double maxStutterMs) {
+        setSampleRate(44100.0);
+        setMaxStutterLength(maxStutterMs);
+        smoothStutterLength.ResetValue(100.0); // Default 100ms
+    }
+    
+    public void setSampleRate(double sr) {
+        this.sampleRate = sr;
+        // Reallocate buffer if sample rate changes
+        if (bufferL != null) {
+            double maxMs = (bufferSize / sampleRate) * 1000.0;
+            setMaxStutterLength(maxMs);
+        }
+    }
+    
+    public void setMaxStutterLength(double maxMs) {
+        bufferSize = (int)((maxMs / 1000.0) * sampleRate);
+        bufferL = new double[bufferSize];
+        bufferR = new double[bufferSize];
+        reset();
+    }
+    
+    public void reset() {
+        writePos = 0;
+        readPos = 0;
+        stutterCounter = 0;
+        isRecording = false;
+        isStuttering = false;
+        
+        // Clear buffers
+        for (int i = 0; i < bufferSize; i++) {
+            bufferL[i] = 0.0;
+            bufferR[i] = 0.0;
+        }
+    }
+    
+    /**
+     * Trigger stutter effect
+     * Call this when you want to capture and repeat audio
+     * @param lengthMs Length of stutter in milliseconds
+     */
+    public void trigger(double lengthMs) {
+        smoothStutterLength.SetValue(lengthMs);
+        double length = smoothStutterLength.GetValue();
+        
+        // Calculate stutter length in samples
+        stutterSamples = (int)((length / 1000.0) * sampleRate);
+        stutterSamples = Math.max(1, Math.min(stutterSamples, bufferSize));
+        
+        // Start recording
+        isRecording = true;
+        isStuttering = false;
+        writePos = 0;
+        readPos = 0;
+        stutterCounter = 0;
+    }
+    
+    /**
+     * Stop stuttering and return to passthrough
+     */
+    public void stop() {
+        isStuttering = false;
+        isRecording = false;
+    }
+    
+    /**
+     * Check if currently stuttering
+     */
+    public boolean isActive() {
+        return isStuttering;
+    }
+    
+    /**
+     * Process audio with stutter effect
+     * @param inputL Left channel input
+     * @param inputR Right channel input
+     * @param active If true, stutter is active; if false, passthrough
+     * @return double[2] with [left, right] output
+     */
+    public double[] process(double inputL, double inputR, boolean active) {
+        double outL = inputL;
+        double outR = inputR;
+        
+        if (!active) {
+            isStuttering = false;
+            isRecording = false;
+            return new double[]{inputL, inputR};
+        }
+        
+        // Recording phase - capture audio into buffer
+        if (isRecording) {
+            bufferL[writePos] = inputL;
+            bufferR[writePos] = inputR;
+            writePos++;
+            
+            // Once we've recorded enough, switch to playback
+            if (writePos >= stutterSamples) {
+                isRecording = false;
+                isStuttering = true;
+                readPos = 0;
+            }
+            
+            // During recording, pass through input
+            return new double[]{inputL, inputR};
+        }
+        
+        // Stuttering phase - loop the captured buffer
+        if (isStuttering) {
+            outL = bufferL[readPos];
+            outR = bufferR[readPos];
+            
+            readPos++;
+            
+            // Loop back to start of captured audio
+            if (readPos >= stutterSamples) {
+                readPos = 0;
+            }
+        }
+        
+        return new double[]{outL, outR};
+    }
+    
+    /**
+     * Process with automatic re-triggering (creates continuous stutter)
+     * @param inputL Left channel
+     * @param inputR Right channel  
+     * @param stutterLengthMs Length of each stutter loop
+     * @param active Enable/disable effect
+     * @return double[2] with [left, right] output
+     */
+    public double[] processAuto(double inputL, double inputR, 
+                                 double stutterLengthMs, boolean active) {
+        if (!active) {
+            stop();
+            return new double[]{inputL, inputR};
+        }
+        
+        smoothStutterLength.SetValue(stutterLengthMs);
+        double length = smoothStutterLength.GetValue();
+        stutterSamples = (int)((length / 1000.0) * sampleRate);
+        stutterSamples = Math.max(1, Math.min(stutterSamples, bufferSize));
+        
+        double outL = inputL;
+        double outR = inputR;
+        
+        // Recording phase
+        if (isRecording) {
+            bufferL[writePos] = inputL;
+            bufferR[writePos] = inputR;
+            writePos++;
+            
+            if (writePos >= stutterSamples) {
+                isRecording = false;
+                isStuttering = true;
+                readPos = 0;
+            }
+            
+            return new double[]{inputL, inputR};
+        }
+        
+        // Stuttering phase
+        if (isStuttering) {
+            outL = bufferL[readPos];
+            outR = bufferR[readPos];
+            
+            readPos++;
+            stutterCounter++;
+            
+            // Loop the stutter
+            if (readPos >= stutterSamples) {
+                readPos = 0;
+            }
+            
+            // Optional: Re-capture after N loops (for evolving stutter)
+            // Uncomment to enable auto-refresh:
+            /*
+            if (stutterCounter >= stutterSamples * 4) {
+                isRecording = true;
+                isStuttering = false;
+                writePos = 0;
+                stutterCounter = 0;
+            }
+            */
+        } else {
+            // Start recording if not already
+            isRecording = true;
+            writePos = 0;
+        }
+        
+        return new double[]{outL, outR};
+    }
+    
+    /**
+     * Get current position in stutter buffer (0.0 to 1.0)
+     * Useful for visualization
+     */
+    public double getPlaybackPosition() {
+        if (stutterSamples > 0) {
+            return (double)readPos / (double)stutterSamples;
+        }
+        return 0.0;
+    }
+    
+    /**
+     * Check if currently recording
+     */
+    public boolean isRecording() {
+        return isRecording;
+    }
+}
+
+
 
 
 public double abs(double x)
