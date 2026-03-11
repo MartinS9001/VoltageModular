@@ -249,7 +249,7 @@ public Grinder( long moduleID, VoltageObjects voltageObjects )
    textLabel8.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel8.SetFont( "Arial", 10, false, false );
 
-   textLabel9 = new VoltageLabel( "textLabel9", "textLabel9", this, "WIERD SH*T" );
+   textLabel9 = new VoltageLabel( "textLabel9", "textLabel9", this, "WEIRD SH*T" );
    AddComponent( textLabel9 );
    textLabel9.SetWantsMouseNotifications( false );
    textLabel9.SetPosition( 71, 6 );
@@ -273,7 +273,7 @@ public Grinder( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "49cb2d58d98549b4b38cbaa39d37571a" );
+   SetSkin( "386080df95ef49a389a7f238ac36dc8d" );
 }
 
 //-------------------------------------------------------------------------------

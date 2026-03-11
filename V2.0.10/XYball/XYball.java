@@ -314,7 +314,7 @@ public TheBall( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "cfad3f423e48422189bb35f8d4203cb2" );
+   SetSkin( "6b0b26914b5948b48967c69bfffc080a" );
 }
 
 //-------------------------------------------------------------------------------

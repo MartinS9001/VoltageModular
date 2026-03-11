@@ -84,7 +84,7 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
    textLabel1.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel1.SetFont( "Arial", 20, false, false );
 
-   textLabel11 = new VoltageLabel( "textLabel11", "textLabel11", this, "WIERD SH*T" );
+   textLabel11 = new VoltageLabel( "textLabel11", "textLabel11", this, "WEIRD SH*T" );
    AddComponent( textLabel11 );
    textLabel11.SetWantsMouseNotifications( false );
    textLabel11.SetPosition( 32, 0 );
@@ -297,7 +297,7 @@ public REZON( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "f85d813d542144fab4a2cc6cd348dee4" );
+   SetSkin( "ef56b7d36a994230b166be89fd54eb08" );
 }
 
 //-------------------------------------------------------------------------------

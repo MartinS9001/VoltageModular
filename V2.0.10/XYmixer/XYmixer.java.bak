@@ -95,7 +95,7 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
    xyPointer.SetBorderColor( new Color( 0, 0, 0, 255 ) );
    xyPointer.SetBorderSize( 0 );
 
-   textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "WIERD SH*T" );
+   textLabel1 = new VoltageLabel( "textLabel1", "textLabel1", this, "WEIRD SH*T" );
    AddComponent( textLabel1 );
    textLabel1.SetWantsMouseNotifications( false );
    textLabel1.SetPosition( 40, 20 );
@@ -198,7 +198,7 @@ public XYRing( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "9db8d0e4aaba4d178534a22f468866b7" );
+   SetSkin( "aaf7c479803e4443a3f1573a3e363bc8" );
 }
 
 //-------------------------------------------------------------------------------

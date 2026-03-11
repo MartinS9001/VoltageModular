@@ -31,7 +31,7 @@ public class Glitcher extends VoltageModule
 
 public Glitcher( long moduleID, VoltageObjects voltageObjects )
 {
-   super( moduleID, voltageObjects, "Glitcher", ModuleType.ModuleType_Effect, 6.4 );
+   super( moduleID, voltageObjects, "Glitcher", ModuleType.ModuleType_Effect, 7.6 );
 
 
    rectangle0 = new VoltageRectangle( "rectangle0", "rectangle0", this );
@@ -47,14 +47,14 @@ public Glitcher( long moduleID, VoltageObjects voltageObjects )
    outputSignalL = new VoltageAudioJack( "outputSignalL", "Left Output Signal", this, JackType.JackType_AudioOutput );
    AddComponent( outputSignalL );
    outputSignalL.SetWantsMouseNotifications( false );
-   outputSignalL.SetPosition( 411, 156 );
+   outputSignalL.SetPosition( 501, 156 );
    outputSignalL.SetSize( 25, 25 );
    outputSignalL.SetSkin( "Jack Round 25px" );
 
    outputSignalR = new VoltageAudioJack( "outputSignalR", "Right Output Signal", this, JackType.JackType_AudioOutput );
    AddComponent( outputSignalR );
    outputSignalR.SetWantsMouseNotifications( false );
-   outputSignalR.SetPosition( 411, 184 );
+   outputSignalR.SetPosition( 501, 184 );
    outputSignalR.SetSize( 25, 25 );
    outputSignalR.SetSkin( "Jack Round 25px" );
 
@@ -181,10 +181,31 @@ public Glitcher( long moduleID, VoltageObjects voltageObjects )
    mSaveY.DisplayValueInPercent( false );
    mSaveY.SetKnobAdjustsRing( true );
 
+   mSwitchGlitcher = new VoltageSwitch( "switch1", "switch1", this, 0 );
+   AddComponent( mSwitchGlitcher );
+   mSwitchGlitcher.SetWantsMouseNotifications( false );
+   mSwitchGlitcher.SetPosition( 363, 75 );
+   mSwitchGlitcher.SetSize( 35, 35 );
+   mSwitchGlitcher.SetSkin( "2-State Bar Horizontal" );
+
+   mSwitchLadder = new VoltageSwitch( "switch2", "switch2", this, 0 );
+   AddComponent( mSwitchLadder );
+   mSwitchLadder.SetWantsMouseNotifications( false );
+   mSwitchLadder.SetPosition( 364, 117 );
+   mSwitchLadder.SetSize( 35, 35 );
+   mSwitchLadder.SetSkin( "2-State Bar Horizontal" );
+
+   mSwitchCrusher = new VoltageSwitch( "switch3", "switch3", this, 0 );
+   AddComponent( mSwitchCrusher );
+   mSwitchCrusher.SetWantsMouseNotifications( false );
+   mSwitchCrusher.SetPosition( 363, 159 );
+   mSwitchCrusher.SetSize( 35, 35 );
+   mSwitchCrusher.SetSkin( "2-State Bar Horizontal" );
+
 
 
    canBeBypassed = false;
-   SetSkin( "2bed916933ae4d38a97d7b03677b53a6" );
+   SetSkin( "141208770ff442ea8be964e1177565cd" );
 }
 
 //-------------------------------------------------------------------------------
@@ -229,6 +250,15 @@ public void Initialize()
    
    mSDrive.setSampleRate(Values.SampleRate);
    mStutter.setSampleRate(Values.SampleRate);
+   mLadder.setSampleRate(Values.SampleRate);
+   
+   if(mSwitchGlitcher.GetValue() == 0.f) mIsGlitcherOn = false;
+   else mIsGlitcherOn = true;
+   if(mSwitchLadder.GetValue() == 0.f) mIsLadderOn = false;
+   else mIsLadderOn = true;
+   if(mSwitchCrusher.GetValue() == 0.f) mIsCrusherOn = false;
+   else mIsCrusherOn = true;
+
        
       
    outputLimiter.SetThresholdDecibels(-3.f);
@@ -325,6 +355,23 @@ public boolean Notify( VoltageComponent component, ModuleNotifications notificat
    
       case Switch_Changed:   // doubleValue is the new switch value
       {
+         if(component == mSwitchGlitcher)
+         {
+            if(mSwitchGlitcher.GetValue() == 0) mIsGlitcherOn = false;
+            if(mSwitchGlitcher.GetValue() == 1) mIsGlitcherOn = true;
+         }
+         
+         if(component == mSwitchLadder)
+         {
+            if(mSwitchLadder.GetValue() == 0) mIsGlitcherOn = false;
+            if(mSwitchLadder.GetValue() == 1) mIsGlitcherOn = true;
+         }
+         
+         if(component == mSwitchCrusher)
+         {
+            if(mSwitchCrusher.GetValue() == 0) mIsGlitcherOn = false;
+            if(mSwitchCrusher.GetValue() == 1) mIsGlitcherOn = true;
+         }
       }
       break;
    
@@ -849,32 +896,60 @@ public void ProcessSample()
       
       
       //series combfilter pass
-      double mHowM = mDelaySingleMax / 5;
       
-      mDelay = (int)(mVolX.GetValue() * mHowM);
-      int mY2 = (int)(mVolY.GetValue() / 2.5);
-      int mY3 = (int)(mVolY.GetValue() - 1);
-      outputL = mLComb3.process(mLComb2.process(mLComb1.process(inputL, (int)mDelay), (int)mDelay * mY2), (int)mDelay * mY3);
-      outputR = mRComb3.process(mRComb2.process(mRComb1.process(inputR, (int)mDelay), (int)mDelay * mY2), (int)mDelay * mY3);
+      if(mIsGlitcherOn == true)
+      {
+         double mHowM = mDelaySingleMax / 5;
+      
+         mDelay = (int)(mVolX.GetValue() * mHowM);
+         int mY2 = (int)(mVolY.GetValue() / 2.5);
+         int mY3 = (int)(mVolY.GetValue() - 1);
+         outputL = mLComb3.process(mLComb2.process(mLComb1.process(inputL, (int)mDelay), (int)mDelay * mY2), (int)mDelay * mY3);
+         outputR = mRComb3.process(mRComb2.process(mRComb1.process(inputR, (int)mDelay), (int)mDelay * mY2), (int)mDelay * mY3);
+         
+      }
+      
+      
+      //ladder filter
+      
+      
+      if(mIsLadderOn == true)
+      {
+         double[] mLadderOut = mLadder.processStereo(outputL, outputR, mVolX.GetValue() * 100.f, 0.6);
+         outputL = mLadderOut[0] * 2.5;
+         outputR = mLadderOut[1] * 2.5;
+      
+      }
       
       
       //bitcrusher pass
+      if(mIsCrusherOn == true)
+      {
+         
+         outputL = mLCrush.process(outputL, 20000.0 * (mVolX.GetValue() / 5.0), 10.0 * (mVolY.GetValue() / 5.0));
+         outputR = mRCrush.process(outputR, 20000.0 * (mVolX.GetValue() / 5.0), 12.0 * (mVolX.GetValue() / 5.0));         
       
-      outputL = mLCrush.process(outputL, 20000.0 * (mVolX.GetValue() / 5.0), 10.0 * (mVolY.GetValue() / 5.0));
-      outputR = mRCrush.process(outputR, 20000.0 * (mVolX.GetValue() / 5.0), 12.0 * (mVolX.GetValue() / 5.0));
+      }
+      
+      
+      
+      
+      
+      
       
       
       //germanium saturation pass
-      
+      /*
       double[] mGerOut = mSDrive.processStereo(outputL, outputR, 1.0 * (mVolX.GetValue() / 5.0), 1.0 * (mVolY.GetValue() / 5.0));
       outputL = mGerOut[0];
-      outputR = mGerOut[1];
+      outputR = mGerOut[1]; */
       
       //statter pass
       
+      /*
       double[] mStutOut = mStutter.processAuto(outputL, outputR, 500.0 * (mVolX.GetValue() / 5.0), true);
       outputL = mStutOut[0];
-      outputR = mStutOut[1];
+      outputR = mStutOut[1]; */
       
       /*
       outputL = outputL * Math.sin(i);
@@ -1033,6 +1108,9 @@ public void SetStateInformationForVariations(byte[] stateInfo)
 
 
 // Auto-generated variables
+private VoltageSwitch mSwitchCrusher;
+private VoltageSwitch mSwitchLadder;
+private VoltageSwitch mSwitchGlitcher;
 private VoltageKnob mSaveY;
 private VoltageKnob mSaveX;
 private VoltageKnob mKnobXCvScale;
@@ -1066,10 +1144,15 @@ BitCrusher mRCrush = new BitCrusher();
 
 GermaniumSaturation mSDrive = new GermaniumSaturation();
 
+LadderFilter mLadder = new LadderFilter();
+
 Stutter mStutter = new Stutter(5000.0);
 
 double mDelay = 1.f;
 
+boolean mIsGlitcherOn;
+boolean mIsLadderOn;
+boolean mIsCrusherOn;
 
 boolean xyMousePressed = false;
 boolean inXYRect = false;
@@ -1778,7 +1861,105 @@ public class Stutter {
     }
 }
 
-
+public class LadderFilter {
+    private SmoothValue smoothFrequency = new SmoothValue();
+    private SmoothValue smoothResonance = new SmoothValue();
+    
+    // 4 filter stages (poles)
+    private double stage1 = 0.0;
+    private double stage2 = 0.0;
+    private double stage3 = 0.0;
+    private double stage4 = 0.0;
+    
+    private double sampleRate = 44100.0;
+    
+    public LadderFilter() {
+        smoothFrequency.ResetValue(1000.0);
+        smoothResonance.ResetValue(0.0);
+    }
+    
+    public void setSampleRate(double sr) {
+        this.sampleRate = sr;
+    }
+    
+    public void reset() {
+        stage1 = stage2 = stage3 = stage4 = 0.0;
+        smoothFrequency.ResetValue(1000.0);
+        smoothResonance.ResetValue(0.0);
+    }
+    
+    /**
+     * Process single sample through ladder filter (clean, no saturation)
+     * @param input Input sample (-1.0 to 1.0)
+     * @param frequency Cutoff frequency in Hz (20 to 20000)
+     * @param resonance Resonance amount (0.0 to 0.99)
+     * @return Filtered output
+     */
+    public double process(double input, double frequency, double resonance) {
+        // Update smooth parameters
+        smoothFrequency.SetValue(frequency);
+        smoothResonance.SetValue(resonance);
+        
+        double freq = smoothFrequency.GetValue();
+        double reso = smoothResonance.GetValue();
+        
+        // Clamp to safe ranges
+        freq = Math.max(20.0, Math.min(freq, sampleRate * 0.45));
+        reso = Math.max(0.0, Math.min(reso, 0.99)); // Cap below 1.0 for stability
+        
+        // Calculate filter coefficient (normalized frequency)
+        double f = 2.0 * Math.sin(Math.PI * freq / sampleRate);
+        
+        // Clamp coefficient for stability
+        f = Math.min(f, 1.0);
+        
+        // Calculate feedback amount
+        double feedback = reso * 4.0;
+        
+        // Input with resonance feedback from output
+        double inputWithFeedback = input - (stage4 * feedback);
+        
+        // Process through 4 one-pole lowpass stages
+        // Each stage: y[n] = y[n-1] + f * (x[n] - y[n-1])
+        
+        stage1 = stage1 + f * (inputWithFeedback - stage1);
+        stage2 = stage2 + f * (stage1 - stage2);
+        stage3 = stage3 + f * (stage2 - stage3);
+        stage4 = stage4 + f * (stage3 - stage4);
+        
+        // Output is the last stage
+        return stage4;
+    }
+    
+    /**
+     * Process with separate modulation inputs
+     */
+    public double processWithMod(double input, double baseFrequency, 
+                                  double freqMod, double resonance) {
+        // Exponential frequency modulation (1V/Oct style)
+        double modFreq = baseFrequency * Math.pow(2.0, freqMod * 5.0);
+        
+        return process(input, modFreq, resonance);
+    }
+    
+    /**
+     * Get current filter state
+     */
+    public double[] getStageStates() {
+        return new double[]{stage1, stage2, stage3, stage4};
+    }
+    
+    /**
+     * Process stereo (requires two separate instances for true stereo)
+     */
+    public double[] processStereo(double inputL, double inputR, 
+                                   double frequency, double resonance) {
+        double outL = process(inputL, frequency, resonance);
+        double outR = process(inputR, frequency, resonance);
+        
+        return new double[]{outL, outR};
+    }
+}
 
 
 public double abs(double x)

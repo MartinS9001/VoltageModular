@@ -190,7 +190,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
    textLabel1.SetTextHoverColor( new Color( 0, 0, 0, 255 ) );
    textLabel1.SetFont( "Arial", 14, false, false );
 
-   textLabel4 = new VoltageLabel( "textLabel4", "textLabel4", this, "WIERD SH*T" );
+   textLabel4 = new VoltageLabel( "textLabel4", "textLabel4", this, "WEIRD SH*T" );
    AddComponent( textLabel4 );
    textLabel4.SetWantsMouseNotifications( false );
    textLabel4.SetPosition( 48, 0 );
@@ -319,7 +319,7 @@ public PerlinNoise( long moduleID, VoltageObjects voltageObjects )
 
 
    canBeBypassed = false;
-   SetSkin( "5e22817233ac475c9e6f765eaf917273" );
+   SetSkin( "e223f8ae722d47939b9aad4346adfe50" );
 }
 
 //-------------------------------------------------------------------------------
